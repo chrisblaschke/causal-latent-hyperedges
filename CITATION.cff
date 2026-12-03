@@ -5,7 +5,7 @@ authors:
   - family-names: Blaschke
     given-names: Chris
     affiliation: Ax0s
-# date-released: TODO (YYYY-MM-DD)
+date-released: "2026-12-03"
 version: "1.0.0"
 license: CC-BY-4.0
 # doi: TODO (assigned on release)

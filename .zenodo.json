@@ -8,7 +8,7 @@
       "affiliation": "Ax0s"
     }
   ],
-  "description": "<p>We resolve the three remaining unclassified four-observed-node marginal DAGs (mDAGs) from Table III of Khanna, Ansanelli, Pusey, and Wolfe (Phys. Rev. Research 6, 023038, 2024): all three graphs (<code>G_e</code>, <code>G_f</code>, <code>G_g</code>) are nonalgebraic, with no finite bound on latent alphabets. Combined with Khanna et al.&#x27;s census of the other 2,806 four-node graphs, and using our Theorem 6 to independently rule out the four Table II graphs without leaning on the misprinted support in Khanna et al. Eq. (18), this confirms necessity of the Henson-Lal-Pusey (HLP) criterion through four observed nodes (general HLP necessity at five or more nodes remains open).</p><p>This release contains the paper under CC BY 4.0 and the verification code under MIT.</p>",
+  "description": "<p>We resolve the three remaining unclassified four-observed-node marginal DAGs (G_e, G_f, G_g) from Table III of Khanna et al. (PRR 2024), confirming Henson-Lal-Pusey necessity through 2,809 four-node graphs. We refute Conjecture 1 and every reading of Conjecture 3 of Ansanelli, Wolfe, and Spekkens (2026), answer open questions of Ansanelli (2021) and Khanna et al. (2024), determine the exact classical observational partial order on all seven AWS Figure 7.2 graphs, prove the exact support-blindness arity threshold tau(2)=1 and tau(m)=2 for m&ge;3 in the shared-X family, and establish calibrated two-read measurement resolution (k_obs=3) and biased-switch bounds. AI systems assisted with proof exploration, adversarial auditing, code verification, and prose editing; Chris Blaschke takes full responsibility for all claims and proofs.</p><p>Paper under CC BY 4.0; verification scripts under the MIT License.</p>",
   "license": "cc-by-4.0",
   "keywords": [
     "causal inference",
@@ -17,6 +17,5 @@
     "hypergraphs",
     "causal compatibility"
   ],
-  "version": "1.0.0",
-  "notes": "TODO: Set publication_date on release; Zenodo assigns the DOI."
+  "publication_date": "2026-12-03"
 }

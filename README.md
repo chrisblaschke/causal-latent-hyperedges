@@ -46,8 +46,12 @@ This paper uses hyperedges to represent shared latent causes. The cut certificat
 - [hypergraph-cut-certificates v1.1.0](https://github.com/chrisblaschke/hypergraph-cut-certificates) · [DOI: 10.5281/zenodo.24732319](https://doi.org/10.5281/zenodo.24732319)
 - [expander-spanning-trees v2.0](https://github.com/chrisblaschke/expander-spanning-trees) · [DOI: 10.5281/zenodo.23959688](https://doi.org/10.5281/zenodo.23959688)
 
-Project hub: TODO (public URL).
+Project hub: [nary-causal-hypergraphs](https://github.com/chrisblaschke/nary-causal-hypergraphs).
 
 ## License and citation
 
-[MIT](LICENSE) for the verification code; [CC BY 4.0](paper/LICENSE) for the paper. See [CITATION.cff](CITATION.cff). The release date and DOI are not assigned yet.
+[MIT](LICENSE) for the verification code; [CC BY 4.0](paper/LICENSE) for the paper. See [CITATION.cff](CITATION.cff) (released December 3, 2026; Zenodo DOI assigned on archive release).
+
+## Disclosure
+
+AI systems assisted with proof exploration, adversarial auditing, code verification, and prose editing. Chris Blaschke takes full responsibility for all claims and proofs.
