@@ -50,7 +50,7 @@ Project hub: [nary-causal-hypergraphs](https://github.com/chrisblaschke/nary-cau
 
 ## License and citation
 
-[MIT](LICENSE) for the verification code; [CC BY 4.0](paper/LICENSE) for the paper. See [CITATION.cff](CITATION.cff) (released December 3, 2026; Zenodo DOI assigned on archive release).
+[MIT](LICENSE) for the verification code; [CC BY 4.0](paper/LICENSE) for the paper. See [CITATION.cff](CITATION.cff) (released December 3, 2026; Zenodo version DOI [10.5281/zenodo.24771020](https://doi.org/10.5281/zenodo.24771020), concept DOI [10.5281/zenodo.24771019](https://doi.org/10.5281/zenodo.24771019)).
 
 ## Disclosure
 
