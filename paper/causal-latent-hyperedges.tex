@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{array,booktabs,longtable,calc}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\emergencystretch=2em
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{sectionlemma}{Lemma}[section]
+\newtheorem*{namedlemma}{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{searchtheorem}{Search theorem}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\longtablemaxwidth}{\linewidth}
+\title{Higher-arity latent common causes: classifying four-node causal graphs, refuting binary and support conjectures, and separating arbitrary-arity confounders}
+\author{Chris Blaschke\\Ax0s}
+\date{Version 1.0.0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the three remaining unclassified four-observed-node marginal DAGs (mDAGs) from Table III of Khanna, Ansanelli, Pusey, and Wolfe (Phys. Rev.~Research 6, 023038, 2024): all three graphs (\(G _{e}\), \(G _{f}\), \(G _{g}\)) are nonalgebraic, with no finite bound on latent alphabets. Combined with Khanna et al.'s census of the other 2,806 four-node graphs, and using our Theorem 6 to independently rule out the four Table II graphs without leaning on the misprinted support in Khanna et al.~Eq. (18), this confirms necessity of the Henson-Lal-Pusey (HLP) criterion~\cite{hlp} through four observed nodes (general HLP necessity at five or more nodes remains open).
+
+We also refute both Conjecture 1 and every reading of Conjecture 3 of Ansanelli, Wolfe, and Spekkens (\texttt{arXiv:2502.07891v3}, Journal of Causal Inference 14, 2026)~\cite{aws}, together with two printed open questions in Khanna et al.~(PRR 2024) and the open question in Ansanelli (2021):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{AWS Conjecture 1 (§2.1, p.~9):} Each Table III graph is nonalgebraic in both Khanna et al.'s sense and AWS's Definition 8 sense, yet \(G _{e}\) (and hence \(G _{f} ,\allowbreak G _{g}\)) realizes every joint probability distribution whenever \(A\) is binary, for arbitrary finite alphabets on \(B ,\allowbreak C ,\allowbreak D\) (Theorem 4).
+\item
+  \textbf{All-cardinality possibilistic equivalence vs.~probabilistic equivalence (Theorem 10):} The Table III graph \(G _{g}\) realizes \textbf{every nonempty support at every finite cardinality vector}, so \(\operatorname{S\text{-}profile} ( G _{g} ) = \operatorname{S\text{-}profile} ( K )\) identically while \(\operatorname{M\text{-}profile} ( G _{g} ) \ne \operatorname{M\text{-}profile} ( K )\). This directly answers: (a) AWS Conjecture 3 (§5.2, p.~36) in both its literal dominance form via the nested pair \(( K ,\allowbreak G _{g} )\) (\(G _{g} \le K\)) and its strongest all-cardinality equivalence form; (b) Ansanelli's 2021 open question (``does possibilistic equivalence imply probabilistic equivalence?'', answered no); (c) Khanna et al.'s open question after Lemma 7 (``whether or not there exists a DAG for which some distributions are incompatible (due to inequalities) but for which all supports are compatible'', answered yes by \(G _{g}\)); and (d) Khanna et al.'s open question after Theorem 11 (whether support detection is necessary for nonalgebraicness, answered no). For the smaller graphs \(G _{e}\) and \(G _{f}\), Theorem 5 proves \(\operatorname{S\text{-}profile} ( H ) \subseteq \operatorname{S\text{-}profile} ( G _{e} )\) at all finite alphabets (refuting AWS Conjecture 3's dominance form for \(G _{e} ,\allowbreak G _{f}\) as well), Theorem 9 proves support saturation for all \(\vert A \vert \le 3\), and Theorem 10 proves support saturation for all \(\vert B \vert \le 2\) (with arbitrary finite \(A ,\allowbreak C ,\allowbreak D\)); all-cardinality saturation of \(G _{e}\) and \(G _{f}\) against \(K\) remains open.
+\end{enumerate}
+
+We also determine the exact induced observational partial order on all seven hard graphs of AWS Figure 7.2, proving strict \(G _{e} < G _{f} < G _{g} < K\) and closing all five open classical-equivalence pairs listed in Elie Wolfe~\cite{wolfe}'s 2026-11-24 working notes (\texttt{open\_classes.md} §3.3). Finally, Theorems 11 through 14 extend these results to an infinite \(( m + 2 )\)-node family for every \(m \ge 2\): proving a sharp \(( m + 1 )\)-ary versus \(r\)-ary latent-hyperedge probability separation (\(n ^{m - r} \le m ^{m}\), Theorem 11) even under arbitrary forward receiver communication, and proving the \textbf{exact arity threshold for all-cardinality support blindness} in the shared-\(X\) family \(G _{r} ^{( m )}\): \textbf{\(\tau ( 2 ) = 1\) and \(\tau ( m ) = 2\) for every \(m \ge 3\)} (Theorems 12 to 14). A support test can detect a missing \(( m + 1 )\)-ary hidden common cause in \(G _{r} ^{( m )}\) if and only if every remaining \(A\)-side hidden cause is pairwise (\(r = 1\)) and \(m \ge 3\); once every pair of receivers shares an \(A\)-side root (\(r \ge 2\)), all finite support tests go completely blind regardless of \(m\), while Theorem 11's noisy-data probability inequalities separate every \(r < m\). Section 12 adds calibrated measurement resolution and biased-switch bounds for \(G _{r} ^{( m )}\): any binary channel on \(A\) erases all separation, whereas two conditionally independent calibrated binary reads (\(H \in \{ 0 ,\allowbreak 1 ,\allowbreak 2 \}\), \(k _{\mathrm{obs}} ( m ,\allowbreak r ) = 3\)) restore separation at every arity \(m \ge 2\) (Theorem 16), and a mixed-radix simulator brackets the least incompatible independent switch at \(r = m - 1\) by \(m ! + 1 \le k _{\mathrm{sw}} ( m ,\allowbreak m - 1 ) \le m ( m - 1 ) ^{m - 1} + 1\) (Theorem 17).
+\end{abstract}
+
+\textbf{Audit status:} Independently audited by Claude Opus 5.5 in {62-audit-report60.md} (\texttt{PROOF\ HOLDS\ WITH\ FIXES}), {65-audit-report63.md} (\texttt{PROOF\ HOLDS}), {73-audit-report66.md} (\texttt{PROOF\ HOLDS\ WITH\ FIXES}), {75-audit-report74.md} (\texttt{PROOF\ HOLDS}), and {96-audit-report93-opus.md} (\texttt{PROOF\ HOLDS\ WITH\ FIXES}, independent rating \textbf{8.5 to 9/10}, point estimate \textbf{8.7/10}, with all nine integration edits E1-E9 and optional clarifications O1-O3 applied below). This finalized manuscript folds in Opus 62's repair G1 and editorial fixes E1-E7, Opus 65's editorial fixes E1-E7 (including the two printed open questions in Khanna et al.~2024 and the question in Ansanelli 2021), Opus 73's fixes E1-E8 and Observation O1, Opus 75's integration edits E1-E10 and Observations O1-O5 (establishing the exact all-\(m\) support-blindness arity threshold \(\tau ( 2 ) = 1\), \(\tau ( m ) = 2\) for every \(m \ge 3\)), and Opus 96's integration edits E1-E9 and O1-O3 for Section 12 (calibrated binary-read resolution and mixed-radix biased-switch simulation). Every proof and construction below is independently audited and free of SAT-table dependencies.
+
+\section*{Graphs and conventions}\label{graphs-and-conventions}
+\addcontentsline{toc}{section}{Graphs and conventions}
+
+All observed alphabets are nonempty and finite. An mDAG has an independent latent root for each listed facet and a stochastic kernel at each observed node (a probability distribution on the output for each assignment to its parents). Private independent noise is allowed at every observed node; we impose no finite bound on latent spaces. Structural dominance \(G \le G ^{\prime}\) means containment \(M ( G ,\allowbreak c ) \subseteq M ( G ^{\prime} ,\allowbreak c )\) of realizable distributions at every finite cardinality vector \(c\). All seven graphs \(G _{a}\) through \(G _{g}\) in AWS Figure 7.2 share the observed arrows \(A \to B ,\allowbreak B \to C ,\allowbreak B \to D ,\allowbreak C \to D\). Write \(\mathrm{AC}\) for a latent root shared by \(A\) and \(C\), not a directed arrow.
+
+{\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+AWS Figure 7.2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Latent facets
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Binary \(A\) (\(\vert A \vert \le 2\), any \(B ,\allowbreak C ,\allowbreak D\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All finite alphabets
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(a ,\allowbreak b\) & \(\mathrm{AC} ,\allowbreak \mathrm{AD} ,\allowbreak \mathrm{BC}\) (\(b\) adds \(\mathrm{CD}\)) & Not saturated (Theorem 6) & Not saturated \\
+\(c ,\allowbreak d\) & \(\mathrm{AC} ,\allowbreak \mathrm{AD} ,\allowbreak \mathrm{BD}\) (\(d\) adds \(\mathrm{CD}\)) & Not saturated (Theorem 6) & Not saturated \\
+\(e ,\allowbreak f\) & \(\mathrm{AC} ,\allowbreak \mathrm{AD} ,\allowbreak \mathrm{BC} ,\allowbreak \mathrm{BD}\) (\(f\) adds \(\mathrm{CD}\)) & Saturated (Theorem 4) & Not saturated (Theorem 1) \\
+\(g\) & \(\mathrm{AC} ,\allowbreak \mathrm{AD} ,\allowbreak \mathrm{BCD}\) & Saturated (Theorem 4) & Not saturated (Theorem 1) \\
+\end{longtable}
+}
+
+Saturated means realizing all probability distributions, not merely all supports. Table III(a, b, c) of Khanna et al.~corresponds to \(( G _{g} ,\allowbreak G _{e} ,\allowbreak G _{f} )\). For \(G _{g}\), label the \(\mathrm{AC}\), \(\mathrm{AD}\), and \(\mathrm{BCD}\) roots \(Y ,\allowbreak Z ,\allowbreak X\); its kernels have arguments \(A ( Y ,\allowbreak Z )\), \(B ( A ,\allowbreak X )\), \(C ( B ,\allowbreak X ,\allowbreak Y )\), \(D ( B ,\allowbreak C ,\allowbreak X ,\allowbreak Z )\). For \(G _{e}\), label the \(\mathrm{AC}\), \(\mathrm{AD}\), \(\mathrm{BC}\), and \(\mathrm{BD}\) roots \(Y ,\allowbreak Z ,\allowbreak W ,\allowbreak V\); its kernels have arguments \(A ( Y ,\allowbreak Z )\), \(B ( A ,\allowbreak W ,\allowbreak V )\), \(C ( B ,\allowbreak Y ,\allowbreak W )\), \(D ( B ,\allowbreak C ,\allowbreak Z ,\allowbreak V )\). In \(G _{f}\), ignoring the extra \(\mathrm{CD}\) root \(T\) gives \(G _{e} \le G _{f}\); merging \(( W ,\allowbreak V ,\allowbreak T )\) into a single tuple root \(X\) at \(\mathrm{BCD}\) gives \(G _{f} \le G _{g}\). Every observed pair in each of \(G _{a} \ldots G _{g}\) is joined by a directed arrow or a latent fork, so no nontrivial observed d-separation holds and the independence model \(I _{G}\) is the full probability simplex at every cardinality vector.
+
+\section{Probability witnesses for all three Table III graphs}\label{probability-witnesses-for-all-three-table-iii-graphs}
+
+\textbf{Shortest certificate (six cells).} Let \(A\) be uniform on \(\{ 0 ,\allowbreak 1 ,\allowbreak 2 \}\), and let \(B\) be an independent binary variable with \(P ( B = 0 ) = 3 / 5\). Output \(( C ,\allowbreak D ) = ( A ,\allowbreak 0 )\) on \(B = 0\), and \(( C ,\allowbreak D ) = ( 0 ,\allowbreak A )\) on \(B = 1\). The three branch-0 cells each have mass \(1 / 5\), and the three branch-1 cells each have mass \(2 / 15\). This distribution is incompatible with \(G _{g}\), and hence with \(G _{e}\) and \(G _{f}\).
+
+\begin{proof}
+
+Suppose \(G _{g}\) realizes the distribution, and write \(q _{a} ( x ) = K _{B} ( 0 \vert a ,\allowbreak x )\). Since \(X\) is independent of \(( Y ,\allowbreak Z )\) and of \(A\)'s private noise, \(E _{X} [ q _{a} ( X ) ] = P ( B = 0 \vert A = a ) = 3 / 5\) for every \(a\), and conditional on \(( X ,\allowbreak Y )\) the variable \(A\) has law \(P ( A \vert Y )\). The branch-0 decoding error for symbol \(a\) is \(E [ P ( A = a \vert Y ) q _{a} ( X ) ( 1 - K _{C} ( a \vert 0 ,\allowbreak X ,\allowbreak Y ) ) ] = 0\). Since the integrand is nonnegative, for almost every \(( x ,\allowbreak y )\) with \(P ( A = a \vert Y = y ) > 0\) and \(q _{a} ( x ) > 0\), we must have \(K _{C} ( a \vert 0 ,\allowbreak x ,\allowbreak y ) = 1\). If two distinct symbols \(i \ne j\) both had positive conditional probability given \(Y = y\) on a positive-measure set of \(y\), then for those \(y\) and almost every \(x\), \(q _{i} ( x ) q _{j} ( x ) = 0\), so \(q _{i} ( x ) + q _{j} ( x ) \le 1\) almost everywhere. Integrating over \(x\) gives \(6 / 5 \le 1\), a contradiction.
+
+Hence for almost every \(y\), at most one symbol \(a\) has \(P ( A = a \vert Y = y ) > 0\); that is, \(A\) is almost surely a deterministic function of \(Y\), and is therefore independent of \(( X ,\allowbreak Z )\). On branch \(B = 1\), \(C = 0\) almost surely, so for each \(a\):
+
+\[
+\begin{aligned}
+2 / 5 &= P ( B = 1 ,\allowbreak C = 0 ,\allowbreak D = a \vert A = a ) \\
+&= E [ ( 1 - q _{a} ( X ) ) K _{C} ( 0 \vert 1 ,\allowbreak X ,\allowbreak Y ) K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak X ,\allowbreak Z ) \vert A = a ] \\
+&\le E [ K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak X ,\allowbreak Z ) \vert A = a ] \\
+&= E [ K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak X ,\allowbreak Z ) ] .
+\end{aligned}
+\]
+
+The final equality uses the independence of \(( X ,\allowbreak Z )\) from \(A\). Summing over \(a \in \{ 0 ,\allowbreak 1 ,\allowbreak 2 \}\) yields \(6 / 5 \le \sum _{a} E [ K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak X ,\allowbreak Z ) ] = 1\), a contradiction.
+
+\end{proof}
+
+\begin{theorem}[{five-symbol fair switch}]\label{theorem:1}
+
+Suppose \(A ,\allowbreak C ,\allowbreak D\) have alphabet \(\{ 0 ,\allowbreak 1 ,\allowbreak 2 ,\allowbreak 3 ,\allowbreak 4 \}\) and \(B\) is binary. Draw \(A\) uniformly and \(B\) as an independent fair bit. Output \(( C ,\allowbreak D ) = ( A ,\allowbreak 0 )\) when \(B = 0\), and \(( C ,\allowbreak D ) = ( 0 ,\allowbreak A )\) when \(B = 1\). This ten-cell law is incompatible with \(G _{g}\), hence with \(G _{e}\) and \(G _{f}\).
+
+\end{theorem}
+
+\begin{proof}
+
+Suppose \(G _{g}\) realizes the law, and set \(q _{a} ( x ) = K _{B} ( 0 \vert a ,\allowbreak x )\). Then \(E _{X} [ q _{a} ( X ) ] = 1 / 2\) for each \(a\). Define the measurable row set \(R ( y ) = \{ a : P ( A = a \vert Y = y ) > 0 \}\) (formed by integrating \(K _{A} ( a \vert y ,\allowbreak z )\) over \(Z\)) and column set \(T ( z ) = \{ a : P ( A = a \vert Z = z ) > 0 \}\).
+
+On branch \(B = 0\), the vanishing error \(E [ P ( A = a \vert Y ) q _{a} ( X ) ( 1 - K _{C} ( a \vert 0 ,\allowbreak X ,\allowbreak Y ) ) ] = 0\) forces \(K _{C} ( a \vert 0 ,\allowbreak x ,\allowbreak y ) = 1\) almost everywhere on \(\{ a \in R ( y ) ,\allowbreak q _{a} ( x ) > 0 \}\). Thus for almost every \(y\) and almost every \(x\), at most one \(a \in R ( y )\) has \(q _{a} ( x ) > 0\), so \(\sum _{a \in R ( y )} q _{a} ( x ) \le 1\). Integrating over \(x\) yields \(\vert R ( y ) \vert / 2 \le 1\), hence \(\vert R ( y ) \vert \le 2\) almost surely.
+
+On branch \(B = 1\), the observed error is \(E [ \mathbf{1} \{ A = a \} ( 1 - q _{a} ( X ) ) K _{C} ( 0 \vert 1 ,\allowbreak X ,\allowbreak Y ) ( 1 - K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak X ,\allowbreak Z ) ) ] = 0\). Because \(P ( B = 1 ,\allowbreak C \ne 0 ) = 0\), the factor \(K _{C} ( 0 \vert 1 ,\allowbreak X ,\allowbreak Y )\) equals 1 almost everywhere with respect to the measure \(\mathbf{1} \{ A = a \} ( 1 - q _{a} ( X ) ) \,dP\). Replacing that factor by 1 leaves \(Y\) appearing only inside \(\mathbf{1} \{ A = a \}\); integrating out \(Y\) gives \(E [ P ( A = a \vert Z ) ( 1 - q _{a} ( X ) ) ( 1 - K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak X ,\allowbreak Z ) ) ] = 0\). The same pointwise-disjointness argument at \(( 1 ,\allowbreak 0 ,\allowbreak x ,\allowbreak z )\) gives \(\sum _{a \in T ( z )} ( 1 - q _{a} ( x ) ) \le 1\) almost everywhere, and integrating over \(x\) gives \(\vert T ( z ) \vert \le 2\) almost surely.
+
+Set \(u _{a} = P ( a \in R ( Y ) )\), \(v _{a} = P ( a \in T ( Z ) )\), and \(p _{a} = P ( A = a )\). Up to null events, \(A = a\) implies \(a \in R ( Y )\) and \(a \in T ( Z )\). By independence of \(Y\) and \(Z\), \(p _{a} \le u _{a} v _{a}\). Moreover \(\sum _{a} u _{a} = E [ \vert R ( Y ) \vert ] \le 2\) and \(\sum _{a} v _{a} = E [ \vert T ( Z ) \vert ] \le 2\). By Cauchy-Schwarz:
+
+\[
+\sum _{a} \sqrt{p _{a}} \le \sum _{a} \sqrt{u _{a} v _{a}} \le \sqrt{( \sum _{a} u _{a} ) ( \sum _{a} v _{a} )} \le 2 .
+\]
+
+For \(A\) uniform on five symbols, the left side is \(\sqrt{5}\). Squaring gives \(5 \le 4\), a contradiction. No finite bound on hidden root alphabets is used.
+
+Because \(G _{e} ,\allowbreak G _{f} ,\allowbreak G _{g}\) have no observed d-separations, Theorem 1 (or the six-cell certificate) proves all three graphs are nonalgebraic in the sense of Khanna et al.~(Definition 4: \(C _{G} \ne I _{G}\)). Combining this with Khanna et al.'s census of the other 2,806 four-node graphs gives final counts of 1,813 algebraic (HLP-positive) and 996 nonalgebraic graphs out of 2,809. Note that {Report 59} identified a one-event typo in the printed ternary support of Khanna et al.~Eq. (18) and AWS §7.3 (\(1100\) printed where the authors' code uses \(1101\)); our Theorem 6 below independently proves the four Table II graphs (\(G _{a} \ldots G _{d}\)) nonsaturated, removing any dependence on that misprinted witness.
+
+\end{proof}
+
+\begin{theorem}[{minimal ternary fair switch}]\label{theorem:2}
+
+The same fair switch with \(A\) uniform on \(\{ 0 ,\allowbreak 1 ,\allowbreak 2 \}\) (and \(\{ 0 ,\allowbreak 1 ,\allowbreak 2 \}\) available at \(C\) and \(D\)) is incompatible with \(G _{g}\).
+
+\end{theorem}
+
+\begin{proof}
+
+For any two distinct symbols \(i ,\allowbreak j\), if neither their row sets nor their column sets overlap on positive measure, then \(u _{i} + u _{j} \le 1\) and \(v _{i} + v _{j} \le 1\), so \(\sqrt{p _{i}} + \sqrt{p _{j}} \le \sqrt{( u _{i} + u _{j} ) ( v _{i} + v _{j} )} \le 1\). Here \(( 2 / \sqrt{3} ) ^{2} = 4 / 3 > 1\). Thus every pair \(\{ i ,\allowbreak j \}\) shares a row or a column on a set of positive measure. Sharing a row forces \(q _{i} ( x ) q _{j} ( x ) = 0\) almost everywhere, hence \(q _{i} + q _{j} \le 1\); since both integrate to \(1 / 2\), equality holds almost everywhere, making \(q _{i}\) and \(q _{j}\) complementary \(\{ 0 ,\allowbreak 1 \}\) indicators. Sharing a column gives the same conclusion for \(1 - q _{i}\) and \(1 - q _{j}\). Three bits cannot be pairwise complementary on a common full-measure set of \(x\).
+
+\end{proof}
+
+\textbf{Strictly positive ternary witness.} Mix Theorem 2's six-cell law with weight \(1 - \epsilon\) and the uniform law on all 54 cells (\(3 \times 2 \times 3 \times 3\)) with weight \(\epsilon = 1 / 2000\). \(A\) and \(B\) remain uniform and independent. Set \(\tau = 1 / 100\) and \(\delta = 1 / 10\). Replace row and column sets by \(U _{a} = \{ y : P ( A = a \vert Y = y ) \ge \tau \}\) and \(V _{a} = \{ z : P ( A = a \vert Z = z ) \ge \tau \}\), with measures \(u _{a} ,\allowbreak v _{a}\). Since \(P ( A = a ,\allowbreak Y \notin U _{a} ) \le \tau\) and \(P ( A = a ,\allowbreak Z \notin V _{a} ) \le \tau\), we have \(p _{a} - 2 \tau \le u _{a} v _{a}\). If a pair \(( i ,\allowbreak j )\) had both \(P ( U _{i} \cap U _{j} ) \le \delta\) and \(P ( V _{i} \cap V _{j} ) \le \delta\), Cauchy-Schwarz would give \(2 \sqrt{1 / 3 - 2 \tau} \le 1 + \delta\), whose squared sides are \(94 / 75 > 121 / 100\). Thus at least one intersection has measure above \(\delta\) for every pair.
+
+Let \(L _{\mathrm{ij}} = E [ \min ( q _{i} ,\allowbreak q _{j} ) ]\), which equals \(E [ \min ( 1 - q _{i} ,\allowbreak 1 - q _{j} ) ]\) since each \(q _{a}\) has mean \(1 / 2\). On a row intersection of measure above \(\delta\), at each \(( x ,\allowbreak y )\) the two \(C\) success probabilities sum to at most 1, so the sum of weighted decoding errors for \(i ,\allowbreak j\) on \(B = 0\) is at least \(\tau \min ( q _{i} ( x ) ,\allowbreak q _{j} ( x ) )\), giving total pair error at least \(\tau \delta L _{\mathrm{ij}}\). On a column intersection of measure above \(\delta\), \(1 - K _{C} ( 0 \vert 1 ,\allowbreak x ,\allowbreak y ) K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak x ,\allowbreak z ) \ge 1 - K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak x ,\allowbreak z )\), so the pair error on \(B = 1\) is also at least \(\tau \delta L _{\mathrm{ij}}\). In the mixture, the conditional branch errors per symbol are \(\epsilon / 3\) and \(4 \epsilon / 9\), giving unconditional pair sums \(2 \epsilon / 9\) and \(8 \epsilon / 27\). The larger yields \(L _{\mathrm{ij}} \le ( 8 \epsilon / 27 ) / ( \tau \delta ) = 4 / 27\). However, for any three numbers in \([ 0 ,\allowbreak 1 ]\), \(\sum _{i < j} \vert q _{i} - q _{j} \vert = 2 ( \max - \min ) \le 2\), and \(E \vert q _{i} - q _{j} \vert = 1 - 2 L _{\mathrm{ij}}\), forcing \(\sum _{i < j} L _{\mathrm{ij}} \ge 1 / 2\), contradicting \(3 ( 4 / 27 ) = 4 / 9\). Every cell has mass at least \(1 / 108000\).
+
+\section{A strict inequality for noisy, full-support data}\label{a-strict-inequality-for-noisy-full-support-data}
+
+\begin{theorem}\label{theorem:3}
+
+Suppose a \(G _{g}\) law has binary \(B\). For each \(a\) of positive mass \(p _{a}\), choose pairwise distinct target symbols \(c _{a}\) at \(C\) and pairwise distinct target symbols \(d _{a}\) at \(D\), and choose any fixed symbol \(c _{*}\) at \(C\). Write \(r _{a} = P ( B = 0 \vert A = a )\), \(s _{a} = 1 - r _{a}\), \(e0 _{a} = P ( B = 0 ,\allowbreak C \ne c _{a} \vert A = a )\), \(e1 _{a} = P ( B = 1 ,\allowbreak ( C ,\allowbreak D ) \ne ( c _{*} ,\allowbreak d _{a} ) \vert A = a )\), and \([ t ] _{+} = \max ( 0 ,\allowbreak t )\). Then:
+
+\begin{equation}
+\sum _{a} \sqrt{p _{a} [ r _{a} s _{a} - s _{a} e0 _{a} - r _{a} e1 _{a} ] _{+}} \le 1 .\tag{1}\label{eq:1}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+
+Set \(f _{a} ( y ) = E _{X} [ q _{a} ( X ) K _{C} ( c _{a} \vert 0 ,\allowbreak X ,\allowbreak y ) ]\) and \(g _{a} ( z ) = E _{X} [ ( 1 - q _{a} ( X ) ) K _{D} ( d _{a} \vert 1 ,\allowbreak c _{*} ,\allowbreak X ,\allowbreak z ) ]\). Pointwise, \(0 \le f _{a} \le r _{a}\), \(0 \le g _{a} \le s _{a}\), \(\sum _{a} f _{a} \le 1\), and \(\sum _{a} g _{a} \le 1\) because targets are distinct. Conditional on \(A = a\), \(E [ f _{a} ( Y ) \vert A = a ] = r _{a} - e0 _{a}\) and \(E [ g _{a} ( Z ) \vert A = a ] \ge s _{a} - e1 _{a}\) (dropping the factor \(K _{C} ( c _{*} \vert 1 ,\allowbreak X ,\allowbreak Y ) \le 1\)). From \(( r _{a} - f _{a} ) ( s _{a} - g _{a} ) \ge 0\) we get \(f _{a} g _{a} \ge s _{a} f _{a} + r _{a} g _{a} - r _{a} s _{a}\). Multiplying by \(\mathbf{1} \{ A = a \}\), taking expectations, and using independence of \(Y\) and \(Z\):
+
+\[
+\begin{aligned}
+E [ f _{a} ( Y ) ] E [ g _{a} ( Z ) ] &= E [ f _{a} ( Y ) g _{a} ( Z ) ] \ge E [ \mathbf{1} \{ A = a \} f _{a} ( Y ) g _{a} ( Z ) ] \\
+&\ge p _{a} [ r _{a} s _{a} - s _{a} e0 _{a} - r _{a} e1 _{a} ] _{+} .
+\end{aligned}
+\]
+
+Taking square roots, summing over \(a\), and applying Cauchy-Schwarz with \(\sum _{a} E [ f _{a} ] \le 1\) and \(\sum _{a} E [ g _{a} ] \le 1\) proves (1).
+
+Mixing \(19 / 20\) of Theorem 1's law with \(1 / 20\) of the uniform law on \(5 \times 2 \times 5 \times 5 = 250\) cells (with \(c _{a} = d _{a} = a\), \(c _{*} = 0\)) gives minimum cell mass \(1 / 5000\), \(r _{a} = s _{a} = 1 / 2\), \(e0 _{a} = 1 / 50\), \(e1 _{a} = 3 / 125\), and squared left side \(57 / 50 > 1\). By continuity of the entries, (1) excludes an open neighborhood of this strictly positive distribution.
+
+\end{proof}
+
+\section{\texorpdfstring{Binary-\(A\) saturation and refutation of AWS Conjecture 1}{Binary-A saturation and refutation of AWS Conjecture 1}}\label{binary-a-saturation-and-refutation-of-aws-conjecture-1}
+
+We use the following finite-source \textbf{one-branch construction} repeatedly. Given any finite distribution \(L ( A ,\allowbreak C ,\allowbreak D )\), draw \(Y \sim L _{C}\) and independently draw a vector \(Z = ( Z _{c} : c \in alphabet ( C ) )\) with \(Z _{c} \sim L ( A \vert C = c )\). Set \(A = Z _{Y}\) and \(C = Y\). Given \(( C ,\allowbreak Z )\), node \(D\) reconstructs \(A = Z _{C}\) and samples \(D \sim L ( D \vert A = Z _{C} ,\allowbreak C )\). This realizes \(L\) using only roots \(\mathrm{AC} ,\allowbreak \mathrm{AD}\) and arrow \(C \to D\).
+
+\begin{theorem}[{binary-\(A\) saturation}]\label{theorem:4}
+
+For every finite cardinality vector with \(\vert A \vert \le 2\) and arbitrary finite \(\vert B \vert ,\allowbreak \vert C \vert ,\allowbreak \vert D \vert\), the graph \(G _{e}\) (and hence \(G _{f} ,\allowbreak G _{g}\)) realizes every joint probability distribution \(P ( A ,\allowbreak B ,\allowbreak C ,\allowbreak D )\).
+
+\end{theorem}
+
+\begin{proof}
+
+If \(A\) has only one positive value, the ordinary chain rule for \(( B ,\allowbreak C ,\allowbreak D )\) suffices. Otherwise let \(A\) take two positive values \(\{ 0 ,\allowbreak 1 \}\) with conditional \(B\) distributions \(\mu ( b ) = P ( B = b \vert A = 0 )\) and \(\nu ( b ) = P ( B = b \vert A = 1 )\).
+
+\emph{Case 1 (heavy branch):} There exists \(h\) with \(\mu ( h ) + \nu ( h ) \ge 1\) (this always holds when \(\vert B \vert \le 2\), since \(\sum _{b} ( \mu ( b ) + \nu ( b ) ) = 2\)). Define subprobabilities \(t _{a} ( b ,\allowbreak c ,\allowbreak d ) = P ( B = b ,\allowbreak C = c ,\allowbreak D = d \vert A = a )\) for \(b \ne h\). Their envelope satisfies:
+
+\[
+\sum _{b \ne h ,\allowbreak c ,\allowbreak d} \max _{a} t _{a} ( b ,\allowbreak c ,\allowbreak d ) \le \sum _{a} P ( B \ne h \vert A = a ) = 2 - \mu ( h ) - \nu ( h ) \le 1 .
+\]
+
+Choose a probability distribution \(Q ( b ,\allowbreak c ,\allowbreak d ) \ge \max _{a} t _{a} ( b ,\allowbreak c ,\allowbreak d )\) supported on \(\{ b \ne h \}\) by placing any leftover mass on one off-\(h\) cell (if \(\vert B \vert = 1\), skip the proposal and use only the baseline below). Use \(W\) (\(\mathrm{BC}\)) to sample \(( b _{W} ,\allowbreak c _{W} ) \sim Q _{\mathrm{BC}}\) and independently use \(V\) (\(\mathrm{BD}\)) to sample a vector with entries \(V _{b ,\allowbreak c} \sim Q ( D \vert B = b ,\allowbreak C = c )\). Then \(( b _{W} ,\allowbreak c _{W} ,\allowbreak V _{b _{W} ,\allowbreak c _{W}} ) \sim Q\), and \(B\) sees both \(W\) and \(V\). Given \(A = a\) and proposal \(( b ,\allowbreak c ,\allowbreak d )\), \(B\) outputs \(b\) with probability \(t _{a} ( b ,\allowbreak c ,\allowbreak d ) / Q ( b ,\allowbreak c ,\allowbreak d ) \le 1\) and \(h\) otherwise (cells with \(Q = 0\) are never proposed). On \(B \ne h\), \(C\) emits \(c _{W}\) from \(W\) and \(D\) emits \(V _{B ,\allowbreak C}\) from \(V\). This produces exact conditional sublaw \(t _{a}\) on \(\{ B \ne h \}\).
+
+Independently of \(( W ,\allowbreak V )\), prepare \(( Y ,\allowbreak Z )\) via the one-branch construction for \(L ( a ,\allowbreak c ,\allowbreak d ) = P ( A = a ) P ( C = c ,\allowbreak D = d \vert A = a ,\allowbreak B = h )\) (completing null conditionals arbitrarily if \(P ( h \vert a ) = 0\)). Use this for \(A\) on every trial, and for \(( C ,\allowbreak D )\) when \(B = h\). Because the event \(B = h\) depends on \(( Y ,\allowbreak Z )\) only through \(A\), conditional on \(( A = a ,\allowbreak B = h )\) the \(( C ,\allowbreak D )\) law remains \(P ( C ,\allowbreak D \vert A = a ,\allowbreak B = h )\) with total probability \(P ( B = h \vert A = a )\).
+
+\emph{Case 2 (no heavy branch):} \(\mu ( b ) + \nu ( b ) \le 1\) for every \(b\). Minimize total diagonal mass \(\sum _{b} \pi ( b ,\allowbreak b )\) over the compact set of couplings \(\pi\) of \(( \mu ,\allowbreak \nu )\). If some \(\pi ( b ,\allowbreak b ) > 0\), inclusion-exclusion gives \(\pi ( i \ne b ,\allowbreak j \ne b ) = 1 - \mu ( b ) - \nu ( b ) + \pi ( b ,\allowbreak b ) \ge \pi ( b ,\allowbreak b ) > 0\), so some off-row, off-column cell \(( i ,\allowbreak j )\) has positive mass. Moving \(\epsilon = \min ( \pi ( b ,\allowbreak b ) ,\allowbreak \pi ( i ,\allowbreak j ) ) > 0\) from \(( b ,\allowbreak b )\) and \(( i ,\allowbreak j )\) to \(( b ,\allowbreak j )\) and \(( i ,\allowbreak b )\) preserves both marginals and strictly reduces diagonal mass. Hence a coupling \(( b _{0} ,\allowbreak b _{1} )\) with \(b _{0} \ne b _{1}\) almost surely exists. Put \(A \sim P ( A )\) in \(Y\) (\(\mathrm{AC}\)), put \(( b _{0} ,\allowbreak b _{1} )\) in \(V\) (\(\mathrm{BD}\)), and set \(B = b _{A}\). Then \(C\) knows \(A\) from \(Y\) and samples \(P ( C \vert A ,\allowbreak B )\), while \(D\) recovers \(A\) uniquely from \(( B ,\allowbreak V )\) and samples \(P ( D \vert A ,\allowbreak B ,\allowbreak C )\).
+
+Consequently, \(\vert A \vert = 3\) is the exact minimum \(A\)-alphabet size at which any Table III graph can fail saturation, attained simultaneously for all three by Theorem 2.
+
+\end{proof}
+
+\textbf{Refutation of AWS Conjecture 1 (with Opus 62's Definition 8 bridge G1).} Ansanelli, Wolfe, and Spekkens (\texttt{arXiv:2502.07891v3}, §2.1, p.~9) conjecture:
+
+\begin{quote}
+\textbf{Conjecture 1.} If a pDAG is nonalgebraic, this implies inequality constraints even when the cardinalities of all the visible variables have their smallest possible nontrivial values, i.e., \(c _{\mathrm{vis}} = ( 2 ,\allowbreak 2 ,\allowbreak \ldots )\).
+\end{quote}
+
+In AWS Definition 8, a pDAG \(G\) is algebraic if at every finite cardinality vector \(c\), the model \(M ( G ,\allowbreak c )\) (relative to its affine hull) is an algebraic set. To verify that \(G _{e} ,\allowbreak G _{f} ,\allowbreak G _{g}\) are nonalgebraic in AWS Definition 8's sense (and not only Khanna et al.'s sense), observe that at every cardinality vector \(c\), \(M ( G _{e} ,\allowbreak c )\) has nonempty interior in the probability simplex: the off-\(h\) proposal construction from Case 1 of Theorem 4 works verbatim for \emph{any} \(\vert A \vert\) whenever \(\sum _{a} P ( B \ne h \vert A = a ) \le 1\), which holds on the open set of strictly positive laws with \(P ( B \ne h \vert A = a ) < 1 / \vert A \vert\) for every \(a\). Any real algebraic set containing a nonempty open subset of the simplex's affine hull must contain the entire affine hull. Since Theorem 1 shows \(M ( G _{g} ,\allowbreak c )\) (and hence \(M ( G _{e} ,\allowbreak c ) ,\allowbreak M ( G _{f} ,\allowbreak c )\)) is a proper subset of the simplex, none of \(G _{e} ,\allowbreak G _{f} ,\allowbreak G _{g}\) is algebraic in AWS's Definition 8 sense. Combined with Theorem 4 (saturation at \(( 2 ,\allowbreak 2 ,\allowbreak 2 ,\allowbreak 2 )\)), each Table III graph separately refutes AWS Conjecture 1.
+
+\section{Refutation of AWS Conjecture 3 across all finite cardinalities}\label{refutation-of-aws-conjecture-3-across-all-finite-cardinalities}
+
+For a fixed cardinality vector \(c\), a support is the set of cells assigned positive probability.
+
+\begin{theorem}\label{theorem:5}
+
+Let \(S\) be any nonempty set of events on finite alphabets \(( A ,\allowbreak B ,\allowbreak C ,\allowbreak D )\). Suppose some value \(h\) of \(B\) occurs with every positive \(A\) symbol in \(S\) (for each \(a\) appearing in \(S\), there exist \(c ,\allowbreak d\) with \(( a ,\allowbreak h ,\allowbreak c ,\allowbreak d ) \in S\)). Then \(G _{e}\) realizes \(S\) exactly.
+
+\end{theorem}
+
+\begin{proof}
+
+Assign strictly positive weights to the \(h\)-slice \(S _{h} = \{ ( a ,\allowbreak c ,\allowbreak d ) : ( a ,\allowbreak h ,\allowbreak c ,\allowbreak d ) \in S \}\), normalize, and implement its \(( A ,\allowbreak C ,\allowbreak D )\) law by the one-branch construction on \(( Y ,\allowbreak Z )\). Its \(A\) marginal is positive on every \(a\) occurring in \(S\). Let \(W\) and \(V\) independently range with full support over \(\{ null \}\) together with one distinct label for each off-\(h\) event \(e = ( a ,\allowbreak b ,\allowbreak c ,\allowbreak d ) \in S\) with \(b \ne h\). Define \(B\) to emit \(b\) if \(W = V = ( a ,\allowbreak b ,\allowbreak c ,\allowbreak d )\) and \(A = a\); otherwise \(B\) emits \(h\). When \(B = h\), \(C\) and \(D\) use the one-branch decoders; when \(B \ne h\), \(C\) outputs the \(c\) coordinate of \(W\) and \(D\) outputs the \(d\) coordinate of \(V\). Every generated tuple lies in \(S\). Every event in \(S _{h}\) occurs with positive probability when \(W = V = null\), and every off-\(h\) event \(e = ( a ,\allowbreak b ,\allowbreak c ,\allowbreak d )\) occurs with positive probability when \(A = a\) and \(W = V = e\). This holds including singleton alphabets and empty off-\(h\) slices.
+
+Now let \(H\) be the latent-free DAG with observed arrows \(A \to C ,\allowbreak B \to C ,\allowbreak A \to D ,\allowbreak B \to D ,\allowbreak C \to D\) (complete DAG in order \(A ,\allowbreak B ,\allowbreak C ,\allowbreak D\) minus \(A \to B\)). \(H\) is a valid pDAG under AWS Definition 3, shares the visible nodes \(( A ,\allowbreak B ,\allowbreak C ,\allowbreak D )\), and respects the nodal ordering of AWS §7.3. Its observational model is the set of all distributions with \(A\) independent of \(B\). For every finite cardinality vector \(c\), every \(H\) support has \(( A ,\allowbreak B )\) projection equal to \(\operatorname{supp} ( A ) \times \operatorname{supp} ( B )\), so any \(h \in \operatorname{supp} ( B )\) meets every \(a \in \operatorname{supp} ( A )\). Theorem 5 therefore yields:
+
+\[
+\operatorname{S\text{-}profile} ( H ) \subseteq \operatorname{S\text{-}profile} ( G _{e} ) \subseteq \operatorname{S\text{-}profile} ( G _{f} ) \subseteq \operatorname{S\text{-}profile} ( G _{g} ) .
+\]
+
+(Moreover, on any \(H\) support one can preserve the \(A\) marginal and all conditional \(( C ,\allowbreak D \vert A ,\allowbreak B )\) laws by setting \(P ( B \ne h \vert A = a ) \le 1 / \vert \operatorname{supp} ( A ) \vert\) and using the off-\(h\) proposal construction, so every \(H\) support admits a law in \(M ( H ) \cap M ( G _{e} )\).)
+
+Yet \(H\) realizes the six-cell biased law of §1, Theorem 1's law, and Theorem 3's full-support noisy law, whereas \(G _{g}\) excludes all three. Thus \(\operatorname{M\text{-}profile} ( H )\) is not contained in \(\operatorname{M\text{-}profile} ( G _{g} )\).
+
+\end{proof}
+
+\textbf{Distinguishing the three readings of AWS Conjecture 3.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{All-cardinality dominance (literal statement, AWS §5.2, p.~36):} ``If it is possible to find a probability distribution that is realizable by the pDAG \(G\) but not by the pDAG \(G ^{\prime}\), then there is a support that is realizable by \(G\) but not by \(G ^{\prime}\). In other words, the converse of Eq. (9) holds.'' \textbf{Refuted} for \(G _{e} ,\allowbreak G _{f} ,\allowbreak G _{g}\) by Theorem 5 with \(G = H\), and \textbf{refuted directly by the nested pair \(( G ,\allowbreak G ^{\prime} ) = ( K ,\allowbreak G _{g} )\)} (\(G _{g} \le K\)) via Theorem 10 below.
+\item
+  \emph{Fixed-cardinality equivalence (AWS's own named route, §7.3 p.~49 and §8 p.~51):} AWS write in §8: ``if two causal structures have the same set of unrealizable supports for a certain assignment of cardinalities of the visible variables, does this mean that they have the same set of realizable distributions for those cardinalities? \ldots{} if one can show that any of these mDAGs cannot realize every probability distribution on binary variables, one has found a counter-example.'' \textbf{Refuted} at \(( 2 ,\allowbreak 2 ,\allowbreak 2 ,\allowbreak 2 )\) by Theorem 6 plus the binary-\(A\) support lemma (\(G _{a} \ldots G _{d}\) vs \(K\)), and at \(( 3 ,\allowbreak 2 ,\allowbreak 3 ,\allowbreak 3 )\) by Theorems 2 and 9 (\(G _{e} \ldots G _{g}\) vs \(K\)).
+\item
+  {\raggedright\emph{All-cardinality equivalence} (``\(\operatorname{S\text{-}profile} ( G ) \allowbreak = \operatorname{S\text{-}profile} ( G ^{\prime} )\) implies \(\operatorname{M\text{-}profile} ( G ) \allowbreak = \operatorname{M\text{-}profile} ( G ^{\prime} )\)''): \textbf{Refuted} by Theorem 10 below, which proves \(\operatorname{S\text{-}profile} ( G _{g} ) = \operatorname{S\text{-}profile} ( K )\) at every finite cardinality vector while \(\operatorname{M\text{-}profile} ( G _{g} ) \ne \operatorname{M\text{-}profile} ( K )\). (Whether \(\operatorname{S\text{-}profile} ( G _{e} ) = \operatorname{S\text{-}profile} ( K )\) or \(\operatorname{S\text{-}profile} ( G _{f} ) = \operatorname{S\text{-}profile} ( K )\) also holds at all finite cardinalities remains open.)\par}
+\end{enumerate}
+
+\section{\texorpdfstring{Binary probability witnesses for \(G _{a} \ldots G _{d}\) and binary-\(A\) support saturation}{Binary probability witnesses for G \_\{a\} \textbackslash ldots G \_\{d\} and binary-A support saturation}}\label{binary-probability-witnesses-for-g_a..g_d-and-binary-a-support-saturation}
+
+\begin{theorem}\label{theorem:6}
+
+Let \(A\) be a fair bit and \(B\) an independent bit with \(P ( B = 0 ) = r\), \(0 < r < 1\). Set \(( C ,\allowbreak D ) = ( A ,\allowbreak 0 )\) on \(B = 0\) and \(( 0 ,\allowbreak A )\) on \(B = 1\). If \(r > 1 / 2\), this law is incompatible with \(G _{a} ,\allowbreak G _{b}\). If \(r < 1 / 2\), it is incompatible with \(G _{c} ,\allowbreak G _{d}\).
+
+\end{theorem}
+
+\begin{proof}
+
+For \(G _{b}\) (roots \(Y ,\allowbreak Z ,\allowbreak W ,\allowbreak T\) on \(\mathrm{AC} ,\allowbreak \mathrm{AD} ,\allowbreak \mathrm{BC} ,\allowbreak \mathrm{CD}\)), \(D\) does not see \(W\). On branch 1, replacing \(K _{C} ( 0 \vert 1 ,\allowbreak . )\) by 1 under the branch-1 measure and integrating out \(W\) (independent of \(A ,\allowbreak Z ,\allowbreak T\)) gives \(E [ P ( A = a \vert Z ) ( 1 - r ) ( 1 - K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak Z ,\allowbreak T ) ) ] = 0\). Since \(1 - r > 0\) and \(T\) is independent of \(( A ,\allowbreak Z )\), at most one \(a\) is possible at almost every \(z\), so \(A\) is a function of \(Z\). Then \(( Y ,\allowbreak W ,\allowbreak T )\) is independent of \(A\), and \(r = P ( B = 0 ,\allowbreak C = a \vert A = a ) \le E [ K _{C} ( a \vert 0 ,\allowbreak Y ,\allowbreak W ,\allowbreak T ) ]\). Summing over \(a\) yields \(2 r \le 1\), ruling out \(r > 1 / 2\) for \(G _{b}\) and \(G _{a}\). Symmetrically, in \(G _{d}\) (roots \(Y ,\allowbreak Z ,\allowbreak V ,\allowbreak T\) on \(\mathrm{AC} ,\allowbreak \mathrm{AD} ,\allowbreak \mathrm{BD} ,\allowbreak \mathrm{CD}\)), \(C\) does not see \(V\); branch 0 forces \(A\) to be a function of \(Y\), making \(( Z ,\allowbreak V ,\allowbreak T )\) independent of \(A\), so \(1 - r \le E [ K _{D} ( a \vert 1 ,\allowbreak 0 ,\allowbreak Z ,\allowbreak V ,\allowbreak T ) ]\) and \(2 ( 1 - r ) \le 1\), ruling out \(r < 1 / 2\) for \(G _{d}\) and \(G _{c}\).
+
+\emph{Strictly positive binary witnesses.} Using Theorem 3's notation with \(r _{a} ,\allowbreak s _{a} > 0\), for \(G _{b}\) set \(f _{a} ( y ) = E _{W ,\allowbreak T} [ K _{B} ( 0 \vert a ,\allowbreak W ) K _{C} ( c _{a} \vert 0 ,\allowbreak y ,\allowbreak W ,\allowbreak T ) ] \le r _{a}\) and \(g _{a} ( z ) = E _{T} [ K _{D} ( d _{a} \vert 1 ,\allowbreak c _{*} ,\allowbreak z ,\allowbreak T ) ] \le 1\). Conditional on \(A = a\), \(E [ f _{a} \vert a ] = r _{a} - e0 _{a}\) and \(E [ g _{a} \vert a ] \ge 1 - e1 _{a} / s _{a}\). Applying \(( r _{a} - f _{a} ) ( 1 - g _{a} ) \ge 0\) and Cauchy-Schwarz yields \(\sum _{a} \sqrt{p _{a} [ r _{a} - e0 _{a} - r _{a} e1 _{a} / s _{a} ] _{+}} \le 1\). Symmetrically for \(G _{d}\), \(\sum _{a} \sqrt{p _{a} [ s _{a} - e1 _{a} - s _{a} e0 _{a} / r _{a} ] _{+}} \le 1\). Mixing \(r = 3 / 4\) (for \(G _{b}\)) or \(r = 1 / 4\) (for \(G _{d}\)) with weight \(1 / 20\) of uniform binary noise gives minimum cell mass \(1 / 320\) and squared left sides \(753 / 560 > 1\) and \(2297 / 1680 > 1\).
+
+\end{proof}
+
+\textbf{Binary-\(A\) support lemma.} For every finite support \(S\) with \(\vert A \vert \le 2\) and arbitrary finite \(B ,\allowbreak C ,\allowbreak D\), both \(G _{a}\) and \(G _{c}\) realize \(S\).
+
+\begin{proof}
+
+One positive \(A\) symbol is trivial. If both positive \(A\) symbols allow at least two \(B\) values each, every feasible \(( a ,\allowbreak b )\) extends to a plan \(( b _{0} ,\allowbreak b _{1} )\) with distinct feasible entries. Put a full-support distribution on these plans and set \(B = b _{A}\). In \(G _{a}\), put \(A\) in \(\mathrm{AD}\) and the plan in \(\mathrm{BC}\) (\(C\) recovers \(A\) from \(B\) and the plan; \(D\) reads \(A\) from \(\mathrm{AD}\)). In \(G _{c}\), put \(A\) in \(\mathrm{AC}\) and the plan in \(\mathrm{BD}\). Both then sample with full support over allowed outputs. If instead symbol \(0\) allows only \(B = h\), then off-\(h\) values identify \(A = 1\). If \(A = 1\) does not allow \(h\), \(B\) always identifies \(A\). If \(A = 1\) allows \(h\), realize the \(h\)-slice by the one-branch construction on \(( Y ,\allowbreak Z )\), let \(B\) output \(h\) on \(A = 0\) and draw with full support over allowed \(b\) on \(A = 1\) using private noise, run the one-branch decoders on \(h\), and draw allowed \(( c ,\allowbreak d )\) for \(( A = 1 ,\allowbreak B = b )\) when \(b \ne h\).
+
+\end{proof}
+
+\section{\texorpdfstring{Strict chain \(G _{e} < G _{f} < G _{g} < K\) and the exact seven-graph partial order}{Strict chain G \_\{e\} \textless{} G \_\{f\} \textless{} G \_\{g\} \textless{} K and the exact seven-graph partial order}}\label{strict-chain-g_e-g_f-g_g-k-and-the-exact-seven-graph-partial-order}
+
+\begin{theorem}\label{theorem:7}
+
+Over unrestricted finite alphabets, the inclusions \(G _{e} < G _{f} < G _{g} < K\) are all strict. Moreover, the induced observational partial order on the seven graphs of AWS Figure 7.2 has generating strict inclusions \(a < b ,\allowbreak c < d ,\allowbreak a < e ,\allowbreak c < e ,\allowbreak b < f ,\allowbreak d < f ,\allowbreak e < f ,\allowbreak f < g\), with all remaining pairs incomparable. In particular, this settles all five open classical-equivalence pairs among these seven graphs listed in Elie Wolfe~\cite{wolfe}'s 2026-11-24 working notes (\texttt{open\_classes.md} §3.3: \texttt{a/b}, \texttt{c/d}, \texttt{e/f}, \texttt{f/g}, and \texttt{e/g}).
+
+\end{theorem}
+
+\begin{proof}[{Proof of \(G _{e} < G _{f}\) (and \(b ,\allowbreak d\) not below \(e\))}]
+
+Let \(A\) be uniform on \(Z _{3}\), and \(B\) independent with \(P ( B = 0 ) = 3 / 5\), \(P ( B = 1 ) = s = 2 / 5\). On \(B = 0\), set \(( C ,\allowbreak D ) = ( A ,\allowbreak 0 )\). On \(B = 1\), let \(C\) be uniform on \(Z _{3}\) independent of \(A\), and set \(D = A\). This is realized in \(G _{f}\) (and already in \(G _{b}\) and \(G _{d}\)) by setting \(Y = A\) and using a uniform \(\mathrm{CD}\) pad \(T\) so \(C = A + T \bmod 3\) and \(D = C - T\) on \(B = 1\).
+
+In \(G _{e}\), let \(q _{a} ( w ) = E _{V} [ K _{B} ( 0 \vert a ,\allowbreak w ,\allowbreak V ) ]\). Since \(C\) does not see \(V\), two symbols sharing a row \(y\) on positive measure must have disjoint positive sets for \(q _{a} ( w )\) almost everywhere, impossible since \(3 / 5 + 3 / 5 > 1\). Thus \(A\) is a function of \(Y\), so conditional on \(A = a\), \(( Y ,\allowbreak W )\) is independent of \(( Z ,\allowbreak V )\) and \(( Z ,\allowbreak V )\) keeps its unconditional law. Set \(p _{ac} = E [ K _{C} ( c \vert 1 ,\allowbreak Y ,\allowbreak W ) \vert A = a ]\) and \(v _{ca} = E [ K _{D} ( a \vert 1 ,\allowbreak c ,\allowbreak Z ,\allowbreak V ) ]\). Dropping \(K _{B} ( 1 \vert a ,\allowbreak W ,\allowbreak V ) \le 1\) in the factorization of \(P ( B = 1 ,\allowbreak C = c ,\allowbreak D = a \vert A = a )\) gives \(s / 3 \le p _{ac} v _{ca}\) for all nine \(( a ,\allowbreak c )\) pairs. Since \(\sum _{c} p _{ac} = 1\) and \(\sum _{a} v _{ca} \le 1\), summing square roots and applying Cauchy-Schwarz gives \(9 \sqrt{s / 3} \le \sqrt{( \sum p _{ac} ) ( \sum v _{ca} )} \le 3\), so \(3 s \le 1\), contradicting \(3 ( 2 / 5 ) = 6 / 5\).
+
+\end{proof}
+
+\begin{proof}[{Proof of \(G _{f} < G _{g}\)}]
+
+Take the fair switch of Theorem 1 with \(A\) uniform on four symbols \(\{ ( 0 ,\allowbreak 0 ) ,\allowbreak ( 0 ,\allowbreak 1 ) ,\allowbreak ( 1 ,\allowbreak 0 ) ,\allowbreak ( 1 ,\allowbreak 1 ) \}\). \(G _{g}\) realizes it with independent fair bits \(Y ,\allowbreak Z ,\allowbreak X\): set \(A = ( Y ,\allowbreak Z )\) and \(B = X \oplus Y \oplus Z\). On \(B = 0\), \(C\) knows \(Y\) and \(B \oplus X = Y \oplus Z\), recovering \(A\); on \(B = 1\), \(C = 0\) and \(D\) knows \(Z\) and \(B \oplus X\), recovering \(A\).
+
+In fact, \(G _{f}\) cannot realize a fair switch with \emph{any} \(A\) distribution on three or more positive symbols. Set \(q _{a} ( w ,\allowbreak v ) = K _{B} ( 0 \vert a ,\allowbreak w ,\allowbreak v )\) (mean \(1 / 2\)). Because the \(\mathrm{CD}\) root \(T\) is independent of \(( A ,\allowbreak Y ,\allowbreak Z ,\allowbreak W ,\allowbreak V )\), if \(a\) shares a row with another symbol \(j\) on positive measure, \(C\)'s branch-0 decoder forces \(E _{V} [ q _{a} ( w ,\allowbreak V ) ]\) and \(E _{V} [ q _{j} ( w ,\allowbreak V ) ]\) to have disjoint supports almost everywhere; both have mean \(1 / 2\), so both are \(\{ 0 ,\allowbreak 1 \}\) indicators almost everywhere. Since a \([ 0 ,\allowbreak 1 ]\) random variable whose conditional expectation is \(\{ 0 ,\allowbreak 1 \}\) equals that conditional expectation almost surely, \(q _{a} ( W ,\allowbreak V )\) is a deterministic bit function of \(W\) alone. Symmetrically, if \(a\) shares a column with another symbol, branch 1 forces \(q _{a} ( W ,\allowbreak V )\) to be a deterministic bit function of \(V\) alone. Because \(W\) and \(V\) are independent and \(E [ q _{a} ] = 1 / 2\), \(q _{a}\) cannot equal both a function of \(W\) and a function of \(V\) almost surely. Thus each positive symbol \(a\) either shares no row with any other symbol or shares no column.
+
+If some \(a\) has exclusive rows (positive measure of \(y\) where \(P ( A = a \vert Y = y ) = 1\)), then \(E _{Z} [ K _{A} ( a \vert y ,\allowbreak Z ) ] = 1\) on that positive-measure row set. By Fubini's theorem on \(K _{A} ( a \vert y ,\allowbreak z ) \le 1\), \(K _{A} ( a \vert y ,\allowbreak z ) = 1\) for almost every \(( y ,\allowbreak z )\) in \(( \text{ exclusive rows } ) \times Z\), so \(P ( A = a \vert Z = z ) > 0\) for almost every \(z\). Consequently \(a\) shares columns with every other positive symbol, so no other symbol can have exclusive columns; hence every other symbol has exclusive rows, which in turn forces \(a\) to share no row, and \(A\) is a function of \(Y\). Then every column contains every positive symbol, so the \(G _{g}\) column capacity \(\vert T ( z ) \vert \le 2\) (since \(G _{f} \le G _{g}\) keeping \(Y ,\allowbreak Z\) unchanged) forces at most two positive symbols. If no \(a\) has exclusive rows, every \(a\) has exclusive columns, and the symmetric argument again forces at most two symbols.
+
+\end{proof}
+
+\textbf{Completing the seven-graph order.} Structural inclusions give all eight listed edges. For all non-inclusions: the \(r \le 1 / 2\) binary switch lies in \(G _{a}\) (put \(A\) in \(Z\), let \(W\) propose a fair bit, accept \(B = 0\) on \(W = A\) with probability \(2 r\)) and not in \(G _{c} ,\allowbreak G _{d}\); the \(r \ge 1 / 2\) switch lies in \(G _{c}\) (put \(A\) in \(Y\), use \(V\) to propose on \(B = 1\) with probability \(2 ( 1 - r )\)) and not in \(G _{a} ,\allowbreak G _{b}\); both lie in \(G _{e}\) by Theorem 4; the one-time pad lies in \(G _{b} ,\allowbreak G _{d}\) and not in \(G _{e}\) (hence not in \(G _{a} ,\allowbreak G _{c}\)); and the four-symbol fair switch lies in \(G _{g}\) and not in \(G _{f}\).
+
+\section{Exact characterization on fair and biased switches}\label{exact-characterization-on-fair-and-biased-switches}
+
+\begin{theorem}\label{theorem:8}
+
+Let \(A\) have \(n\) positive symbols of masses \(p _{1} ,\allowbreak \ldots ,\allowbreak p _{n}\), let \(B\) be an independent fair bit, and set \(( C ,\allowbreak D ) = ( A ,\allowbreak 0 )\) on \(B = 0\) and \(( 0 ,\allowbreak A )\) on \(B = 1\). This distribution belongs to \(G _{g}\) if and only if either:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  some symbol \(k\) satisfies \(\sum _{i \ne k} \sqrt{p _{i}} \le 1\); or
+\item
+  \(n = 4\) and the four masses, ordered in a \(2 \times 2\) table, form a product distribution (\(p _{11} p _{22} = p _{12} p _{21}\)).
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+
+\emph{Necessity:} Connect two symbols \(i ,\allowbreak j\) if they share a row or column on positive measure. Each row contains symbols of one connected component almost surely, as does each column; hence the component of \(A\) is both a \(Y\)-function and a \(Z\)-function, so it is constant and the graph is connected. For \(n = 1\) condition 1 holds, so assume \(n \ge 2\). Along every edge, \(q _{i} ( X )\) and \(q _{j} ( X )\) are complementary \(\{ 0 ,\allowbreak 1 \}\) indicators almost everywhere, partitioning the symbols into two classes (\(\phi\) and \(1 - \phi\)) with no same-class sharing.
+
+Represent each row by an ordered pair of candidates (one per class, using a row dummy when a class is absent) and each column likewise with distinct column dummies. Because \(A \in R ( Y ) \cap T ( Z )\) almost surely and \(Y ,\allowbreak Z\) are independent, every positive row type agrees with every positive column type in at least one coordinate. If every pair of positive row types agrees in at least one coordinate, all rows share one fixed coordinate (two rows sharing coordinate 1 and differing in coordinate 2 force all other rows to carry that coordinate 1, unless all second coordinates were already identical). Since both classes occur, that fixed coordinate is a real symbol \(k\). If only one row type occurs, \(n \le 2\) and condition 1 holds; otherwise \(k\) is the sole symbol of its class, the other class has pairwise disjoint row sets and pairwise disjoint column sets, and Cauchy-Schwarz yields condition 1. If instead two positive row types \(( i ,\allowbreak j )\) and \(( k ,\allowbreak l )\) differ in both coordinates, every positive column type must be \(( i ,\allowbreak l )\) or \(( k ,\allowbreak j )\). One column type gives \(n \le 2\); both column types force all rows to be \(( i ,\allowbreak j )\) or \(( k ,\allowbreak l )\), making all four entries real and distinct across classes, so \(A\) equals the unique agreeing symbol per cell and independent row/column types give condition 2.
+
+\emph{Sufficiency:} In case 1, let \(Y ,\allowbreak Z\) independently pick each \(i \ne k\) with probability \(\sqrt{p _{i}}\) and put leftover mass on a dummy; set \(A = i\) if \(Y = Z = i \ne \text{ dummy }\) and \(A = k\) otherwise, and set \(B = X \oplus \mathbf{1} \{ A \ne k \}\) for an independent fair bit \(X\). Knowing \(( B ,\allowbreak X )\) tells both decoders whether \(A = k\), and otherwise \(Y\) or \(Z\) reveals \(i\). In case 2, draw independent row and column bits \(Y ,\allowbreak Z\) with the product margins, label cells by \(A = ( Y ,\allowbreak Z )\), and set \(B = X \oplus Y \oplus Z\).
+
+\end{proof}
+
+\textbf{Biased switches.} For independent \(B\) with \(r = P ( B = 0 ) \ne 1 / 2\) (\(0 < r < 1\)), each of \(G _{e} ,\allowbreak G _{f} ,\allowbreak G _{g}\) realizes the \(n\)-symbol switch \textbf{if and only if} \(n \min ( r ,\allowbreak 1 - r ) \le 1\), regardless of the positive \(A\) masses. Necessity follows from the shortest-certificate argument (forcing \(A = g ( Y )\) when \(r > 1 / 2\) or \(A = g ( Z )\) when \(r < 1 / 2\)); sufficiency places \(A\) in \(Y\) (or \(Z\)) and proposes uniformly via \(\mathrm{BD}\) (or \(\mathrm{BC}\)) with acceptance \(n ( 1 - r )\) (or \(nr\)), already working in \(G _{c}\) (or \(G _{a}\)). On the uniform four-symbol switch, the \(G _{g}\)-compatible biases are \([ 0 ,\allowbreak 1 / 4 ] \cup \{ 1 / 2 \} \cup [ 3 / 4 ,\allowbreak 1 ]\), while \(G _{e}\) and \(G _{f}\) omit the isolated point \(1 / 2\).
+
+\section{\texorpdfstring{Ternary-\(A\) support saturation}{Ternary-A support saturation}}\label{ternary-a-support-saturation}
+
+\begin{theorem}\label{theorem:9}
+
+For every nonempty support \(S\) on finite alphabets with \(\vert A \vert \le 3\) and arbitrary finite \(B ,\allowbreak C ,\allowbreak D\), the graph \(G _{e}\) (hence \(G _{f} ,\allowbreak G _{g}\)) realizes \(S\). Thus \(S ( G _{e} ,\allowbreak c ) = S ( K ,\allowbreak c )\) whenever \(c _{A} \le 3\), even though Theorem 2 separates \(M ( G _{g} ,\allowbreak ( 3 ,\allowbreak 2 ,\allowbreak 3 ,\allowbreak 3 ) )\) from \(M ( K ,\allowbreak ( 3 ,\allowbreak 2 ,\allowbreak 3 ,\allowbreak 3 ) )\).
+
+\end{theorem}
+
+\begin{proof}
+
+The case \(\vert A \vert \le 2\) is the binary-\(A\) support lemma. Assume three positive \(A\) symbols with nonempty feasible \(B\)-lists \(L _{a}\). Call \(a\) a singleton if \(\vert L _{a} \vert = 1\). If some \(h\) lies in all three lists, Theorem 5 applies. Otherwise every \(b\) lies in at most two lists.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{No singletons:} Every allowed \(( a ,\allowbreak b )\) extends to an injective plan assigning distinct feasible \(B\) values to all three symbols: deleting \(b\) leaves the other two lists nonempty, and failure of distinct representatives would force both residual lists to be the same singleton \(\{ t \}\), making both original lists \(\{ b ,\allowbreak t \}\) and placing \(b\) in all three lists. Place a full-support family of covering injective plans in \(V\) (\(\mathrm{BD}\)) and set \(A = Y\) (\(\mathrm{AC}\)). \(C\) reads \(A\) from \(Y\), and \(D\) infers \(A\) from \(( B ,\allowbreak V )\).
+\item
+  \emph{One singleton (\(0\), forced value \(h\)):} If neither \(1\) nor \(2\) allows \(h\), reserve a separate \(Y\) value for \(A = 0\) (always emitting \(h\)), put \(\{ 1 ,\allowbreak 2 \}\) in \(Y\), and use two-symbol injective \(\mathrm{BD}\) plans. If only \(1\) allows \(h\), let \(Y\) select a group \(\{ non - 2 ,\allowbreak 2 \}\): in \(non - 2\), implement the \(h\)-slice on \(\{ 0 ,\allowbreak 1 \}\) via the one-branch construction on \(( Y ,\allowbreak Z )\); independently let \(V\) draw injective feasible plans \(( b _{1} ,\allowbreak b _{2} )\) covering all requests for \(\{ 1 ,\allowbreak 2 \}\) (possible since \(\vert L _{2} \vert \ge 2\) avoids any \(b _{1}\), and \(h \in L _{1} \setminus L _{2}\) avoids any \(b _{2}\)). Set \(B = h\) on \(0\) and \(B = b _{A}\) on \(1 ,\allowbreak 2\). At \(h\), run the baseline decoders (every baseline event on \(1\) survives because \(b _{1} = h\) occurs independently of \(( Y ,\allowbreak Z )\)). At \(b \ne h\), \(C\) knows whether \(A = 2\) from \(Y\) (else \(A = 1\)), and \(D\) separates \(1\) and \(2\) from \(( B ,\allowbreak V )\).
+\item
+  \emph{At least two singletons:} If all three are singletons, sample the forced \(B\) value by \(Y\) and run an independent one-branch block per \(B\) group. Otherwise let \(F\) be the sole flexible symbol. For each positive \(b\), prepare an independent one-branch block with local outcome \(A _{b}\) ranging with full support over anchors at \(b\) plus a marker \(*\) (giving each anchor its \(b\)-support and \(*\) the \(F\)-support at \(b\), or any nonempty support if \(b \notin L _{F}\)). Collect all block row roots in \(Y\) and column roots in \(Z\). Set \(A\) to the first anchor appearing among the \(A _{b}\) in a fixed \(b\)-order, or \(F\) if every \(A _{b} = *\). Set \(B\) to the forced \(b\) on an anchor and draw with full support over \(L _{F}\) on \(F\). \(C\) and \(D\) run block \(B\). Whenever an anchor is selected its own block outputs that anchor; whenever \(F\) is selected every block outputs \(*\). Every anchor event occurs when all other blocks output \(*\), and every \(F\) event occurs when all blocks output \(*\).
+\end{itemize}
+
+\end{proof}
+
+\textbf{Additional \(G _{g}\) support restriction.} At arbitrary finite alphabets, if every positive \(A\) symbol has \(\vert L _{a} \vert \ge 2\), \(G _{g}\) realizes \(S\): pick a default symbol \(k\), draw independent \(Y ,\allowbreak Z\) with full support on \(( A \setminus \{ k \} ) \cup \{ \text{ dummy } \}\), set \(A = a\) when \(Y = Z = a\) and \(k\) otherwise, and let \(X\) draw feasible plans \(f\) with \(f ( a ) \ne f ( k )\) for all \(a \ne k\) (every \(( a ,\allowbreak b )\) occurs in such a plan). Then \(B = f ( A )\) tells both decoders via \(( B ,\allowbreak X )\) whether \(A = k\), and otherwise \(Y\) (at \(C\)) and \(Z\) (at \(D\)) reveal \(A\). The same holds if \(k\) is flexible and \(L _{k}\) misses all forced anchor values.
+
+\section{\texorpdfstring{All-cardinality support saturation of \(G _{g}\) (and binary-\(B\) support saturation of \(G _{e}\))}{All-cardinality support saturation of G \_\{g\} (and binary-B support saturation of G \_\{e\})}}\label{all-cardinality-support-saturation-of-g_g-and-binary-b-support-saturation-of-g_e}
+
+\begin{theorem}[{\(\operatorname{S\text{-}profile} ( G _{g} ) = \operatorname{S\text{-}profile} ( K )\) at every finite alphabet size}]\label{theorem:10}
+
+For every finite cardinality vector \(( d _{A} ,\allowbreak d _{B} ,\allowbreak d _{C} ,\allowbreak d _{D} )\) and every nonempty support \(S \subseteq A \times B \times C \times D\), the Table III graph \(G _{g}\) realizes \(S\) using finite independent uniform latent sources. Hence \(\operatorname{S\text{-}profile} ( G _{g} ) = \operatorname{S\text{-}profile} ( K )\), even though \(\operatorname{M\text{-}profile} ( G _{g} ) \ne \operatorname{M\text{-}profile} ( K )\). For the smaller graphs \(G _{e}\) and \(G _{f}\), the split-request version of the construction realizes every finite support with \(\vert B \vert \le 2\) and arbitrary finite \(A ,\allowbreak C ,\allowbreak D\) (and every support with no outer symbols, or where every outer symbol has at least three branches or a branch never named in a primary diversion).
+
+\end{theorem}
+
+\begin{proof}[{Proof for \(G _{g}\)}]
+
+Drop unused \(A\) and \(B\) symbols. Write \(R _{a} ( b ) = \{ c : exists d ,\allowbreak ( a ,\allowbreak b ,\allowbreak c ,\allowbreak d ) \in S \}\) and \(L _{a} = \{ b : R _{a} ( b ) \text{ nonempty } \}\). Call \(a\) an \emph{anchor} if \(\vert L _{a} \vert = 1\), and \emph{flexible} if \(\vert L _{a} \vert \ge 2\). For each branch \(b\), let \(G _{b} = \bigcup _{L _{a} = \{ b \}} R _{a} ( b )\) be its set of \emph{grounded tags}. A \emph{pin} \(( b ,\allowbreak j )\) on a row means \(C\) outputs \(j\) whenever that row receives \(B = b\). It suffices to construct deterministic kernels \(A ( Y ,\allowbreak Z )\), \(B ( A ,\allowbreak X )\), \(C ( B ,\allowbreak Y ,\allowbreak X )\), and a decoder \(\operatorname{dec} ( B ,\allowbreak C ,\allowbreak Z ,\allowbreak X )\) on finite independent uniform roots \(Y ,\allowbreak Z ,\allowbreak X\) that emit exactly the triples \(( a ,\allowbreak b ,\allowbreak c )\) with \(c \in R _{a} ( b )\) and satisfy \(\operatorname{dec} ( B ,\allowbreak C ,\allowbreak Z ,\allowbreak X ) = A\) on every root tuple \(( y ,\allowbreak z ,\allowbreak x )\); node \(D\) then draws uniformly from the nonempty fiber \(\{ d : ( \operatorname{dec} ,\allowbreak B ,\allowbreak C ,\allowbreak d ) \in S \}\) (foldable into an extra uniform coordinate of \(Z\) or \(X\)).
+
+\emph{Primary branch and pin injections.} Pick \(h\) maximizing \(\vert G _{h} \vert\) among used \(B\) values (ties broken arbitrarily). Partition \(A\) into \emph{primary symbols} (\(h \in L _{a}\), including \(h\)-anchors), \emph{outer symbols} (flexible, \(h \notin L _{a}\)), and \emph{nonprimary anchors}. Let \(I = \bigcup _{a} R _{a} ( h )\) (nonempty) and \(Q _{i} = \{ a : i \in R _{a} ( h ) \}\) (nonempty for each \(i \in I\)). An index \(i \in I\) is \emph{grounded} iff \(i \in G _{h}\) (equivalently, \(Q _{i}\) contains an \(h\)-anchor). For every \(b \ne h\), since \(\vert G _{b} \vert \le \vert G _{h} \vert\), fix an injection \(\phi _{b} : G _{b} \to G _{h}\). At each grounded \(i \in G _{h}\), define the partial pin map \(P _{i}\) setting \(P _{i} ( b ) = j\) whenever \(\phi _{b} ( j ) = i\) (at most one pin per branch per protected row, and at most one protected row per grounded atom \(( b ,\allowbreak j )\)).
+
+\emph{Rows (\(Y\)).} Every row carries a primary index \(i \in I\) and outputs \(i\) when \(B = h\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For each grounded \(i \in G _{h}\): include a \emph{plain} row (no pins) and, if \(P _{i}\) is nonempty, a \emph{protected} row carrying the pins of \(P _{i}\).
+\item
+  For each ungrounded \(i \in I \setminus G _{h}\): for each \(b \ne h\), set \(U _{ib} = G _{b} \cap ( \bigcap _{a \in Q _{i}} R _{a} ( b ) )\) (taking \(R _{a} ( b ) = \varnothing\) if \(b \notin L _{a}\)). Note that \(U _{ib} \subseteq G _{b}\), so ungrounded rows can pin grounded atoms \(( b ,\allowbreak j )\). The state list at \(b\) consists of a pin \(( b ,\allowbreak j )\) for each \(j \in U _{ib}\), together with a \emph{wildcard} (no pin) if \(U _{ib} = \varnothing\) or some \(a \in Q _{i}\) has an output in \(R _{a} ( b ) \setminus U _{ib}\). Every state list is nonempty. Form rows covering all marginal states across \(b \ne h\) (e.g., all Cartesian products or cyclic tuples of the state lists; one unpinned row if \(\vert B \vert = 1\)).
+\item
+  Choose one index \(i _{0} \in G _{h}\) if \(G _{h} \ne \varnothing\), and any \(i _{0} \in I\) if \(G _{h} = \varnothing\). For each outer symbol \(t\), add a distinct unpinned plain row at \(i _{0}\) marked \(t\).
+\end{enumerate}
+
+\emph{Columns (\(Z\)).} Each column stores one primary label \(p _{i} \in Q _{i}\) for every \(i \in I\), may \emph{block} at most one nonprimary grounded atom \(e = ( b ,\allowbreak j )\) (\(b \ne h ,\allowbreak j \in G _{b}\)) together with a designated \emph{owner} (an anchor at \(b\) with \(j \in R _{owner} ( b )\)), and may carry an outer mark \(t\) only if unblocked. Use the following filler rule at every nontarget index \(i\):
+
+\begin{itemize}
+\tightlist
+\item
+  At grounded \(i\), set \(p _{i}\) to an \(h\)-anchor in \(Q _{i}\).
+\item
+  At ungrounded \(i\) in an unblocked column, set \(p _{i}\) to any symbol in \(Q _{i}\).
+\item
+  At ungrounded \(i\) in a column blocking \(( b ,\allowbreak j )\): if \(j \notin U _{ib}\), pick \(p _{i} \in Q _{i}\) with \(j \notin R _{p _{i}} ( b )\) (exists since \(j \in G _{b} \setminus U _{ib}\)); if \(j \in U _{ib}\) and the state list at \(b\) has a wildcard, pick \(p _{i} \in Q _{i}\) with \(R _{p _{i}} ( b ) \setminus U _{ib} \ne \varnothing\) (exists by the wildcard condition); otherwise pick any \(p _{i} \in Q _{i}\).
+\end{itemize}
+
+Include the following columns (filling all nontarget indices by the filler rule):
+
+\begin{itemize}
+\tightlist
+\item
+  For each \(i \in I\) and \(a \in Q _{i}\), a \emph{target column} with \(p _{i} = a\). If \(i\) is grounded and \(P _{i}\) has at least one \emph{bad pin} \(( b ,\allowbreak j )\) for \(a\) (\(b \in L _{a}\) and \(j \notin R _{a} ( b )\)), block one such bad pin with any owner; otherwise block nothing. (Blocking one bad pin replaces \(a\) by that pin's owner on the entire protected row at \(i\), neutralizing all bad pins at once.)
+\item
+  For every nonprimary anchor event \(( a ,\allowbreak b ,\allowbreak j )\) (\(L _{a} = \{ b \}\), \(j \in R _{a} ( b )\)), an \emph{anchor column} blocking \(( b ,\allowbreak j )\) with owner \(a\) and fillers everywhere.
+\item
+  For every outer symbol \(t\), an unblocked \emph{outer column} marked \(t\) with fillers everywhere.
+\end{itemize}
+
+Note the resulting inventory invariant: in \emph{every} column, every grounded index other than the column's own target index carries an \(h\)-anchor; hence the only divertible label at a grounded index is a target in its own target column. Also note that whenever any blocked column exists, some \(G _{b}\) is nonempty, so \(G _{h}\) is nonempty by maximality, so \(i _{0} \in G _{h}\); hence there are never marked rows at an ungrounded index when a blocked column exists.
+
+\emph{Requests (\(X\)) and kernels (\(A ,\allowbreak B ,\allowbreak C ,\allowbreak \operatorname{dec}\)).} Let \(X\) range over \texttt{none}, \emph{diversions} \(\operatorname{div} ( a ,\allowbreak b ,\allowbreak c )\) for every flexible primary \(a\) and \(b \ne h ,\allowbreak c \in R _{a} ( b )\), and \emph{outer requests} \(\operatorname{out} ( t ,\allowbreak b ,\allowbreak c )\) for every outer \(t\) and \(b \in L _{t} ,\allowbreak c \in R _{t} ( b )\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(A ( y ,\allowbreak z )\): (1) if \(y\) and \(z\) both carry outer mark \(t\), emit \(t\); (2) else if \(z\) blocks an atom \(( b ,\allowbreak j )\) pinned on \(y\) (on a protected grounded row or an ungrounded row pinning that grounded atom), emit \(z\)'s owner; (3) else emit \(p _{i ( y )} ( z )\). Cases (1) and (2) are disjoint because marked columns are unblocked and marked rows are unpinned.
+\item
+  \(B ( a ,\allowbreak x )\): a primary \(a\) emits \(b\) if \(x = \operatorname{div} ( a ,\allowbreak b ,\allowbreak c )\), else \(h\); a nonprimary anchor emits its sole branch; an outer \(t\) emits \(b\) if \(x = \operatorname{out} ( t ,\allowbreak b ,\allowbreak c )\), else a fixed function of \(( t ,\allowbreak x )\) choosing a feasible branch in \(L _{t}\) different from the diversion branch of \(x\) (exists since \(\vert L _{t} \vert \ge 2\) and \(h \notin L _{t}\)).
+\item
+  \(C ( b ,\allowbreak y ,\allowbreak x )\): on \(b = h\), output \(i ( y )\). Else if \(y\) pins \(b\), output its pin. Else if \(x = \operatorname{div} ( a ,\allowbreak b ,\allowbreak c )\) is a diversion at branch \(b\), choose the allowed set \(R _{a} ( b ) \setminus U _{i ( y ) ,\allowbreak b}\) (if \(i ( y )\) is ungrounded and that difference is nonempty) or \(R _{a} ( b )\) otherwise, and output \(c\) if \(c\) lies in this set, else a fixed element of it. In the remaining reachable case, \(y\) is marked \(t\): output \(c\) if \(x = \operatorname{out} ( t ,\allowbreak b ,\allowbreak c )\), else a fixed element of \(R _{t} ( b )\).
+\item
+  \(\operatorname{dec} ( b ,\allowbreak c ,\allowbreak z ,\allowbreak x )\): if \(b = h\), return \(p _{c} ( z )\). Else if \(( b ,\allowbreak c )\) equals \(z\)'s blocked atom, return its owner. Else if \(b\) is the diversion branch of \(x\), return \(x\)'s requested primary symbol. Else return \(z\)'s outer mark \(t\).
+\end{itemize}
+
+\emph{Soundness and exact decoding on every \(( y ,\allowbreak z ,\allowbreak x )\).}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(A = t\) (outer): \(y\) and \(z\) are marked \(t\) (unpinned row, unblocked column); \(B\) is in \(L _{t}\) and avoids \(h\) and any diversion branch; \(C\) enters its marked-row case and outputs a feasible \(c \in R _{t} ( B )\); \(\operatorname{dec}\) skips \(h\), blocked atom, and diversion branch, returning \(t\).
+\item
+  \(A = owner o\) of \(z\)'s blocked atom \(( b ,\allowbreak j )\) (emitted because \(y\) pins \(( b ,\allowbreak j )\), whether \(y\) is protected grounded or ungrounded): \(B = b \ne h\), \(C = j \in R _{o} ( b )\), and \(\operatorname{dec}\) matches the blocked atom \(( b ,\allowbreak j )\) and returns \(o\).
+\item
+  \(A = p _{i}\) not diverted: \(B = h\), \(C = i \in R _{p _{i}} ( h )\), and \(\operatorname{dec}\) returns \(p _{i} ( z )\) (no anchor or outer symbol ever emits \(h\)).
+\item
+  \(A = p _{i}\) diverted by \(x = \operatorname{div} ( a ,\allowbreak b ,\allowbreak c )\) (\(a = p _{i}\) flexible primary): if \(y\) pins \(( b ,\allowbreak j ^{\prime} )\), feasibility holds for ungrounded \(i\) since \(j ^{\prime} \in U _{ib} \subseteq R _{a} ( b )\), and for grounded \(i\) because \(a\) must be \(z\)'s target at \(i\) (inventory invariant) and \(y\) is protected with no bad pin (else case 2 would apply). If \(y\) is unpinned at \(b\), \(C\) outputs from \(R _{a} ( b )\). Could \(( b ,\allowbreak C )\) collide with \(z\)'s blocked atom \(( b ,\allowbreak j ^{*} )\)? If \(y\) pins \(( b ,\allowbreak j ^{*} )\), case 2 applies; if \(y\) pins \(( b ,\allowbreak j ^{\prime} )\) with \(j ^{\prime} \ne j ^{*}\), no collision. If \(y\) is unpinned at \(b\) and \(i\) is grounded, \(a\) is \(z\)'s target at \(i\) so \(( b ,\allowbreak j ^{*} )\) is a bad pin (\(j ^{*} \notin R _{a} ( b )\)), avoiding collision. If \(y\) is unpinned at \(b\) and \(i\) is ungrounded, \(a\) is a filler in a blocked column (ungrounded targets never block): if \(j ^{*} \notin U _{ib}\) then \(j ^{*} \notin R _{a} ( b )\); if \(j ^{*} \in U _{ib}\) with a wildcard then \(R _{a} ( b ) \setminus U _{ib}\) is nonempty and \(C\) avoids \(U _{ib}\); and \(j ^{*} \in U _{ib}\) without a wildcard is impossible because every unmarked row at \(i\) pins \(b\) and no marked row sits at an ungrounded index when a blocked column exists. Hence \(\operatorname{dec}\) skips the blocked atom and decodes \(a\) from the diversion branch \(b\).
+\end{enumerate}
+
+\emph{Completeness.} Every primary event \(( a ,\allowbreak h ,\allowbreak i )\) occurs on \(z = target ( i ,\allowbreak a )\), plain/unmarked \(y\), \(x = none\). Every off-\(h\) primary event \(( a ,\allowbreak b ,\allowbreak c )\) occurs on \(z = target ( i ,\allowbreak a )\) (\(i \in R _{a} ( h )\)), \(x = \operatorname{div} ( a ,\allowbreak b ,\allowbreak c )\), with \(y\) plain (grounded \(i\)), pinning \(c\) at \(b\) (ungrounded \(i ,\allowbreak c \in U _{ib}\)), or wildcard at \(b\) (ungrounded \(i ,\allowbreak c \notin U _{ib}\)). Every nonprimary anchor event \(( a ,\allowbreak b ,\allowbreak j )\) occurs on its anchor column and the protected row of \(\phi _{b} ( j )\). Every outer event \(( t ,\allowbreak b ,\allowbreak c )\) occurs on its marked row/column with \(x = \operatorname{out} ( t ,\allowbreak b ,\allowbreak c )\). Since \(K\) realizes every support, \(\operatorname{S\text{-}profile} ( G _{g} ) = \operatorname{S\text{-}profile} ( K )\).
+
+\end{proof}
+
+\begin{proof}[{Proof for \(G _{e}\) (and \(G _{f}\))}]
+
+Keep the same row and column sets \(( Y ,\allowbreak Z )\) and let \(W\) (\(\mathrm{BC}\)) and \(V\) (\(\mathrm{BD}\)) independently draw uniformly from the request alphabet \(X\). Divert a primary symbol \(a\) only when \(W = V = \operatorname{div} ( a ,\allowbreak b ,\allowbreak c )\), and let \(C ( B ,\allowbreak Y ,\allowbreak W )\) and \(D ( B ,\allowbreak C ,\allowbreak Z ,\allowbreak V )\) run their \(G _{g}\) rules using \(W\) and \(V\) respectively. When there are no outer symbols (which holds automatically whenever \(\vert B \vert \le 2\), since outer symbols require two branches distinct from \(h\)), any mismatch \(W \ne V\) leaves all primary symbols at \(h\) and all owners on their pinned atoms (decoded before consulting \(V\)), while the diagonal \(W = V\) preserves completeness. If outer symbols exist and every outer \(t\) either has \(\vert L _{t} \vert \ge 3\) or has a branch never named in any primary diversion, let \(t\) obey \(W = V = \operatorname{out} ( t ,\allowbreak b ,\allowbreak c )\) and otherwise output a fixed feasible branch avoiding the at most two diversion branches named by \(W\) and \(V\). (A two-branch outer symbol whose two branches are both divertible is the sole case where this split-request simulation stalls; it is not an impossibility proof for \(G _{e}\).)
+
+\end{proof}
+
+\section{Arbitrary-arity latent-hyperedge separation and HLP necessity at unbounded size}\label{arbitrary-arity-latent-hyperedge-separation-and-hlp-necessity-at-unbounded-size}
+
+\begin{theorem}[{\(m\)-receiver switch obstruction}]\label{theorem:11}
+
+Consider a finite canonical mDAG containing distinct observed vertices \(A ,\allowbreak B\) and receivers \(T _{1} ,\allowbreak \ldots ,\allowbreak T _{m}\) (\(m \ge 2\)). On the induced arrows among these \(m + 2\) vertices (all other observed vertices will be held constant):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(A\) has no observed parent among them; \(B\) has no observed parent among them except possibly \(A\); \(A\) and \(B\) share no latent root.
+\item
+  There is no observed arrow \(A \to T _{i}\) for any \(i\). Other observed arrows between \(B\) and receivers or among receivers are arbitrary subject to (1) and acyclicity, and non-\(A\) latent facets are arbitrary.
+\item
+  Every latent root incident to \(A\) is incident to at most \(r\) of the receivers \(T _{1} ,\allowbreak \ldots ,\allowbreak T _{m}\), where \(1 \le r < m\).
+\end{enumerate}
+
+Consider the test law where \(A\) is uniform on \(n\) symbols, \(B\) is uniform on \(\{ 1 ,\allowbreak \ldots ,\allowbreak m \}\) independent of \(A\), and on \(B = i\) receiver \(T _{i}\) outputs \(A\) while all other receivers output a fixed constant (and all outside observed nodes are constant). If this law is compatible with the mDAG, then:
+
+\begin{equation}
+n ^{m - r} \le m ^{m} .\tag{2}\label{eq:2}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+
+Let \(L\) be the tuple of \(A\)'s independent latent parents, \(L _{i}\) the subtuple directly hitting \(T _{i}\), and \(U\) the tuple of all other latent roots (independent of \(( A ,\allowbreak L )\)). Replace constant outside observed inputs by their constant values. By (1), \(B\) has kernel \(q _{i} ( a ,\allowbreak U )\) with \(E _{U} [ q _{i} ( a ,\allowbreak U ) ] = 1 / m\) for every positive \(a\).
+
+Order the receivers topologically. On branch \(B = i\), every predecessor receiver of \(T _{i}\) equals its prescribed constant almost surely, so the product of their kernels at those constants equals 1 almost everywhere with respect to \(\mathbf{1} \{ A = a \} q _{i} ( a ,\allowbreak U ) \,dP\). Replacing those factors by 1 in the vanishing error probability for \(T _{i}\) and integrating out \(L \setminus L _{i}\) gives \(E [ P ( A = a \vert L _{i} ) q _{i} ( a ,\allowbreak U ) ( 1 - K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak L _{i} ,\allowbreak U ) ) ] = 0\). Setting \(R _{i} ( l _{i} ) = \{ a : P ( A = a \vert L _{i} = l _{i} ) > 0 \}\), at almost every \(( l _{i} ,\allowbreak U )\) at most one \(a \in R _{i} ( l _{i} )\) has \(q _{i} ( a ,\allowbreak U ) > 0\). Integrating over \(U\) gives \(\vert R _{i} ( l _{i} ) \vert \le m\) almost surely. Lemma 12.2 proves this step in full, with regular conditional laws and arbitrary branch biases.
+
+Put \(u _{ia} = P ( a \in R _{i} ( L _{i} ) )\), so \(\sum _{a} u _{ia} \le m\) for each \(i\). By Finner's generalized Holder inequality~\cite{finner} (iterated one-coordinate Holder on product measure: if independent coordinates each appear in at most \(r\) nonnegative factors \(f _{i}\), then \(E [ \prod _{i} f _{i} ] \le \prod _{i} ( E [ f _{i} ^{r} ] ) ^{1 / r}\)), applied to the indicator functions \(\mathbf{1} \{ a \in R _{i} ( L _{i} ) \}\):
+
+\[
+p _{a} \le \prod _{i = 1} ^{m} u _{ia} ^{1 / r} .
+\]
+
+Raising to \(r / m\), summing over \(a\), and applying \(m\)-factor Holder:
+
+\[
+\begin{aligned}
+\sum _{a} p _{a} ^{r / m} &\le \sum _{a} \prod _{i = 1} ^{m} u _{ia} ^{1 / m} \\
+&\le \prod _{i = 1} ^{m} ( \sum _{a} u _{ia} ) ^{1 / m} \le m .
+\end{aligned}
+\]
+
+For uniform \(A\) on \(n\) symbols this gives \(n ^{1 - r / m} \le m\), which is (2). In particular, \(n = m ^{m} + 1\) is always excluded whenever \(r < m\).
+
+\end{proof}
+
+\textbf{Sharpness.} At \(r = m - 1\), \(n = m ^{m}\) is attained: let \(L _{1} ,\allowbreak \ldots ,\allowbreak L _{m}\) be independent uniform elements of \(Z _{m}\) where \(L _{j}\) hits \(A\) and every receiver except \(T _{j}\), set \(A = ( L _{1} ,\allowbreak \ldots ,\allowbreak L _{m} )\), let \(X \sim Unif ( Z _{m} )\) sit on \(\{ B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} \}\), and set \(B = X + \sum _{j} L _{j} \bmod m\). Receiver \(T _{i}\) sees \(X ,\allowbreak B\) and all coordinates except \(L _{i}\), reconstructing \(A\). More generally, when \(k = m / ( m - r )\) is an integer, partitioning the receivers into \(k\) groups of size \(m - r\) achieves \(n = m ^{k}\) and equality in (2). At the \(r = m - 1 ,\allowbreak n = m ^{m}\) endpoint, no realization exists if two receivers \(i ,\allowbreak j\) share no \(B\)-incident latent root (equality forces \(\vert R _{i} \vert = m\) almost surely, making each branch indicator a deterministic function of the \(B\)-roots seen by that receiver, so disjoint \(B\)-root sets would make mutually exclusive events of mass \(1 / m\) independent).
+
+\textbf{Noisy arity bound.} Allowing arbitrary joint laws on \(( A ,\allowbreak B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} )\) with \(t _{ia} = P ( B = i \vert A = a ) > 0\) and error \(e _{ia} = P ( B = i ,\allowbreak T \ne target _{ia} \vert A = a )\):
+
+\begin{equation}
+\sum _{a} ( \prod _{i} t _{ia} ) ^{1 / m} p _{a} ^{r / m} [ 1 - \sum _{i} e _{ia} / t _{ia} ] _{+} ^{r / m} \le 1 .\tag{3}\label{eq:3}
+\end{equation}
+
+Define \(f _{ia} ( l _{i} ) = E _{U} [ q _{i} ( a ,\allowbreak U ) K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak l _{i} ,\allowbreak U ) ] \le t _{ia}\), so \(\sum _{a} f _{ia} \le 1\) and \(E [ f _{ia} \vert A = a ] \ge t _{ia} - e _{ia}\). Using \(\prod _{i} v _{i} \ge 1 - \sum _{i} ( 1 - v _{i} )\) on \(v _{i} = f _{ia} / t _{ia}\), Finner's inequality, and \(E [ f _{ia} ^{r} ] \le t _{ia} ^{r - 1} E [ f _{ia} ]\):
+
+\[
+\begin{aligned}
+p _{a} ( \prod _{i} t _{ia} ) [ 1 - \sum _{i} e _{ia} / t _{ia} ] _{+} &\le E [ \prod _{i} f _{ia} ] \\
+&\le \prod _{i} ( t _{ia} ^{r - 1} E [ f _{ia} ] ) ^{1 / r} .
+\end{aligned}
+\]
+
+Raising to \(r\), canceling \(\prod _{i} t _{ia} ^{r - 1}\), taking the \(m\)-th root, summing over \(a\), and applying Holder proves (3). For uniform independent \(A ,\allowbreak B\) with common total error \(e\) per \(a\), (3) reduces to \(n ^{m - r} [ 1 - m e ] _{+} ^{r} \le m ^{m}\).
+
+\begin{corollary}[{exact saturation criterion and HLP necessity at unbounded size}]
+
+Take observed order \(A ,\allowbreak B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m}\) (\(m \ge 2\)) with \(A \to B\), \(B \to T _{i}\), all ordered arrows \(T _{i} \to T _{j}\) (\(i < j\)), no \(A \to T _{i}\) arrows, no \(A - B\) latent root, and at least one latent root per pair \(( A ,\allowbreak T _{i} )\), with all other facets arbitrary. This model has no observed d-separations. It is saturated (and algebraic) \textbf{if and only if} a single \(( m + 1 )\)-ary latent root connects \(A\) to all \(m\) receivers \(T _{1} ,\allowbreak \ldots ,\allowbreak T _{m}\). When that root exists, HLP moves (delete all other latent edges into \(A\), add \(A \to T _{i}\) for every \(i\) by parent-set inclusion, delete all latent edges) reach the complete latent-free DAG. When it does not, Theorem 11 with \(r = m - 1\) proves nonalgebraicness.
+
+\end{corollary}
+
+\textbf{Separation family at every arity \(m \ge 2\).} Under the same directed arrows, take exactly the \(m\) latent facets \(\{ A \} \cup ( \{ T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} \} \setminus \{ T _{j} \} )\) of arity \(m\), plus \(m\) pairwise roots \(\{ B ,\allowbreak T _{i} \}\). For every \(m \ge 2\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  It excludes even strictly positive data: mixing \(\epsilon = 1 / ( 2 m ( m - 1 ) n )\) of uniform noise with \(1 - \epsilon\) of the Theorem 11 law at \(n = m ^{m} + 1\) satisfies \(n ( 1 - m \epsilon ) ^{m - 1} \ge n - 1 / 2 > m ^{m}\), violating (3).
+\item
+  It realizes every support of the independent-\(( A ,\allowbreak B )\) comparator DAG \(H _{m}\) at all finite cardinalities: realize the \(h\)-slice by putting \(Y = T _{1}\) in \(\{ A ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m - 1} \}\) and the response table \(Z = ( A _{t} )\) in \(\{ A ,\allowbreak T _{2} ,\allowbreak \ldots ,\allowbreak T _{m} \}\) (all receivers \(i \ge 2\) see \(T _{1}\) and \(Z\), reconstruct \(A\), and sample their chain conditionals), and handle off-\(h\) events by matched labels across the \(m\) roots \(\{ B ,\allowbreak T _{i} \}\).
+\item
+  It realizes every probability law with \(\vert A \vert \le 2\) and arbitrary finite \(B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m}\): in the heavy-\(h\) case, chain the envelope proposal \(( b ,\allowbreak t _{1} ,\allowbreak \ldots ,\allowbreak t _{m} )\) across \(\{ B ,\allowbreak T _{1} \} ,\allowbreak \ldots ,\allowbreak \{ B ,\allowbreak T _{m} \}\) (\(V _{1} = ( b ,\allowbreak t _{1} )\), \(V _{i}\) holds response tables \(Q ( t _{i} \vert b ,\allowbreak t _{< i} )\)); in the light case, put the off-diagonal coupling in \(\{ B ,\allowbreak T _{m} \}\) and put \(A\) in \(\{ A ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m - 1} \}\).
+\end{enumerate}
+
+Thus both AWS Conjectures 1 and 3 fail at every confounder arity \(m \ge 2\).
+
+\textbf{Complete-DAG HLP reachability characterization.} A canonical mDAG on observed set \(V\) reaches a latent-free complete DAG via Khanna et al.~Theorem 4 moves if and only if there exists an ordering of \(V\) such that for each \(v\), either every later vertex is already a directed child of \(v\), or one original facet contains \(v\) and every later non-child of \(v\). (Necessity: latent roots have empty parent sets and can never gain children under Theorem 4, so the latent parent \(F\) authorizing the last first-addition out of \(v\) was already present at every earlier first-addition out of \(v\) and covered all required destinations. Sufficiency: delete backward arrows, then process vertices in order keeping only \(F\) on \(v\), adding outgoing arrows by parent-set inclusion, and removing \(F \to v\).) Greedily peeling qualifying vertices is complete; if a complete-adjacency mDAG leaves a stuck remainder admitting a topological ordering of its induced directed arrows whose first two vertices \(A ,\allowbreak B\) share no latent facet, then Theorem 11 (\(r = m - 1\)) proves it nonalgebraic.
+
+\section{\texorpdfstring{Exact arity threshold for all-cardinality support blindness and further \(G _{e}\) conditions}{Exact arity threshold for all-cardinality support blindness and further G \_\{e\} conditions}}\label{exact-arity-threshold-for-all-cardinality-support-blindness-and-further-g_e-conditions}
+
+Keep the observed arrows of Theorem 11 (\(A \to B\), \(B \to T _{j}\), and \(T _{i} \to T _{j}\) for \(i < j\)) and the single shared non-\(A\) root \(X\) on \(\{ B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} \}\), with independent \(A\)-side roots. Write \(G _{r} ^{( m )}\) for the graph having \(X\) and all \(( r + 1 )\)-ary \(A\)-side facets \(\{ A \} \cup R\) over \(\vert R \vert = r\) (\(1 \le r < m\)), and write \(G _{g} ^{( m )} = G _{m - 1} ^{( m )}\).
+
+\begin{theorem}[{two-group all-cardinality support saturation for every \(m \ge 2\)}]\label{theorem:12}
+
+For every \(m \ge 2\) and \(1 \le k < m\), the graph with two ordered contiguous \(A\)-side block roots \(Y = \{ A ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{k} \}\) (an initial segment in the receiver order) and \(Z = \{ A ,\allowbreak T _{k + 1} ,\allowbreak \ldots ,\allowbreak T _{m} \}\), together with the shared \(B\)-side root \(X\), realizes every nonempty finite support \(S\) at every finite cardinality vector. In particular, \(G _{1} ^{( 2 )} = G _{g}\) is support-blind (\(\tau ( 2 ) = 1\)), and \(\operatorname{S\text{-}profile} ( G _{r} ^{( m )} ) = \operatorname{S\text{-}profile} ( K _{m + 2} )\) holds for every \(\left\lceil m / 2 \right\rceil \le r < m\).
+
+\end{theorem}
+
+\begin{proof}
+
+Treat \(c = ( t _{1} ,\allowbreak \ldots ,\allowbreak t _{k} )\) as a single alphabet symbol and project \(S\) onto \(( a ,\allowbreak b ,\allowbreak c )\). Apply the deterministic construction proved in Section 9 (Theorem 10) to this projection with a dummy one-valued final output: it yields finite independent uniform roots \(( Y ,\allowbreak Z ,\allowbreak X )\) and deterministic functions \(a = F ( Y ,\allowbreak Z )\), \(b = G ( a ,\allowbreak X )\), \(c = H ( b ,\allowbreak Y ,\allowbreak X )\), and \(J ( b ,\allowbreak c ,\allowbreak Z ,\allowbreak X ) = a\) whose emitted triples are exactly the projection and where \(J = a\) holds on every root tuple \(( y ,\allowbreak z ,\allowbreak x )\). (Equivalently, applying the statement of Theorem 10 with last output a copy of \(A\) also works after folding any private noise of \(C\) into \(Y\) or \(X\) so all group-1 receivers agree.)
+
+Set \(A = F ( Y ,\allowbreak Z )\) and \(B = G ( A ,\allowbreak X )\). Each prefix receiver \(T _{j}\) (\(j \le k\)) evaluates \(H ( b ,\allowbreak y ,\allowbreak x )\) from its own parents and emits its \(j\)-th coordinate. Each suffix receiver \(T _{j}\) (\(j > k\)) sees \(b\), the full prefix \(c = ( t _{1} ,\allowbreak \ldots ,\allowbreak t _{k} )\), \(z\), \(x\), and all earlier suffix coordinates \(v = ( t _{1} ,\allowbreak \ldots ,\allowbreak t _{j - 1} )\); it computes \(a = J ( b ,\allowbreak c ,\allowbreak z ,\allowbreak x )\) and samples with full support (using finite independent private noise, e.g., uniform modulo the least common multiple of all nonzero fiber sizes) from \(\{ s : ( a ,\allowbreak b ,\allowbreak v ,\allowbreak s ) \text{ extends to an element of } S \}\). Each step preserves extendibility, so only words in \(S\) occur; conversely every word in \(S\) has its \(( a ,\allowbreak b ,\allowbreak c )\) projection realized on a positive-probability root tuple and every suffix choice assigned positive conditional probability. (This lift uses the shared \(X\); the literal Section 10 separation family with pairwise \(\{ B ,\allowbreak T _{i} \}\) roots reduces to \(G _{e}\) at \(m = 2\) and remains open.)
+
+\end{proof}
+
+\begin{theorem}[{pair-cover support saturation for every \(m \ge 2\)}]\label{theorem:13}
+
+Keep the observed arrows above and the shared root \(X\) on \(\{ B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} \}\), and let \(V _{i}\) denote the set of independent \(A\)-side roots also incident to \(T _{i}\). If \(V _{i} \cap V _{j} \ne \varnothing\) for every \(i \ne j\) (\(m \ge 2\)), then the graph realizes every nonempty finite support \(S\) at every finite cardinality vector, using only finite independent uniform roots and deterministic local functions. (At \(m = 2\), \(V _{1} \cap V _{2} \ne \varnothing\) forces a single saturating root \(\{ A ,\allowbreak T _{1} ,\allowbreak T _{2} \}\), so \(\tau ( 2 ) = 1\) rests on Theorem 12; for every \(m \ge 3\) and \(2 \le r < m\), every pair \(\{ i ,\allowbreak j \}\) lies in an \(r\)-subset, so Theorem 13 proves \(\operatorname{S\text{-}profile} ( G _{r} ^{( m )} ) = \operatorname{S\text{-}profile} ( K _{m + 2} )\) identically.)
+
+\end{theorem}
+
+\begin{proof}
+
+Fix one carrier root \(c _{ji} \in V _{j} \cap V _{i}\) for each pair \(j \ne i\), and ignore unused roots and unused observed symbols. Write \(S\) as triples \(( a ,\allowbreak b ,\allowbreak w )\) with receiver word \(w\), \(R _{a} ( b ) = \{ w : ( a ,\allowbreak b ,\allowbreak w ) \in S \}\), and \(D _{a} = \{ b : R _{a} ( b ) \ne \varnothing \}\). Pick a base symbol \(d\) with \(\vert D _{d} \vert = 1\) if any such symbol exists, else pick any \(d\). Fix \(h \in D _{d}\) and \(w _{0} \in R _{d} ( h )\). Call \(a\) primary if \(h \in D _{a}\) and outer otherwise. Give every used \(A\)-side root the same uniform finite label alphabet: a neutral label, one primary label \(t = ( a ,\allowbreak w )\) for each primary \(a\) and \(w \in R _{a} ( h )\) except \(( d ,\allowbreak w _{0} )\), and one outer label for each outer \(a\). Each primary label \(t = ( a ,\allowbreak w )\) has designated receiver \(j ( t )\) equal to the first coordinate where \(w\) differs from \(w _{0}\) (or \(1\) if \(w = w _{0}\)). Declare a primary label \(t\) active if all roots in \(V _{j ( t )}\) carry \(t\), and an outer label active if all used \(A\)-side roots carry it. Because every \(V _{i}\) is nonempty and pairwise intersects every \(V _{j}\), at most one label is active on any root tuple; \(A\) emits the active label's symbol, else \(d\).
+
+Let \(X\) be uniform on \(\{ none \}\) plus one request \(( a ,\allowbreak b ,\allowbreak w )\) for each off-\(h\) event of \(S\). Define \(B = \beta ( a ,\allowbreak X )\) as follows: (1) if \(X\) names \(a\), output its requested branch; (2) else if \(a\) is primary, output \(h\); (3) else \(a\) is outer, so output a branch in \(D _{a}\) depending only on \(( a ,\allowbreak X )\), choosing a branch different from \(b ^{\prime}\) whenever \(X\) requests a primary symbol at \(b ^{\prime}\) and \(\vert D _{a} \vert \ge 2\). Define an outer symbol's intended word at \(( s ,\allowbreak b ,\allowbreak X )\) to be the requested word when \(X\) names \(s\), else a fixed word in \(R _{s} ( b )\).
+
+Define each receiver \(T _{i}\) locally:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{On \(B = h\):} If the observed prefix \(T _{< i}\) still matches \(w _{0}\), emit \(w _{i}\) when \(V _{i}\) is unanimously a primary label \(t = ( s ,\allowbreak w )\) with \(j ( t ) = i\), else \(( w _{0} ) _{i}\). If \(T _{< i}\) has already departed from \(w _{0}\) at first departure \(j < i\), read the primary label \(( s ,\allowbreak w )\) on carrier \(c _{ji}\) and emit \(w _{i}\). Outer symbols never use \(h\). If no label is active, no receiver triggers a departure and the output is \(w _{0}\). If primary \(t = ( s ,\allowbreak w )\) is active, exclusivity prevents any earlier departure; receiver \(j ( t )\) writes \(w _{j ( t )}\), and every later receiver reads \(t\) on \(c _{j ( t ) ,\allowbreak i}\) (or stays on \(w _{0}\) when \(w = w _{0}\)), yielding \(w\) on every root tuple.
+\item
+  \emph{On \(B = b \ne h\):} If \(V _{i}\) is unanimously an outer label \(s\) and \(\beta ( s ,\allowbreak X ) = b\), emit coordinate \(i\) of \(s\)'s intended word at \(( s ,\allowbreak b ,\allowbreak X )\); otherwise, when \(X\) is a primary request at \(b\), emit coordinate \(i\) of that requested word. There are three reachable cases: (1) an active outer label \(s\) makes every \(V _{i}\) unanimous with \(\beta ( s ,\allowbreak X ) = b\); (2) an active primary label \(t\) appears on \(c _{j ( t ) ,\allowbreak i} \in V _{i}\) for every \(i\), so no \(V _{i}\) is unanimously outer and \(X\) must request that primary at \(b\); (3) inactive \(A = d\) leaving \(h\) implies \(\vert D _{d} \vert \ge 2\), so by base selection every outer \(s\) has \(\vert D _{s} \vert \ge 2\) and \(\beta ( s ,\allowbreak X ) \ne b\) on \(d\)'s request at \(b\), defeating any locally unanimous outer view.
+\end{itemize}
+
+For completeness: \(( d ,\allowbreak h ,\allowbreak w _{0} )\) occurs at all-neutral with \(X = none\); \(( a ,\allowbreak h ,\allowbreak w )\) occurs when every root carries \(( a ,\allowbreak w )\) with \(X = none\); off-\(h\) outer \(( a ,\allowbreak b ,\allowbreak w )\) occurs when every root carries outer label \(a\) with request \(( a ,\allowbreak b ,\allowbreak w )\); off-\(h\) primary \(( a ,\allowbreak b ,\allowbreak w )\) occurs with request \(( a ,\allowbreak b ,\allowbreak w )\) and every root carrying one of \(a\)'s primary \(h\)-labels (or all-neutral for \(a = d\)).
+
+\end{proof}
+
+\begin{theorem}[{pairwise \(A\)-roots fail support saturation for every \(m \ge 3\), and every \(k \ge 3\) disjoint blocks fail}]\label{theorem:14}
+
+Let the \(m\) receivers be partitioned into \(k \ge 3\) disjoint blocks (meaning each \(A\)-side root meets receivers of at most one block; a block may contain several roots), with observed arrows \(A \to B\), \(B \to T _{i}\), \(T _{i} \to T _{j}\) (\(i < j\)), and \textbf{arbitrary} non-\(A\) latent structure (including the shared facet \(X\), pairwise \(\{ B ,\allowbreak T _{i} \}\) roots, or any other non-\(A\) roots) and private noise at every node. Then the graph does not realize all finite supports over arbitrary measurable hidden variables (including continuous latent spaces). In particular, \(G _{1} ^{( m )}\) fails support saturation for every \(m \ge 3\), and for ordered contiguous blocks the saturation cutoff is exactly two blocks (\(k \le 2\) saturated by Theorem 12; \(k \ge 3\) fails).
+
+At \(m = 3\), the minimal eight-event binary-receiver support (\(\vert A \vert = 5\), \(\vert B \vert = 2\), \(\vert T _{i} \vert = 2\); deleting any single event makes it realizable in \(G _{1} ^{( 3 )}\)):
+
+{\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\(A\) & \(B = 0\) & \(B = 1\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x\) & \(000\) & unavailable \\
+\(y\) & unavailable & \(000\) \\
+\(H\) & \(001\) & \(001\) \\
+\(F\) & \(010\) & \(100\) \\
+\(G\) & \(011\) & \(110\) \\
+\end{longtable}
+}
+
+is unrealizable in \(G _{1} ^{( 3 )}\). (At \(m \ge 4\), a simpler minimal six-event certificate on four symbols also suffices: \(x : 0000 / -\), \(y : - / 0000\), \(F : 1000 / 0100\), \(G : 0001 / 0010\).)
+
+\end{theorem}
+
+\begin{proof}
+
+Start at \(m = 3\) with independent roots \(L _{1} ,\allowbreak L _{2} ,\allowbreak L _{3}\) (\(L _{i}\) seen by \(A\) and \(T _{i}\) only) and \(A\)'s private noise \(N _{A}\). Because \(B\) and each \(T _{i}\) take finitely many values, cumulative-threshold sampling with independent uniform \([ 0 ,\allowbreak 1 ]\) seeds \(W _{B} ,\allowbreak W _{1} ,\allowbreak W _{2} ,\allowbreak W _{3}\) represents every stochastic kernel as a measurable deterministic function without reparameterizing any hidden root (no standard-Borel assumption is needed). Collect all non-\(A\) latent roots together with \(W _{B} ,\allowbreak W _{1} ,\allowbreak W _{2} ,\allowbreak W _{3}\) into \(U\); giving every receiver all of \(U\) only enlarges the model, and \(U\) is independent of \(( A ,\allowbreak L _{1} ,\allowbreak L _{2} ,\allowbreak L _{3} ,\allowbreak N _{A} )\). Write \(B = \beta ( A ,\allowbreak U )\), \(Q _{b} ( s ) = \{ u : \beta ( s ,\allowbreak u ) = b \}\), \(p _{i} ( s ,\allowbreak l ) = \int \mathbf{1} \{ A = s \} \,dP _{- i}\) (integrating out \(L _{- i} ,\allowbreak N _{A}\)), and \(P _{i} ( s ) = \{ l : p _{i} ( s ,\allowbreak l ) > 0 \}\) (measurable by Tonelli, each of positive measure since \(P ( A = s ) > 0\), and \(L _{i} \in P _{i} ( A )\) almost surely).
+
+\emph{Separation lemma:} Suppose symbols \(s ,\allowbreak t\) each have a unique allowed word on branch \(b\) (more generally, all \(b\)-words of \(s\) share prefix \(v\) and coordinate \(i\), and likewise for \(t\) with a different coordinate \(i\)), their words first differ at \(i\) with common prefix \(v\), and \(Q _{b} ( s ) \cap Q _{b} ( t )\) has positive measure. On \(\{ A = s ,\allowbreak U \in Q _{b} ( s ) \}\) the prefix equals \(v\) almost surely, so integrating out \(( L _{- i} ,\allowbreak N _{A} )\) from the vanishing \(T _{i}\)-error gives \(\int p _{i} ( s ,\allowbreak l ) \mathbf{1} \{ u \in Q _{b} ( s ) \} \mathbf{1} \{ T _{i} ( b ,\allowbreak v ,\allowbreak l ,\allowbreak u ) \ne w _{i} ( s ,\allowbreak b ) \} \,d\mu _{i} ( l ) \,dP _{U} ( u ) = 0\). Thus \(T _{i} ( b ,\allowbreak v ,\allowbreak l ,\allowbreak u )\) concentrates on \(w _{i} ( s ,\allowbreak b )\) almost everywhere on \(P _{i} ( s ) \times Q _{b} ( s )\) and on \(w _{i} ( t ,\allowbreak b )\) almost everywhere on \(P _{i} ( t ) \times Q _{b} ( t )\). Independence of \(L _{i}\) and \(U\) forces \(\mu _{i} ( P _{i} ( s ) \cap P _{i} ( t ) ) = 0\).
+
+Apply the lemma to the forced symbols \(x\) (conull \(Q _{0} ( x )\)) and \(y\) (conull \(Q _{1} ( y )\)):
+
+\begin{itemize}
+\tightlist
+\item
+  Coordinate 1 (branch 1, empty prefix): \(P _{1} ( y ) \cap P _{1} ( F )\) and \(P _{1} ( y ) \cap P _{1} ( G )\) are null.
+\item
+  Coordinate 2 (branch 0, prefix \(0\)): \(P _{2} ( x ) \cap P _{2} ( F )\) and \(P _{2} ( x ) \cap P _{2} ( G )\) are null.
+\item
+  Coordinate 3 (prefix \(00\), on the forced symbol's branch): \(P _{3} ( H ) \cap P _{3} ( x )\) and \(P _{3} ( H ) \cap P _{3} ( y )\) are null.
+\end{itemize}
+
+On the positive box \(( \text{ all } L _{1} ) \times P _{2} ( x ) \times P _{3} ( H )\), coordinate 2 excludes \(F ,\allowbreak G\) and coordinate 3 excludes \(x ,\allowbreak y\), forcing \(A = H\) almost surely and hence \textbf{\(P _{1} ( H )\) conull}. Symmetrically, on \(P _{1} ( y ) \times ( \text{ all } L _{2} ) \times P _{3} ( H )\), coordinate 1 excludes \(F ,\allowbreak G\) and coordinate 3 excludes \(x ,\allowbreak y\), forcing \textbf{\(P _{2} ( H )\) conull}.
+
+Now compare \(H\) to \(F\) and \(G\): on branch 0 they first differ at coordinate 2 (where \(P _{2} ( H )\) is conull), and on branch 1 they first differ at coordinate 1 (where \(P _{1} ( H )\) is conull). By the contrapositive of the separation lemma, \(Q _{0} ( H ) \cap Q _{0} ( s )\) and \(Q _{1} ( H ) \cap Q _{1} ( s )\) are null for \(s \in \{ F ,\allowbreak G \}\). Since \(\beta ( s ,\allowbreak U ) \in \{ 0 ,\allowbreak 1 \}\) almost surely, \textbf{\(\beta ( F ,\allowbreak U ) = \beta ( G ,\allowbreak U ) = 1 - \beta ( H ,\allowbreak U )\) almost surely}. Because \(F\) uses both branches, \(Q _{0} ( F ) = Q _{0} ( G )\) and \(Q _{1} ( F ) = Q _{1} ( G )\) both have positive measure. Applying the lemma to \(( F ,\allowbreak G )\) on branch 0 (prefix \(01\), diff at 3) and branch 1 (prefix \(1\), diff at 2) makes \textbf{\(P _{3} ( F ) \cap P _{3} ( G )\) null} and \textbf{\(P _{2} ( F ) \cap P _{2} ( G )\) null}.
+
+Finally, for each \(s \in \{ F ,\allowbreak G \}\), consider the positive product box \(P _{1} ( F ) \times P _{2} ( s ) \times P _{3} ( x )\). Coordinate 1 excludes \(y\), coordinate 2 excludes \(x\) and the other of \(\{ F ,\allowbreak G \}\), and coordinate 3 excludes \(H\), forcing \(A = s\) almost surely on the box and hence \(P _{3} ( x ) \subseteq P _{3} ( s )\) almost everywhere. Holding for both \(s = F\) and \(s = G\) puts the positive-measure set \(P _{3} ( x )\) inside the null intersection \(P _{3} ( F ) \cap P _{3} ( G )\), a contradiction.
+
+For \(k \ge 3\) disjoint blocks on \(m \ge 3\) receivers, pick one receiver \(i _{1} < i _{2} < i _{3}\) from each of three distinct blocks, place the eight-event table on \(( T _{i _{1}} ,\allowbreak T _{i _{2}} ,\allowbreak T _{i _{3}} )\), and force all other receivers to output a constant. Substituting those constants preserves trajectories almost surely; roots of unselected blocks and roots inside a selected block that are not incident to the selected receiver act as private noise of \(A\), and the proof above applies verbatim.
+
+\end{proof}
+
+\textbf{Complete support-and-probability arity classification for all \(m \ge 2\).} Combining Theorems 11, 12, 13, and 14 pins down the exact support-blindness arity threshold \textbf{\(\tau ( 2 ) = 1\), \(\tau ( m ) = 2\) for every \(m \ge 3\)} across the entire shared-\(X\) family \(G _{r} ^{( m )}\):
+
+{\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Regime (\(m \ge 2\), \(1 \le r \le m\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\operatorname{S\text{-}profile} ( G _{r} ^{( m )} )\) vs \(K _{m + 2}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\operatorname{M\text{-}profile} ( G _{r} ^{( m )} )\) vs \(K _{m + 2}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(m \ge 3 ,\allowbreak r = 1\) & Strictly smaller (Theorem 14) & Strictly smaller (Theorem 11) & Detected by an 8-event support test \\
+\(\tau ( m ) \le r < m\) & Equal at all cardinalities (Theorems 12, 13) & Strictly smaller, even on positive laws (Theorem 11) & Support-blind yet nonalgebraic \\
+\(r = m\) & Equal & Equal (Section 10 corollary) & Saturated \\
+\end{longtable}
+}
+
+In short, a support test can detect a missing \(( m + 1 )\)-ary hidden common cause in \(G _{r} ^{( m )}\) if and only if all remaining \(A\)-side hidden causes are pairwise (\(r = 1\)) and \(m \ge 3\); probability inequalities (Theorem 11) detect every \(r < m\).
+
+\begin{theorem}[{further sufficient conditions for \(G _{e}\) at arbitrary \(\vert B \vert\)}]\label{theorem:15}
+
+Retain the notation of Theorem 10 (\(L _{a}\), \(R _{a} ( b )\), \(h\), \(G _{h}\), \(Q _{i}\)). Each of the following conditions suffices for \(G _{e}\) to realize \(S\) at arbitrary finite \(\vert B \vert\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Pure grounded index (Observation O1 of Audit 73):} If some grounded index \(i \in G _{h}\) has \(Q _{i}\) consisting only of \(h\)-anchors, then \(G _{e}\) realizes \(S\) for arbitrary \(C\) and \(D\) fibers and any outer symbols. Place each outer symbol's plain unpinned marked row at that pure index; only \(t\) itself ever leaves \(h\) on that row, so \(C\) serves \(t\)'s tag regardless of \(W\), and \(B ( t )\) avoids only \(V\).
+\item
+  \emph{Reserved columns for arbitrary fibers:} If for every two-branch outer \(t\) unresolved by Theorem 10, every ungrounded index \(i\) has some \(p _{i} \in Q _{i}\) with \(L _{p _{i}} \cap L _{t} = \varnothing\), use those fillers in \(t\)'s marked column while keeping \(h\)-anchors at all grounded indices. Then at \(b \in L _{t}\) only \(t\) can appear in that column, so \(D\) decodes \(t\) before testing \(V\), and \(B ( t )\) avoids only \(W\). (This holds automatically whenever all \(h\)-tags are grounded.)
+\item
+  \emph{Deterministic \(C\)-tags with at most two branches per label (or \(\vert L _{a} \cap L _{t} \vert \le 1\) for every primary \(a\) and problematic two-branch outer \(t\)):} If \(R _{a} ( b ) = \{ f ( a ,\allowbreak b ) \}\) whenever \(b \in L _{a}\) (with unrestricted \(D\) fibers), then \(G _{e}\) realizes \(S\). For each problematic \(t\), either every ungrounded \(i\) admits a filler \(a \in Q _{i}\) with \(f ( a ,\allowbreak b ) \ne f ( t ,\allowbreak b )\) on all \(b \in L _{a} \cap L _{t}\) (column case: \(D\) decodes \(t\) on \(( b ,\allowbreak f ( t ,\allowbreak b ) )\) before testing \(V\), and \(B ( t )\) avoids only \(W\)), or some ungrounded \(i\) has every \(a \in Q _{i}\) sharing a matching tag with \(t\) and hence agreeing with \(t\) on every shared branch (row case: copy an ordinary row at that ungrounded \(i\) with all its pins, or the plain row of an agreeing grounded index, never a protected row; every primary and every pinned owner on that row agrees with \(f ( t ,\allowbreak b )\) at \(b \in L _{t}\), so \(C\) overrides to \(f ( t ,\allowbreak b )\) regardless of \(W\), and \(B ( t )\) avoids only \(V\)). On an off-diagonal intersection \(( row ( t _{2} ) ,\allowbreak col ( t _{1} ) )\) between a row-case mark \(t _{2}\) and a column-case mark \(t _{1}\), the column-\(t _{1}\) filler \(a \in Q _{i _{2}}\) gets tag \(f ( t _{2} ,\allowbreak b ) = f ( a ,\allowbreak b ) \ne f ( t _{1} ,\allowbreak b )\), so \(D\)'s priority for \(t _{1}\) is never triggered.
+\end{enumerate}
+
+\end{theorem}
+
+\section{Resolution and biased switches}\label{resolution-and-biased-switches}
+
+There are two alphabets in a measurement of \(A\): the values available to the causal mechanisms, and the values recorded by the observer. They need not have comparable sizes. Three recorded values can certify a missing common cause at any arity. When a root at \(A\) may reach as many as \(m - 1\) receivers, an independent switch needs more than \(m !\) actual values of \(A\) to certify the same separation.
+
+Use the graph \(G _{r} ^{( m )}\) of Section 11, with \(1 \le r < m\): the arrows are \(A \to B\), \(B \to T _{i}\), and \(T _{i} \to T _{j}\) for \(i < j\). There is an independent root on each \(\{ A \} \cup R\) for an \(r\)-subset \(R\) of receivers, and a shared root \(X\) on \(\{ B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} \}\). The cap \(r\) counts the receivers incident to an \(A\)-side root; it does not count \(A\) or restrict \(X\). No root hits both \(A\) and \(B\). This is the maximal model with these arrows and this cap: put each smaller \(A\)-side source on a containing facet and collect all non-\(A\) sources in \(X\), using independent components and ignoring extra inputs. Write \(N _{r} = M ( G _{r} ^{( m )} ,\allowbreak c )\) for its laws on the specified finite cardinality vector \(c\). At \(m = 2\), \(G _{1} ^{( 2 )} = G _{g}\) with \(T _{1} = C ,\allowbreak T _{2} = D\). The alternative permits one root on \(\{ A ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} \}\); storing \(A\) in it and sampling the downstream chain realizes every fine law. Every receiver rule below is a kernel on its full input space and emits a fixed default symbol on probability-zero inputs (such as a dummy proposal with \(B \ne h\) in Lemma 12.1 or an unmatched light request in the padding remark).
+
+Write \(Z _{\mathrm{obs}} = ( B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} )\) for the downstream record (not the latent root \(Z\) of \(G _{g}\)). A \textbf{lift} of a measured table \(Q ( j ,\allowbreak z )\) through a known channel \(C _{H}\) is a fine law \(P ( a ,\allowbreak z )\) satisfying \(Q ( j ,\allowbreak z ) = \sum _{a} C _{H} ( j \vert a ) P ( a ,\allowbreak z )\). The instrument is a passive leaf with fresh noise. Graph mechanisms take \(A\), not \(H\), as input. Define \(k _{\mathrm{obs}} ( m ,\allowbreak r )\) as the least output alphabet size of a channel for which some alternative table has no lift in \(N _{r}\); raw alphabets and channel may be designed. Unless specified, competing lifts may assign zero mass to fine symbols. Define \(k _{\mathrm{sw}} ( m ,\allowbreak r )\) instead as the smallest \textbf{number of positive fine symbols} in an incompatible independent switch: \(P ( A = a ) = p _{a} > 0\), \(P ( B = i \vert A = a ) = \pi _{i} > 0\), and on \(B = i\) receiver \(T _{i}\) outputs \(A\) while every other receiver outputs its fixed constant. Here the designer chooses both \(p\) and \(\pi\).
+
+\begin{sectionlemma}[{binary saturation at reach one}]\label{lemma:12.1}
+
+With at most two positive values of \(A\), \(N _{1}\) realizes every joint law of \(( A ,\allowbreak B ,\allowbreak T _{1} ,\allowbreak \ldots ,\allowbreak T _{m} )\). This is the reach-one, shared-\(X\) counterpart of Section 10's ``Separation family'', item 3.
+
+\end{sectionlemma}
+
+\begin{proof}
+
+With one value of \(A\), sample \(B\) and then each \(T _{i}\) conditional on its observed predecessors. With two, label the values \(0 ,\allowbreak 1\), let \(p _{a} = P ( A = a )\), and put \(\mu _{a} ( b ) = P ( B = b \vert A = a )\). Write \(t\) for a receiver word. This extends the heavy/light construction of Theorem 4 to \(m\) receivers.
+
+\emph{Heavy branch.} Suppose \(\mu _{0} ( h ) + \mu _{1} ( h ) \ge 1\). For each off-\(h\) cell \(c = ( b ,\allowbreak t )\) put \(\sigma _{a} ( c ) = P ( B = b ,\allowbreak T = t \vert A = a )\) and \(\psi ( c ) = \max ( \sigma _{0} ( c ) ,\allowbreak \sigma _{1} ( c ) )\). Since the two entries are nonnegative,
+
+\[
+\begin{aligned}
+0 &\le \sum _{c} \psi ( c ) \le \sum _{c} ( \sigma _{0} ( c ) + \sigma _{1} ( c ) ) \\
+&= ( 1 - \mu _{0} ( h ) ) + ( 1 - \mu _{1} ( h ) ) \le 1 .
+\end{aligned}
+\]
+
+Let the public non-\(A\) root \(X\) propose \(c\) with probability \(\psi ( c )\) and a dummy with the remaining probability. This is a probability law even if the envelope sums to one, or there are no off-\(h\) cells. Prepare \textbf{independently of \(X\)} the roots on \(( A ,\allowbreak T _{i} )\) as follows. Choose a distribution \(J _{a} ( t ) = P ( T = t \vert A = a ,\allowbreak B = h )\) if \(\mu _{a} ( h ) > 0\), and any distribution on receiver words otherwise. The baseline joint law is \(L ( a ,\allowbreak t ) = p _{a} J _{a} ( t )\), with word marginal \(P0 ( t ) = \sum _{a} L ( a ,\allowbreak t )\). It is not in general the target law conditional on \(B = h\).
+
+The root on \(( A ,\allowbreak T _{i} )\) stores a table \(\Gamma _{i} ( v )\) indexed by prefixes \(v\) of length \(i - 1\). Give its entry at \(v\) the \(i\)th chain conditional of \(P0\) given \(v\), assigning any distribution at null prefixes. Draw the tables independently across \(i\) (entries within a table may also be taken independent). Generate a baseline word \(t ^{0}\) by applying \(\Gamma _{i}\) to the prefix \(( t _{1} ^{0} ,\allowbreak \ldots ,\allowbreak t _{i - 1} ^{0} )\) at step \(i\). Given any prefix generated so far, \(\Gamma _{i}\) is independent of the earlier tables. The chain rule therefore gives \(P ( t ^{0} = t ) = P0 ( t )\); a null prefix is reached with probability zero. \(A\) reads all the tables and privately samples \(a\) with probability \(L ( a ,\allowbreak t ^{0} ) / P0 ( t ^{0} )\) on reached words. Thus \(P ( A = a ,\allowbreak t ^{0} = t ) = p _{a} J _{a} ( t )\) and \(P ( A = a ) = p _{a}\). In particular the proposal root is independent of the pair \(( A ,\allowbreak t ^{0} )\) as well as of all the tables.
+
+Given \(A = a\) and a real proposal \(c = ( b ,\allowbreak t )\) of positive mass, \(B\) accepts with probability \(\sigma _{a} ( c ) / \psi ( c )\) using fresh private noise. This lies in \([ 0 ,\allowbreak 1 ]\) since \(0 \le \sigma _{a} ( c ) \le \psi ( c )\); a zero-mass cell is never proposed and the dummy always fails. On acceptance \(B\) emits \(b \ne h\) and each receiver outputs its coordinate of the public proposal. Conditional on \(A = a\) the mass of the particular cell is exactly \(\psi ( c ) \sigma _{a} ( c ) / \psi ( c ) = \sigma _{a} ( c )\) (zero also when \(\psi ( c ) = 0\)). Otherwise \(B\) emits \(h\). For every reached \(( a ,\allowbreak t ^{0} )\), the rejection probability is \(1 - \sum _{c} \sigma _{a} ( c ) = \mu _{a} ( h )\) because the proposal and acceptance coin are independent of the baseline. \textbf{On \(h\), receiver \(T _{i}\) uses only \(B\), its own table, and the observed \(T _{< i}\)}: it outputs \(\Gamma _{i} ( T _{< i} )\). By induction the output word is \(t ^{0}\). Consequently
+
+\[
+P ( A = a ,\allowbreak B = h ,\allowbreak T = t ) = p _{a} J _{a} ( t ) \mu _{a} ( h ) = P _{\mathrm{target}} ( A = a ,\allowbreak B = h ,\allowbreak T = t ) .
+\]
+
+If \(\mu _{a} ( h ) = 0\), both sides vanish, regardless of the completed conditional. If the whole proposal is dummy, \(B = h\) always and the baseline alone gives the target. Equality in the heavy-branch test needs no limiting argument. The same proposal works with more than two \(A\) symbols whenever the envelope sums to at most one.
+
+\emph{No heavy branch.} Couple \(\mu _{0} ,\allowbreak \mu _{1}\) by a pair \(( b _{0} ,\allowbreak b _{1} )\) with distinct entries. To see existence, minimize the total diagonal mass over the compact finite coupling polytope. If a diagonal cell \(( b ,\allowbreak b )\) has positive mass \(v\), mass outside both its row and its column is \(1 - \mu _{0} ( b ) - \mu _{1} ( b ) + v \ge v > 0\). Take a positive cell \(( i ,\allowbreak j )\) there. Transfer the smaller of the two cell masses from each of \(( b ,\allowbreak b ) ,\allowbreak ( i ,\allowbreak j )\) to \(( b ,\allowbreak j ) ,\allowbreak ( i ,\allowbreak b )\). Margins are unchanged and neither new cell is diagonal, contradicting minimality. Store the pair in \(X\); draw \(A\) independently and set \(B = b _{A}\). Each receiver recovers the unique \(a\) with \(b _{a} = B\) and samples its conditional law given \(a ,\allowbreak B ,\allowbreak T _{< i}\). This gives the joint table and uses no \(A\)-side root of reach greater than one.
+
+\end{proof}
+
+\begin{sectionlemma}[{integer list capacity}]\label{lemma:12.2}
+
+An independent switch in \(N _{r}\) satisfies, for every set \(I\) of \(\vert I \vert > r\) receivers,
+
+\[
+\sum _{a} p _{a} ^{r / \vert I \vert} \le ( \prod _{i \in I} \left\lfloor 1 / \pi _{i} \right\rfloor ) ^{1 / \vert I \vert} .
+\]
+
+In particular, uniform \(A\) on \(n\) symbols requires \(n ^{\vert I \vert - r} \le \prod _{i \in I} \left\lfloor 1 / \pi _{i} \right\rfloor\). The necessity argument also applies to the subgraphs allowed in Theorem 11; missing inputs can be ignored and any outside observed vertices in the test law are held constant.
+
+\end{sectionlemma}
+
+\begin{proof}
+
+Bundle the independent roots incident to \(A\) into \(L\) with product law \(\lambda\), and the other roots into \(U\) with product law \(\nu\), independent of \(L\). Private coins are independent across nodes and of all roots. Use kernels that integrate out those coins. Thus \(K _{A} ( a \vert l )\) is the fine-symbol kernel and \(q _{i} ( a ,\allowbreak u )\) is the probability that \(B = i\) at inputs \(( a ,\allowbreak u )\). No \(A\)-root is a parent of \(B\), and \(U\) is independent of \(A\). Hence \(\int q _{i} ( a ,\allowbreak u ) \,d\nu ( u ) = \pi _{i}\) for each positive \(a\).
+
+Fix \(i\). Write \(l = ( l _{i} ,\allowbreak l _{- i} )\), where \(l _{i}\) is the subtuple of \(L\) incident to \(T _{i}\) and \(l _{- i}\) is its complement, with product measures \(\lambda _{i} ,\allowbreak \lambda _{- i}\). Set
+
+\[
+k _{a} ( l _{i} ) = \int K _{A} ( a \vert l _{i} ,\allowbreak l _{- i} ) \,d\lambda _{- i} ( l _{- i} ) ,\allowbreak R _{i} ( l _{i} ) = \{ a : k _{a} ( l _{i} ) > 0 \} .
+\]
+
+Tonelli gives measurable \(k _{a}\). They are nonnegative, sum to one, and \(P ( A = a ,\allowbreak L _{i} \in E ) = \int _{E} k _{a} \,d\lambda _{i}\) for every measurable \(E\). They therefore give a regular conditional law of the \textbf{finite} variable \(A\) given \(L _{i}\). No conditional law of a latent point given another latent point, singleton of positive latent measure, or standard Borel hypothesis is needed. An empty coordinate block is a one-point space.
+
+Use the receiver order (a topological order in a subgraph). With \(B = i\), evaluate each predecessor kernel at its prescribed constant, feeding earlier constants into later kernels. Let \(\Psi ( l ,\allowbreak u )\) be their product, or one for no predecessors. Given the roots, \(A = a\), and \(B = i\), this product is the probability of the all-constant prefix, by the chain rule and independence of the private coins. Write \(K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak l _{i} ,\allowbreak u )\) for the receiver output kernel at the prescribed constant prefix, \textbf{including its private coin}, ignoring roots and observed inputs not incident to \(T _{i}\). Thus \(\sum _{a} K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak l _{i} ,\allowbreak u ) \le 1\) over the distinct target symbols, and \(K _{i}\) does not read \(l _{- i}\) or \(A\).
+
+For each positive \(a\) define the finite measure \(\,d\Phi _{a} = K _{A} ( a \vert l ) q _{i} ( a ,\allowbreak u ) \,d\lambda ( l ) \,d\nu ( u )\). Its mass is \(p _{a} \pi _{i}\). On branch \(i\) the prefix is constant and \(T _{i} = a\) on \(A = a\), almost surely. The two error events, a wrong prefix and a correct prefix followed by a wrong output, thus have masses
+
+\[
+\int ( 1 - \Psi ) \,d\Phi _{a} = 0 ,\allowbreak \int \Psi ( 1 - K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak l _{i} ,\allowbreak u ) ) \,d\Phi _{a} = 0 .
+\]
+
+Since \(0 \le ( 1 - \Psi ) ( 1 - K _{i} ) \le 1 - \Psi\), adding its zero integral gives \(\int ( 1 - K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak l _{i} ,\allowbreak u ) ) \,d\Phi _{a} = 0\). Integrate over \(l _{- i}\) first by Tonelli. The result is the integral of \(k _{a} ( l _{i} ) q _{i} ( a ,\allowbreak u ) ( 1 - K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak l _{i} ,\allowbreak u ) )\) against \(\lambda _{i} \times \nu\), and is zero. This is a nonnegative measurable integrand. Off a product-null set it follows that \(k _{a} ( l _{i} ) > 0\) and \(q _{i} ( a ,\allowbreak u ) > 0\) imply \(K _{i} ( a \vert i ,\allowbreak \text{ const } ,\allowbreak l _{i} ,\allowbreak u ) = 1\). Take the union of the exceptional sets over the finitely many positive \(a\); unused symbols have \(k _{a} = 0\) almost everywhere. Fubini applied to the indicator of this union gives a conull set of \(l _{i}\) such that the implication holds for \textbf{all} candidates simultaneously at \(\nu\)-almost every \(u\). It need not hold at every pair of latent points.
+
+Fix such an \(l _{i}\). At most one \(a \in R _{i} ( l _{i} )\) has \(q _{i} ( a ,\allowbreak u ) > 0\) at each good \(u\): two would require the same decoder distribution to assign probability one to distinct outputs. As \(0 \le q _{i} \le 1\), the sum of these branch probabilities over the list is at most one. The list is fixed during integration over \(u\); its law is not a branch-selected posterior. Therefore
+
+\[
+\vert R _{i} ( l _{i} ) \vert \pi _{i} = \sum _{a \in R _{i} ( l _{i} )} \int q _{i} ( a ,\allowbreak u ) \,d\nu ( u ) \le 1 .
+\]
+
+Integer list lengths give \(\vert R _{i} ( l _{i} ) \vert \le \left\lfloor 1 / \pi _{i} \right\rfloor\) almost surely, including at reciprocal-integer biases. The reasoning applies to every \(i\); only finitely many receivers are involved.
+
+Put \(u _{ia} = P ( a \in R _{i} ( L _{i} ) )\). Summation of indicators gives \(\sum _{a} u _{ia} = E \vert R _{i} ( L _{i} ) \vert \le \left\lfloor 1 / \pi _{i} \right\rfloor\). Also \(P ( A = a ,\allowbreak a \notin R _{i} ( L _{i} ) ) = \int _{k _{a} = 0} k _{a} \,d\lambda _{i} = 0\). Thus, up to a finite union of null events, \(A = a\) requires all the indicators \(f _{i} = \mathbf{1} \{ a \in R _{i} ( L _{i} ) \}\), \(i \in I\), to be one. In the product law of \(L\), each coordinate occurs in at most \(r\) of these functions. Finner's product inequality~\cite{finner} (iterated one-coordinate Holder with exponent \(r\), padding nonincident coordinates with ones up to \(r\)) gives \(p _{a} ^{r} \le \prod _{i \in I} u _{ia}\). Raise to \(1 / \vert I \vert\), sum over \(a\), and apply ordinary \(\vert I \vert\)-factor Holder to obtain the display. With \(p _{a} = 1 / n\), the left side is \(n ^{1 - r / \vert I \vert}\); raise to \(\vert I \vert\) to finish.
+
+\end{proof}
+
+\begin{theorem}[{calibrated binary-read resolution}]\label{theorem:16}
+
+For every \(m \ge 2\) and \(1 \le r < m\), \(k _{\mathrm{obs}} ( m ,\allowbreak r ) = 3\). A deterministic binary binning cannot separate the two models. Even one stochastic binary reading cannot separate them. Two conditionally independent calibrated binary readings on the \textbf{same} record suffice: only their count \(H \in \{ 0 ,\allowbreak 1 ,\allowbreak 2 \}\) need be retained. If the designer may also specify the fine marginal and require it of all lifts, the minimum is two outcomes (one reading).
+
+\end{theorem}
+
+\begin{proof}
+
+For any binary channel, let \(\theta _{a} = C _{H} ( 1 \vert a )\), \(\theta _{\min} = \min _{a} \theta _{a}\), \(\theta _{\max} = \max _{a} \theta _{a}\). At every positive downstream cell \(z\), \(Q ( 1 \vert z )\) is a convex combination of the \(\theta _{a}\). If \(\theta _{\min} < \theta _{\max}\), keep \(P ( z )\) and put conditional mass \(( Q ( 1 \vert z ) - \theta _{\min} ) / ( \theta _{\max} - \theta _{\min} )\) on a state attaining \(\theta _{\max}\), with the remainder on one attaining \(\theta _{\min}\). If \(\theta _{\min} = \theta _{\max}\), use one fine state. This gives exactly the measured table and uses at most two fine states, so Lemma 12.1 supplies a lift in \(N _{1}\), hence in \(N _{r}\). In particular, for two nonempty deterministic bins, every measured table is possible (use one representative per bin); an empty bin simply removes an outcome. For a stochastic channel with restricted rate range, the construction realizes every table in the channel's image, so the null and the alternative have the same image.
+
+For the reverse bound, take independent uniform \(A ,\allowbreak B\), with \(n = m ^{m} + 1\) fine symbols and \(m\) branches. Lemma 12.2 with \(I\) all receivers would require \(n ^{m - r} \le m ^{m}\), false since \(m - r \ge 1\). The alternative realizes this switch. Let \(S = T _{B}\), a function of the downstream record, so \(S = A\) in the switch. Give the fine states distinct known rates \(0 < \theta _{a} < 1\). Given \(A = a\), draw two independent Bernoulli bits of mean \(\theta _{a}\), jointly independent of \(Z _{\mathrm{obs}}\) conditional on \(A\). The count column is \(( ( 1 - \theta _{a} ) ^{2} ,\allowbreak 2 \theta _{a} ( 1 - \theta _{a} ) ,\allowbreak \theta _{a} ^{2} )\). In the affine coordinates \(( E [ H / 2 ] ,\allowbreak P ( H = 2 ) )\) it is \(( \theta _{a} ,\allowbreak \theta _{a} ^{2} )\), the two-trial binomial moment curve (G. R. Wood~\cite{wood}, \emph{Binomial mixtures: geometric estimation of the mixing distribution}, Ann. Statist. 27, 1999, p.~1708, §§1-2, citing S. Karlin and L. S. Shapley, \emph{Geometry of moment spaces}, Mem. Amer. Math. Soc. 12, 1953).
+
+In any lift of the measured switch, for each positive \(S = s\), the measured moments give \(E [ \theta _{A} \vert S = s ] = \theta _{s}\) and \(E [ \theta _{A} ^{2} \vert S = s ] = \theta _{s} ^{2}\). Subtracting twice \(\theta _{s}\) times the first equality from the second and adding \(\theta _{s} ^{2}\) gives \(E [ ( \theta _{A} - \theta _{s} ) ^{2} \vert S = s ] = 0\). Thus \(A = s\) there. A measured table fixes the downstream marginal; replacing \(A\) by its forced value \(S\) recovers the entire excluded fine table. This identifies this lift, not a general binomial mixing law. Two unlinked marginal histograms do not give the second conditional moment.
+
+With supplied fine marginal \(p\), take the same switch and just one bit. Then \(E [ \theta _{A} \vert S ] = \theta _{\mathrm{S}}\), and \(E [ \theta _{A} ^{2} ] = E [ \theta _{\mathrm{S}} ^{2} ]\) since \(A\) and \(S\) have the same prescribed distribution. Expanding the square gives \(E [ ( \theta _{A} - \theta _{\mathrm{S}} ) ^{2} ] = 0\). Conversely a one-outcome instrument carries no information on \(A\): with any prescribed \(p\), draw \(A\) independently of the desired downstream chain, which the observed arrows generate.
+
+\end{proof}
+
+\textbf{A sharp score and a stability bound.} Let \(\gamma = \min _{a \ne s} \vert \theta _{a} - \theta _{s} \vert > 0\). For records outside the intended switch labels, extend \(S\) by a fixed fine symbol. Set \(w _{s} ( j ) = \mathbf{1} \{ j = 2 \} - \theta _{s} j + \theta _{s} ^{2}\) for \(j \in \{ 0 ,\allowbreak 1 ,\allowbreak 2 \}\). In any lift its conditional mean at \(( A = a ,\allowbreak S = s )\) is \(( \theta _{a} - \theta _{s} ) ^{2}\). This affine functional of the count column is zero at column \(s\) and strictly positive at every other column: each column is an exposed point even when the number of fine symbols exceeds the three channel rows. Consequently
+
+\[
+\gamma ^{2} P ( A \ne S ) \le E [ w _{\mathrm{S}} ( H ) ] .
+\]
+
+The coefficient is sharp: at fixed \(S = s\), put mismatch mass \(b > 0\) on a nearest symbol at distance \(\gamma\) and the rest on \(s\), choosing a pair attaining the minimum. Equality holds. At \(j = 0 ,\allowbreak 1 ,\allowbreak 2\) the scores are \(\theta _{s} ^{2}\), \(- \theta _{s} ( 1 - \theta _{s} )\), \(( 1 - \theta _{s} ) ^{2}\), so their common range is contained in \([ - 1 / 4 ,\allowbreak 1 ]\). Use \(\operatorname{TV} ( P ,\allowbreak Q ) = ( 1 / 2 ) \sum \vert P - Q \vert\). Write \(P _{*}\) for the fine switch and \(Q _{*}\) for its measured law. If \(Q\) is the image of \(P\) and \(\operatorname{TV} ( Q ,\allowbreak Q _{*} ) = v\), then \(E _{Q} [ w _{\mathrm{S}} ( H ) ] \le 5 v / 4\) since the ideal score has mean zero. Coupling \(A\) to \(S\) in \(P\) costs at most the mismatch probability in TV; the laws with \(A = S\) differ by the TV of their downstream marginals, at most \(v\). Thus
+
+\[
+\begin{aligned}
+&\operatorname{TV} ( P ,\allowbreak P _{*} ) \le ( 1 + 5 / ( 4 \gamma ^{2} ) ) v ,\allowbreak \\
+&\operatorname{dist} _{\operatorname{TV}} ( Q _{*} ,\allowbreak C _{H} N _{r} ) \ge \operatorname{dist} _{\operatorname{TV}} ( P _{*} ,\allowbreak N _{r} ) / ( 1 + 5 / ( 4 \gamma ^{2} ) ) .
+\end{aligned}
+\]
+
+For the uniform witness the numerator is positive: Theorem 11's continuous noisy inequality (3) is strict in the wrong direction at \(P _{*}\) (\(n ^{m - r} > m ^{m}\)), with all its conditioning masses positive there. The TV multiplier is a bound, not an optimal constant. For concrete witnesses, the uniform witness \(n = m ^{m} + 1\) with equally spaced rates \(j / ( n - 1 )\) has \(\gamma = m ^{- m}\) and multiplier \(1 + ( 5 / 4 ) m ^{2 m}\), which is \(21\) at \(m = 2\) and about \(912\) at \(m = 3\); the six-cell instance below with rates \(0 ,\allowbreak 1 / 2 ,\allowbreak 1\) has \(\gamma = 1 / 2\) and multiplier \(6\). Independent calibrated bit flips with probability \(\eta\) replace \(\theta _{a}\) by \(\eta + ( 1 - 2 \eta ) \theta _{a}\), hence the squared gap by \(( 1 - 2 \eta ) ^{2} \gamma ^{2}\); \(\eta = 1 / 2\) destroys the information. Quadratic sensitivity is genuine for the channel: subtract the column at interior \(\theta\) from the equal mixture at \(\theta - \gamma ,\allowbreak \theta + \gamma\) (all rates in \([ 0 ,\allowbreak 1 ]\)). The three differences are \(( \gamma ^{2} ,\allowbreak - 2 \gamma ^{2} ,\allowbreak \gamma ^{2} )\), so TV is \(2 \gamma ^{2}\) although the fine posteriors have disjoint supports. This does not prove a sample-size lower bound for a graph test.
+
+\textbf{The Table III instance.} Section 1's six-cell certificate is Lemma 12.2 at \(m = 2\), \(\pi = ( 3 / 5 ,\allowbreak 2 / 5 )\), \(n = 3\): \(3 > \left\lfloor 5 / 3 \right\rfloor \left\lfloor 5 / 2 \right\rfloor = 2\). Here \(S = C\) on branch 0 and \(D\) on branch 1. The two-read proof of Theorem 16 pins this six-cell law, while Theorem 4 supplies binary saturation for \(G _{e}\), \(G _{f}\), and \(G _{g}\). Thus \(k _{\mathrm{obs}} = 3\) holds for each of the three Table III graphs, not just their maximal member \(G _{g}\).
+
+\begin{theorem}[{mixed-radix simulator}]\label{theorem:17}
+
+Let \(r = m - 1\). In any chosen order of positive-probability branches, index them for the construction by \(i = 1 ,\allowbreak \ldots ,\allowbreak m\), and put \(\beta _{i} = \sum _{j = i} ^{m} \pi _{j}\), \(d _{i} = \left\lfloor \beta _{i} / \pi _{i} \right\rfloor\). Every independent switch on \(n \le \prod _{i} d _{i}\) positive fine symbols, with \textbf{any} masses \(p _{a}\), is compatible. The construction uses only the \(m\) roots on \(A\) and all receivers except one, and the \(m\) pair roots \(\{ B ,\allowbreak T _{i} \}\) of the sparse family in Section 10. Consequently
+
+\[
+m ! + 1 \le k _{\mathrm{sw}} ( m ,\allowbreak m - 1 ) \le m ( m - 1 ) ^{m - 1} + 1 .
+\]
+
+\end{theorem}
+
+\begin{proof}
+
+Encode each fine symbol by a distinct word in \([ d _{1} ] \times \ldots \times [ d _{m} ]\); give the words the masses of their symbols and the unused words zero. Let \(\Gamma _{j}\) be a random table: for each prefix of length \(j - 1\), its entry has the conditional law of digit \(j\) given that prefix, with an arbitrary entry at a null prefix. Make the tables independent across \(j\). Place \(\Gamma _{j}\) on the root incident to \(A\) and every receiver \textbf{except} \(T _{j}\). Reading the tables successively at the generated prefixes draws the word with the specified law by the chain rule. \(A\) sees every table; it emits the label of that word. All unused words have probability zero. This construction does not assume independent digits.
+
+On pair root \(\{ B ,\allowbreak T _{i} \}\) put a uniform proposal \(V _{i} \in [ d _{i} ]\), independent of every table and of other proposals. Knowing \(A\), \(B\) knows the word; it reads no \(A\)-side root. It tries the branches in their chosen order. At \(i\), if \(V _{i}\) equals digit \(i\), accept using a fresh private coin of success probability \(\alpha _{i} = d _{i} \pi _{i} / \beta _{i}\); otherwise continue. Since \(1 \le d _{i} \le \beta _{i} / \pi _{i}\), \(0 < \alpha _{i} \le 1\). Fix a positive word. Arrival at \(i\) depends only on earlier trials, so it does not change the fresh uniform proposal or its acceptance coin. Starting with \(P ( \text{ arrive at } 1 \vert \text{ word } ) = \beta _{1} = 1\), the induction is
+
+\[
+\begin{aligned}
+&P ( B = i \vert \text{ word } ) = \beta _{i} ( 1 / d _{i} ) \alpha _{i} = \pi _{i} ,\allowbreak \\
+&P ( \text{ arrive at } i + 1 \vert \text{ word } ) = \beta _{i} - \pi _{i} = \beta _{i + 1} ( i < m ) .
+\end{aligned}
+\]
+
+At the last step \(\beta _{m} = \pi _{m}\), \(d _{m} = \alpha _{m} = 1\); no word can fall through. Thus \(B\) has the required bias and is independent of the fine symbol, even if the word distribution is not a product.
+
+On \(B = i\) receiver \(T _{i}\) reads the tables \(\Gamma _{1} ,\allowbreak \ldots ,\allowbreak \Gamma _{i - 1}\) to recover the prefix, inserts its accepted digit \(V _{i}\) in place of the missing table entry, and then reads \(\Gamma _{i + 1} ,\allowbreak \ldots ,\allowbreak \Gamma _{m}\) at these reconstructed prefixes. Induction on the suffix positions recovers the original word, hence \(A\). Every other receiver emits its constant. There is no common receiver coin and no receiver-to-receiver communication in this simulator: trying the branches in a different order does not reorder any observed arrow. The sparse model embeds in the maximal null by packing the independent proposals in \(X\).
+
+Choose the order with nondecreasing \(\pi _{i}\). Each of the \(m - i + 1\) remaining probabilities is at least \(\pi _{i}\); hence \(d _{i} \ge m - i + 1\) and \(\prod _{i} d _{i} \ge m !\). This proves saturation \textbf{on this class of switches} through \(m !\), not through \(m ! + 1\). For the other direction take \(m - 1\) probabilities equal to \(1 / m + \epsilon\) and one equal to \(1 / m - ( m - 1 ) \epsilon\), with \(\epsilon = 1 / ( 2 m ( m ^{2} - 1 ) )\). The former are strictly between \(1 / m\) and \(1 / ( m - 1 )\), the latter strictly between \(1 / ( m + 1 )\) and \(1 / m\). Their reciprocal floors are \(m - 1 ,\allowbreak \ldots ,\allowbreak m - 1 ,\allowbreak m\). Uniform \(A\) with one more symbol than their product violates Lemma 12.2 at \(\vert I \vert = m ,\allowbreak r = m - 1\). (For \(m \ge 4\), Lemma 12.2 yields the sharper upper bound \(1 + \min \{ \prod k _{i} : \sum 1 / ( k _{i} + 1 ) < 1 \le \sum 1 / k _{i} \}\), which gives \(97\) instead of \(109\) at \(m = 4\) via \(\pi = ( 11 / 32 ,\allowbreak 121 / 480 ,\allowbreak 97 / 480 ,\allowbreak 97 / 480 )\) with floors \(( 2 ,\allowbreak 3 ,\allowbreak 4 ,\allowbreak 4 )\).)
+
+Theorem 8's ``Biased switches'' paragraph is the \(m = 2\) case of Lemma 12.2 and Theorem 17: the simulator is exact at \(m = 2\) for every \(r \ne 1 / 2\) (capacity \(\left\lfloor 1 / \min ( r ,\allowbreak 1 - r ) \right\rfloor\)), whereas at \(r = 1 / 2\) the product endpoint \(n = 4\) (Theorem 8, case 2) exceeds the simulator's capacity of \(2\), and \(k _{\mathrm{sw}} ( 2 ,\allowbreak 1 ) = 3\) already follows from Theorem 8.
+
+\end{proof}
+
+\textbf{Remark (general reach \(1 \le r < m\)).} For arbitrary \(1 \le r < m\), \(\max ( r + 2 ,\allowbreak b ! + 1 ) \le k _{\mathrm{sw}} ( m ,\allowbreak r ) \le ( r + 1 ) r ^{r} + 1\) where \(b = \left\lfloor m / ( m - r ) \right\rfloor\), and \(k _{\mathrm{sw}} ( m ,\allowbreak r ) \le 4 r ^{2} + 1\) whenever \(2 r \le m\). The \(b ! + 1\) lower bound follows by partitioning the receivers into \(b\) groups of size at least \(m - r\) (so a group table misses its whole group with reach at most \(r\)), running Theorem 17 on the group probabilities via \(X\), and sampling within the chosen group with fresh randomness. The \(r + 2\) lower bound holds even with \(A\)-dependent branch laws \(v _{ai} = P ( B = i \vert A = a )\) at \(n \le r + 1\): fewer than \(n\) columns have sum \(c _{i} = \sum _{a} v _{ai} > 1\) (put \(A\) on one root of reach at most \(n - 1 \le r\) hitting those heavy receivers); split each column into \(k _{i} = \max ( 1 ,\allowbreak \left\lceil c _{i} \right\rceil )\) copies of entries \(v _{ai} / k _{i}\), pad the \(D = \sum k _{i} \ge n\) columns with \(D - n\) identical dummy rows filling the column deficits \(\delta _{j} / ( D - n )\) when \(D > n\), decompose the resulting doubly stochastic matrix into permutation matrices by Hall's marriage theorem, truncate to the first \(n\) rows and merge copies, place the random deterministic assignment plan \(f\) in \(X\), and set \(B = f ( A )\). Each light column is used at most once per plan, so a light receiver inverts \(f\) from \(( B ,\allowbreak X )\) (and outputs a fixed default on zero-probability unmatched inputs). For the upper bounds, apply Lemma 12.2 to \(\vert I \vert = r + 1\) active branches with the Theorem 17 perturbation (shifting \(1 / ( 4 \vert I \vert ( \vert I \vert + 1 ) )\) from the lightest active branch equally to any inactive branches when \(m > r + 1\)), or to \(\vert I \vert = 2 r\) active branches at equal probabilities when \(2 r \le m\).
+
+\textbf{Scope.} At \(r = m - 1\), the bracket is \([ 3 ,\allowbreak 3 ]\), \([ 7 ,\allowbreak 13 ]\), \([ 25 ,\allowbreak 97 ]\) at \(m = 2 ,\allowbreak 3 ,\allowbreak 4\) (with \(109\) from the closed-form display at \(m = 4\)), giving \(\log k _{\mathrm{sw}} ( m ,\allowbreak m - 1 ) = m \log m + O ( m )\). Neither the exact integer for \(m \ge 3\) nor a factorial lower bound for unrestricted (nonswitch) laws follows. Theorem 11's endpoint \(n = m ^{m}\) is the largest compatible uniform alphabet under uniform branch probabilities at \(r = m - 1\), not a smallest incompatible alphabet optimized over biases; its endpoint construction uses a shared \(B\)-side root, whereas Theorem 17 uses only pair proposals. Theorems 3 and 11 test fine probabilities, including noisy tables; Theorem 16 transfers a fine switch separation to measured probabilities without equating the instrument with \(A\). Theorem 4 concerns the actual binary vertex. Neither theorem changes the all-cardinality support threshold of Theorems 12 to 14 in \(G _{r} ^{( m )}\) (\(\tau ( 2 ) = 1\), \(\tau ( m ) = 2\) for \(m \ge 3\)). Above or at that threshold every finite support is realizable while probabilities still separate; at \(r = 1 ,\allowbreak m \ge 3\) supports already separate, and Theorem 16 does not require or imply support saturation. The threshold of three is existential and assumes known calibration, linked observations, and no prescribed fine marginal.
+
+\section*{Verification and prior art}
+\begin{raggedright}\label{verification-and-prior-art}
+\addcontentsline{toc}{section}{Verification and prior art}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Independent exact audit checks:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    {Audit 62} ({scratch/62/}, \texttt{fractions.Fraction} and integer arithmetic, \texttt{ulimit\ -v\ 8000000}, \texttt{python\ -O}): every numerical witness rebuilt from definition; 194 exact Theorem 4 reconstructions (including balanced \(1 / 2 ,\allowbreak 1 / 2\) and structural zeros); \textasciitilde6,400 exact supports across Theorems 5, 9, and the binary-\(A\) lemma; exact checks of Theorems 7, 8, and 11 (\(n = m ^{m}\) for \(m = 2 ,\allowbreak 3 ,\allowbreak 4\)).
+  \item
+    {Audit 65} ({scratch/65/}, exact sets/integers, strict parent-argument isolation, \texttt{python\ -O}): 352,019 supports and 41,789,129 source tuples passed for \(G _{g}\) (including all 262,143 supports at \(( 3 ,\allowbreak 3 ,\allowbreak 2 ,\allowbreak 1 )\), adversarial empty-\(G _{h}\) / multi-bad-pin / shared-tag / ungrounded-pinning families, and alphabets up to \(\vert A \vert = 10 ,\allowbreak \vert B \vert = 5 ,\allowbreak \vert C \vert = 5\)); 142,559 supports and 36,192,056 tuples passed for \(G _{e}\); 12 of 12 targeted rule mutations rejected.
+  \item
+    {Audit 73} ({scratch/73/}, independent fresh core, exact sets/integers, \texttt{python\ -O}): 2,280 supports / 1,030,485 tuples passed for Theorem 12 (\(m = 2 \ldots 5\), every \(k\)), plus the six-event \(m = 4\) table verified minimal under SAT; 2,500 supports / 9,558,243 tuples passed for Theorem 15(2)-(3) (including 636 mixed row/column hazard cells); 600 supports / 3.2M tuples passed for Theorem 15(1); all targeted mutations rejected.
+  \item
+    {Audit 75} ({scratch/75/}, independent fresh implementation, exact sets/integers, \texttt{python\ -O}): Theorem 13 replayed across the full Cartesian product of root labels and \(X\) on 2,480 supports per seed (18,470,352 total tuples across two seeds) over 11 root layouts up to \(m = 7\) (including \(G _{2} ^{( 5 )}\), \(G _{2} ^{( 6 )}\), the Fano plane at \(m = 7\), and nonuniform covers), exercising all 9 edge cases and catching 9 of 9 rule mutations; Theorem 14 confirmed by a mechanized lemma prover (showing both conullness and branch synchronization are logically necessary) plus SAT minimality showing all 8 single-event deletions are realizable in \(G _{1} ^{( 3 )}\).
+  \item
+    {Audit 96} ({scratch/96-audit-report93/}, independent fresh implementation, exact \texttt{Fraction}/integers, \texttt{python\ -O}): 250,509 exact checks covering Lemma 12.1 (60 heavy and 36 light targets, all 6 edge cases, 7 of 7 mutations caught), Lemma 12.2 (73,409 intermediate mechanism and Finner checks), Theorem 16 (40 endpoint lifts, exact LP lift vertex enumeration on Section 1's six-cell law, 407 TV perturbations), Theorem 17 (exact simulator laws at \(m = 3 ,\allowbreak 4\), 300 arrival induction checks, 5 of 5 mutations caught), and the Birkhoff padding remark (48 exact decompositions), plus full reproduction of {Report 93}'s 63,989 independent guards ({scratch/93-m1-expansion/}).
+  \end{itemize}
+\item
+  \textbf{Primary sources read:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    G. R. Wood~\cite{wood}, \href{https://doi.org/10.1214/aos/1017939148}{\emph{Binomial mixtures: geometric estimation of the mixing distribution}}, Ann. Statist. 27(5):1706-1721 (1999), p.~1708 §§1-2 (citing S. Karlin and L. S. Shapley, \emph{Geometry of moment spaces}~\cite{karlin-shapley}, Mem. Amer. Math. Soc. 12, 1953; PDF opened and verified in Audit 96).
+  \item
+    T. C. Fraser~\cite{fraser}, \emph{A Combinatorial Solution to Causal Compatibility}, Journal of Causal Inference 8(1):22-53 (2020), \href{https://arxiv.org/abs/1902.07091}{arXiv:1902.07091} (abstract verified in Audit 75; standard reference for possibilistic / support-level causal compatibility \(\operatorname{S\text{-}profile}\)).
+  \item
+    Khanna, Ansanelli, Pusey, and Wolfe, \href{https://eprints.whiterose.ac.uk/id/eprint/211401/1/PhysRevResearch.6.023038.pdf}{Phys. Rev.~Research 6, 023038 (2024)}: Definition 4, Theorem 4, Corollary 1, Conjecture 1, §V, Tables I-III; after Lemma 7 (p.~023038-13: ``In particular, it is not known whether or not there exists a DAG for which some distributions are incompatible (due to inequalities) but for which all supports are compatible'', answered affirmatively by \(G _{g}\) and the infinite family of Theorems 12-13); and after Theorem 11 (p.~023038-16: ``It is still an open question whether detection by Theorem 11 is a necessary condition for NON-ALGEBRAICNESS'', answered negatively by \(G _{g}\) and Theorems 12-13).
+  \item
+    M. M. Ansanelli~\cite{ansanelli}, \emph{Observational equivalences between causal structures}, MSc dissertation, IFT-UNESP (December 2021), §4.2 p.~33 and Conclusion p.~54 (``does possibilistic equivalence imply probabilistic equivalence? i.e.~if two causal structures have the same set of infeasible supports, does this mean that they are observationally equivalent?'', answered negatively by \(G _{g}\) vs \(K\) and Theorems 12-13).
+  \item
+    Ansanelli, Wolfe, and Spekkens, \href{https://arxiv.org/pdf/2502.07891v3}{arXiv:2502.07891v3} (Journal of Causal Inference 14, 20250009, 2026; publisher PDF returned empty, verified against v3), Definition 8, §2.1 p.~9 Conjecture 1, §5.2 p.~36 Eqs. (8)-(9) and Conjecture 3, §7.3 pp.~48-49 Figure 7.2, §8 p.~51.
+  \item
+    Sachs, Gabriel, Evans, and Sjölander~\cite{sachs}, \href{https://arxiv.org/pdf/2601.11242v4}{arXiv:2601.11242v4 (2026-11-24)}, §4.3 p.~17 (still listing 3 of 2,809 four-node graphs unresolved).
+  \item
+    Elie Wolfe, \href{https://github.com/eliewolfe/mDAG-analysis/blob/361c9f900542a40f33d78ec4175ab203c6059b5b/manuscript/open_classes.md}{\texttt{mDAG-analysis/manuscript/open\_classes.md}} (commit \texttt{361c9f9}, 2026-11-24), §3.3 (still listing the 3 Table III graphs and 5 equivalence pairs among the 7 hard graphs as open; Theorem 7 settles all 5 pairs).
+  \item
+    Renou et al.~\cite{renou}~(\href{https://arxiv.org/pdf/1901.08287}{arXiv:1901.08287}) and Steudel and Ay~\cite{steudel-ay} (\href{https://arxiv.org/pdf/1010.5720}{arXiv:1010.5720}): Finner's product inequality is classical; the new mechanism here is the observed-switch decoder-capacity bound under forward receiver communication.
+  \end{itemize}
+\item
+  \textbf{Open questions remaining:} General HLP necessity at five or more observed nodes; whether \(\operatorname{S\text{-}profile} ( G _{e} ) = \operatorname{S\text{-}profile} ( K )\) or \(\operatorname{S\text{-}profile} ( G _{f} ) = \operatorname{S\text{-}profile} ( K )\) holds at all finite cardinalities (and the literal Section 10 pairwise-\(\{ B ,\allowbreak T _{i} \}\) family); a full support-saturation criterion for arbitrary non-complete \(A\)-side hypergraphs (including non-contiguous interleaved two-block layouts such as \(\{ T _{1} ,\allowbreak T _{3} \} ,\allowbreak \{ T _{2} \}\) and path hypergraphs \(\{ 1 ,\allowbreak 2 \} ,\allowbreak \{ 2 ,\allowbreak 3 \} ,\allowbreak \{ 3 ,\allowbreak 4 \}\)); exact \(k _{\mathrm{sw}} ( m ,\allowbreak m - 1 )\) for \(m \ge 3\) (currently bracketed to \([ 7 ,\allowbreak 13 ]\) at \(m = 3\)) and the direct-alphabet minimum \(k _{\mathrm{dir}}\) for \(r > 1\); and whether \(G _{e} ,\allowbreak G _{f} ,\allowbreak G _{g}\) exhibit quantum-classical gaps.
+\end{itemize}
+\end{raggedright}
+
+\input{\jobname.bbl}
+\end{document}

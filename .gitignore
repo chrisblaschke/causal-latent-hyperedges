@@ -1,0 +1,8 @@
+/.build/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.xdv
+*.synctex.gz

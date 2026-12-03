@@ -1,0 +1,22 @@
+{
+  "title": "Higher-arity latent common causes: classifying four-node causal graphs, refuting binary and support conjectures, and separating arbitrary-arity confounders",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Blaschke, Chris",
+      "affiliation": "Ax0s"
+    }
+  ],
+  "description": "<p>We resolve the three remaining unclassified four-observed-node marginal DAGs (mDAGs) from Table III of Khanna, Ansanelli, Pusey, and Wolfe (Phys. Rev. Research 6, 023038, 2024): all three graphs (<code>G_e</code>, <code>G_f</code>, <code>G_g</code>) are nonalgebraic, with no finite bound on latent alphabets. Combined with Khanna et al.&#x27;s census of the other 2,806 four-node graphs, and using our Theorem 6 to independently rule out the four Table II graphs without leaning on the misprinted support in Khanna et al. Eq. (18), this confirms necessity of the Henson-Lal-Pusey (HLP) criterion through four observed nodes (general HLP necessity at five or more nodes remains open).</p><p>This release contains the paper under CC BY 4.0 and the verification code under MIT.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "causal inference",
+    "marginal DAGs",
+    "latent common causes",
+    "hypergraphs",
+    "causal compatibility"
+  ],
+  "version": "1.0.0",
+  "notes": "TODO: Set publication_date on release; Zenodo assigns the DOI."
+}

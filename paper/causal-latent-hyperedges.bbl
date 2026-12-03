@@ -1,0 +1,38 @@
+\begin{thebibliography}{99}
+\bibitem{kapw}
+Khanna, Ansanelli, Pusey, and Wolfe. \emph{Phys. Rev. Research} 6, 023038 (2024). \url{https://doi.org/10.1103/PhysRevResearch.6.023038}.
+
+\bibitem{aws}
+Ansanelli, Wolfe, and Spekkens. \emph{Journal of Causal Inference} 14, 20250009 (2026). \url{https://arxiv.org/abs/2502.07891v3}.
+
+\bibitem{ansanelli}
+M. M. Ansanelli. \emph{Observational equivalences between causal structures}. MSc dissertation, IFT-UNESP (2021).
+
+\bibitem{hlp}
+J. Henson, R. Lal, and M. F. Pusey. Theory-independent limits on correlations from generalized Bayesian networks. \emph{New J. Phys.} 16, 113043 (2014). \url{https://arxiv.org/abs/1405.2572}.
+
+\bibitem{wood}
+G. R. Wood. Binomial mixtures: geometric estimation of the mixing distribution. \emph{Ann. Statist.} 27(5), 1706--1721 (1999). \url{https://doi.org/10.1214/aos/1017939148}.
+
+\bibitem{karlin-shapley}
+S. Karlin and L. S. Shapley. \emph{Geometry of moment spaces}. Mem. Amer. Math. Soc. 12 (1953).
+
+\bibitem{fraser}
+T. C. Fraser. A combinatorial solution to causal compatibility. \emph{Journal of Causal Inference} 8(1), 22--53 (2020). \url{https://arxiv.org/abs/1902.07091}.
+
+\bibitem{sachs}
+Sachs, Gabriel, Evans, and Sjölander. \url{https://arxiv.org/abs/2601.11242v4} (2026-11-24).
+
+\bibitem{wolfe}
+Elie Wolfe. Working notes, \texttt{mDAG-analysis/manuscript/open\_classes.md}, commit \texttt{361c9f9} (2026-11-24). \href{https://github.com/eliewolfe/mDAG-analysis/blob/361c9f900542a40f33d78ec4175ab203c6059b5b/manuscript/open_classes.md}{GitHub}.
+
+\bibitem{finner}
+H. Finner. A generalization of Hölder's inequality and some probability inequalities. \emph{Ann. Probab.} 20(4), 1893--1901 (1992).
+
+\bibitem{renou}
+Renou et al. \url{https://arxiv.org/abs/1901.08287}.
+
+\bibitem{steudel-ay}
+Steudel and Ay. \url{https://arxiv.org/abs/1010.5720}.
+
+\end{thebibliography}
