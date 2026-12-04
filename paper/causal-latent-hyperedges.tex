@@ -33,6 +33,7 @@
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
+\newcommand{\latent}[1]{\Lambda_{\mathrm{#1}}}
 \newcommand{\Ga}{\ensuremath{\hyperref[fig:ga]{G_a}}}
 \newcommand{\Gb}{\ensuremath{\hyperref[fig:gb]{G_b}}}
 \newcommand{\Gc}{\ensuremath{\hyperref[fig:gc]{G_c}}}
@@ -106,84 +107,85 @@ candidate in \cref{fig:seven}.}
 \section{Seven graphs and their observational order}
 \label{sec:models}
 
-A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and groups of observed nodes with a shared hidden cause~\cite{evans}. In \cref{fig:seven}, each box supplies its children with a random variable. Distinct boxes are independent. Each circle may use its observed parents, its hidden parents, and independent private randomness to choose its output. The observed alphabets are finite and nonempty. There is no upper bound on the amount of randomness in a hidden cause.\footnote{Equivalently, each observed node has a stochastic kernel conditional on all of its parents. A root labelled $\mathrm{AC}$ gives the same random input to $A$ and $C$. Its label does not denote a directed arrow.}
+A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and groups of observed nodes with a shared hidden cause~\cite{evans}. In \cref{fig:seven}, each box supplies its children with a random variable. Distinct boxes are independent. Each circle may use its observed parents, its hidden parents, and independent private randomness to choose its output. The observed alphabets are finite and nonempty. There is no upper bound on the amount of randomness in a hidden cause.\footnote{Equivalently, each observed node has a stochastic kernel conditional on all of its parents. The subscript on $\latent{AC}$ names the two nodes that receive that source's random input.}
 
 \begin{figure}[H]
 \centering
 \begingroup
 \captionsetup[subfigure]{hypcap=true}
-% Rounded latent boxes, circular observed nodes, and triangular arrowheads
-% follow the Wolfe diagram template. A root's label lists all its children.
-\definecolor{sevenObsText}{RGB}{1,32,96}
-\definecolor{sevenObsEdge}{RGB}{47,82,143}
-\definecolor{sevenObsFill}{RGB}{228,232,244}
-\definecolor{sevenLatentFill}{RGB}{251,229,205}
-\definecolor{sevenArrow}{RGB}{89,89,89}
+% Every panel uses the same coordinates and bounding box. The center slot
+% holds either the pairwise BC source or the joint BCD source.
 \tikzset{
-  seven observed/.style={circle,draw=sevenObsEdge,text=sevenObsText,fill=sevenObsFill,
-    line width=.65pt,inner sep=0pt,minimum size=5.5mm,font=\normalsize},
-  seven root/.style={rounded corners=2pt,draw=black,fill=sevenLatentFill,
-    line width=.55pt,inner xsep=2pt,inner ysep=2pt,minimum height=4.5mm,font=\footnotesize},
-  seven edge/.style={draw=sevenArrow,line width=.65pt,
-    -{Triangle[length=1.45mm,width=1.15mm]},shorten >=.55pt,shorten <=.55pt,
-    preaction={draw=white,line width=2.1pt,-}}}
-\def\sevenChildrenAD{A,D}\def\sevenChildrenAC{A,C}
+  seven observed/.style={circle,draw=MDObservedEdge,text=MDObservedText,fill=MDObservedFill,
+    line width=.65pt,inner sep=0pt,minimum size=6.2mm,font=\large},
+  seven root/.style={rounded corners=2pt,draw=MDArrow,fill=MDLatentFill,
+    line width=.55pt,inner sep=1.5pt,minimum width=9.0mm,minimum height=5.0mm,font=\normalsize},
+  seven edge/.style={draw=MDArrow,line width=.66pt,
+    -{Triangle[length=1.45mm,width=1.10mm]},shorten >=.60pt,shorten <=.55pt},
+  seven observed edge/.style={seven edge,draw=MDObservedEdge,line width=.8pt}}
+\def\sevenChildrenAC{A,C}\def\sevenChildrenAD{A,D}
 \def\sevenChildrenBC{B,C}\def\sevenChildrenBD{B,D}
 \def\sevenChildrenCD{C,D}\def\sevenChildrenBCD{B,C,D}
 \newcommand{\sevenPanel}[3]{%
-  \begin{subfigure}[t]{.236\linewidth}
+  \begin{subfigure}[t]{.240\linewidth}
   \centering
   \resizebox{\linewidth}{!}{%
     \begin{tikzpicture}
-      \path[use as bounding box] (-.47,-.82) rectangle (2.92,2.94);
-      \node[seven observed] (A) at (2.45,2.62) {$A$};
-      \node[seven observed] (B) at (2.45,1.46) {$B$};
-      \node[seven observed] (C) at (1.225,.46) {$C$};
-      \node[seven observed] (D) at (0,1.46) {$D$};
-      \coordinate (AD-pos) at (0,2.62);
-      \coordinate (AC-pos) at (1.225,2.17);
-      \coordinate (BC-pos) at (2.45,-.02);
-      \coordinate (CD-pos) at (0,-.02);
-      \coordinate (BD-pos) at (1.225,-.54);
-      \coordinate (BCD-pos) at (1.225,-.54);
-      \foreach \site in {AD,AC,#3}
-        \node[seven root] (root\site) at (\site-pos) {\(\mathrm{\site}\)};
-      \foreach \site in {AD,AC,#3}{
+      \path[use as bounding box] (-2.15,-.36) rectangle (2.15,3.84);
+      \node[seven observed] (A) at (0,3.48) {$A$};
+      \node[seven observed] (B) at (0,1.42) {$B$};
+      \node[seven observed] (C) at (-1.64,0) {$C$};
+      \node[seven observed] (D) at (1.64,0) {$D$};
+      \coordinate (AC-pos) at (-1.64,3.48);
+      \coordinate (AD-pos) at (1.64,3.48);
+      \coordinate (BC-pos) at (0,2.45);
+      \coordinate (BCD-pos) at (BC-pos);
+      \coordinate (BD-pos) at (1.00,1.56);
+      \coordinate (CD-pos) at (0,.60);
+      \foreach \site in {AC,AD,#3}
+        \node[seven root] (root\site) at (\site-pos) {$\latent{\site}$};
+      \foreach \site in {AC,AD,#3}{
         \edef\receivers{\csname sevenChildren\site\endcsname}
         \foreach \child in \receivers
           \draw[seven edge] (root\site) -- (\child);
       }
-      \foreach \from/\dest in {A/B,B/D,B/C,C/D}
-        \draw[seven edge] (\from) -- (\dest);
+      \foreach \from/\dest in {B/C,B/D,C/D}
+        \draw[seven observed edge] (\from) -- (\dest);
+      % Where a central source is present, A reaches B around its right side.
+      \ifnum#2=1
+        \draw[seven observed edge,preaction={draw=white,line width=2.8pt,arrows=-}]
+          (A.322) .. controls (.92,3.01) and (.94,2.63) .. (.76,2.35)
+                  .. controls (.64,2.12) and (.31,1.91) .. (B.60);
+      \else
+        \draw[seven observed edge] (A) -- (B);
+      \fi
     \end{tikzpicture}}%
-  \caption{\(#2\)}\label{fig:g#1}
+  \caption[$G_{#1}$]{\foreach \site [count=\idx] in {#3}{\ifnum\idx>1\relax,\,\fi$\latent{\site}$}}\label{fig:g#1}
   \end{subfigure}}
-\sevenPanel{a}{\mathrm{BC}}{BC}\hfill
-\sevenPanel{b}{\mathrm{BC},\mathrm{CD}}{BC,CD}\hfill
-\sevenPanel{c}{\mathrm{BD}}{BD}\hfill
-\sevenPanel{d}{\mathrm{BD},\mathrm{CD}}{BD,CD}
+\sevenPanel{a}{1}{BC}\hfill
+\sevenPanel{b}{1}{BC,CD}\hfill
+\sevenPanel{c}{0}{BD}\hfill
+\sevenPanel{d}{0}{BD,CD}
 \par\medskip
-\sevenPanel{e}{\mathrm{BC},\mathrm{BD}}{BC,BD}\hspace{.022\linewidth}%
-\sevenPanel{f}{\mathrm{BC},\mathrm{BD},\mathrm{CD}}{BC,BD,CD}\hspace{.022\linewidth}%
-\sevenPanel{g}{\mathrm{BCD}}{BCD}
+\sevenPanel{e}{1}{BC,BD}\hspace{.018\linewidth}%
+\sevenPanel{f}{1}{BC,BD,CD}\hspace{.018\linewidth}%
+\sevenPanel{g}{1}{BCD}
 \endgroup
 \caption{The seven causal structures \(G_a\) through \(G_g\).
-Circles denote observed variables. Each box is an independent hidden cause, labeled by its children.
-All panels share the four arrows between circles and the hidden causes \(\mathrm{AC}\) and \(\mathrm{AD}\).
-The panel labels list the remaining causes. In \hyperref[fig:gf]{(f)} each pair among \(B,C,D\) has a separate cause, while in \hyperref[fig:gg]{(g)} one cause reaches all three.
+Circles are observed variables. Blue arrows give their direct influences. Gray arrows lead from each independent hidden source $\Lambda$ to the children named in its subscript. In every panel $\latent{AC}$ and $\latent{AD}$ occupy the upper corners, and $C\to D$ runs from left to right. The panel labels list the other sources. In \hyperref[fig:gf]{(f)} each pair among \(B,C,D\) has a separate cause, while in \hyperref[fig:gg]{(g)} one cause reaches all three. The small break in that panel marks a crossing of two arrows.
 Redrawn from Khanna et al.~\cite{kapw}, \href{https://arxiv.org/pdf/2308.02380v1\#page=32}{Table~2}(a--d) and \href{https://arxiv.org/pdf/2308.02380v1\#page=35}{Table~3}(b,c,a), in the order of Ansanelli et al.~\cite{aws}.}
 \label{fig:seven}
 \end{figure}
 
 \begin{definition}[Explanatory power and saturation]\label{def:models}
-For observed alphabets $\mathbf c$, let $M(G,\mathbf c)$ be the distributions a graph $G$ can generate. Its realizable supports are the sets $\{e:P(e)>0\}$ for $P\in M(G,\mathbf c)$. We write $G\preceq G'$ if $M(G,\mathbf c)\subseteq M(G',\mathbf c)$ for every finite $\mathbf c$, and $G\prec G'$ if in addition the inclusion is strict for at least one $\mathbf c$. A graph is \emph{saturated} at $\mathbf c$ if it realizes all distributions there, and \emph{support-saturated} if it realizes every nonempty support there. The reference graph $K$ is the complete directed acyclic graph in the order $A,B,C,D$. It realizes the entire probability simplex by the chain rule.
+For observed alphabets $\mathbf c$, let $M(G,\mathbf c)$ be the distributions a graph $G$ can generate. Its realizable supports are the sets $\{e:P(e)>0\}$ for $P\in M(G,\mathbf c)$. We write $G\preceq G'$ if $M(G,\mathbf c)\subseteq M(G',\mathbf c)$ for every finite $\mathbf c$, and $G\prec G'$ (equivalently, $G'\succ G$) if, in addition, the inclusion is strict for at least one $\mathbf c$. A graph is \emph{saturated} at $\mathbf c$ if it realizes all distributions there, and \emph{support-saturated} if it realizes every nonempty support there. The reference graph $K$ is the complete directed acyclic graph in the order $A,B,C,D$. It realizes the entire probability simplex by the chain rule.
 \end{definition}
 
-All seven graphs have the arrows $A\to B$, $B\to C$, $B\to D$, and $C\to D$. The roots $\mathrm{AC}$ and $\mathrm{AD}$ supply $A$ with randomness that it shares separately with $C$ and with $D$. What changes across the panels is the hidden information that $B,C,D$ can share. In particular, $\Gf$ connects every \emph{pair} among them to an independent source. In $\Gg$ a \emph{single} source reaches the three together. Such a source can always distribute three independent pairwise messages. Can the observed arrows help the receivers simulate the missing common message? The four-symbol switch in \cref{fig:switch-grid} answers that question.
+All seven graphs have the arrows $A\to B$, $B\to C$, $B\to D$, and $C\to D$. The sources $\latent{AC}$ and $\latent{AD}$ supply $A$ with randomness that it shares separately with $C$ and with $D$. What changes across the panels is the hidden information that $B,C,D$ can share. In particular, $\Gf$ connects every \emph{pair} among them to an independent source. In $\Gg$ a \emph{single} source reaches the three together. Such a source can always distribute three independent pairwise messages. Can the observed arrows help the receivers simulate the missing common message? The four-symbol switch in \cref{fig:switch-grid} answers that question.
 
 \Needspace{4\baselineskip}
 \begin{theorem}[The induced order on seven graphs]\label{thm:order}
-An upward path in \cref{fig:order} exists from one distinct graph to another exactly when the second can reproduce every distribution of the first on all finite observed alphabets. Each such comparison is strict. In particular, $\Ge\prec\Gf\prec\Gg\prec\K$.
+For distinct graphs $G,H$ in \cref{fig:order}, a downward path leads from $G$ to $H$ exactly when $G$ can reproduce every distribution of $H$ on every finite choice of observed alphabets. Each such comparison is strict for some choice of alphabets. In particular, $\K\succ\Gg\succ\Gf\succ\Ge$.
 \end{theorem}
 
 \begin{figure}[!htbp]\centering
@@ -198,19 +200,20 @@ An upward path in \cref{fig:order} exists from one distinct graph to another exa
 \node[graph] (f) at (0,2.55) {$\Gf$};
 \node[graph] (g) at (0,3.65) {$\Gg$};
 \node[ref] (k) at (0,4.75) {$\K$};
-\foreach \lo/\hi in {a/b,a/e,c/d,c/e,b/f,e/f,d/f,f/g,g/k} \draw[incl] (\lo)--(\hi);
+\foreach \upper/\lowernode in {k/g,g/f,f/b,f/e,f/d,b/a,e/a,e/c,d/c}
+  \draw[incl] (\upper) -- (\lowernode);
 \node[explain] at (2.8,4.75) {Every distribution is realizable.};
 \node[explain] at (2.8,3.65) {Every support is realizable at every finite alphabet size.};
 \node[explain] at (2.8,2.55) {Every pair among $B,C,D$ shares a separate hidden cause.};
 \node[explain] at (2.8,.55) {The two lower branches differ in which recipient shares a hidden cause with the switch $B$.};
 \end{tikzpicture}
-\caption{Explanatory power of the seven graphs in \cref{fig:seven}, with the saturated reference $\K$ above them. Read an arrow upwards as strict inclusion of sets of distributions. Follow successive arrows for all other inclusions. When neither graph can be reached from the other, each realizes a distribution excluded by the other. Thus $\Gb$ and $\Gd$ are incomparable with $\Ge$ even though all three sit below $\Gf$. The comparison ranges over all finite observed alphabets. An arrow is immediate within the family shown. Other four-node models may lie between its endpoints.}
+\caption{Explanatory power of the seven graphs in \cref{fig:seven}, with the saturated reference $\K$ above them. Follow arrows downwards from a graph to the models it strictly contains. For example, $\Gg$ can generate every distribution of $\Gf$, and the fair four-symbol switch in \cref{fig:switch-grid} is one additional distribution it can generate. When neither graph can be reached from the other, each realizes a distribution excluded by the other. Thus $\Gb$ and $\Gd$ are incomparable with $\Ge$ even though all three sit below $\Gf$. Each arrow gives an immediate comparison within the family shown.}
 \label{fig:order}
 \end{figure}
 
 For example, $\Ga$ and $\Gc$ are incomparable. The binary switch at $r=P(B=0)=1/4$ is realizable in $\Ga$ and excluded by $\Gc$. Reversing the bias reverses the verdicts (\cref{tab:order-certificates}). Of the 21 pairs among the seven graphs, 15 are strictly ordered and six are incomparable.
 
-The upward implications in \cref{thm:order} follow by inspection of \cref{fig:seven}. A node can ignore a new source, and a shared source can carry a tuple of the independent inputs that its children previously received. Strictness requires an experiment that the stronger graph can realize and a restriction obeyed by \emph{every} realization in the weaker graph. Four kinds of experiment suffice for the entire order. The two binary tilts distinguish the lower branches. A random mask reveals the benefit of a hidden cause shared by $C$ and $D$. A fair switch on a pair of bits distinguishes a common source for $B,C,D$ from their separate pairwise sources. Finally, the three-symbol experiment in \cref{sec:intro} exceeds the abilities of $\Gg$ itself. \Cref{tab:order-certificates} gives one line per experiment. \Cref{app:witness,app:order} prove every entry.
+The inclusions in \cref{thm:order} follow by inspection of \cref{fig:seven}. A node can ignore a new source, and a shared source can carry a tuple of the independent inputs that its children previously received. Strictness requires an experiment that the stronger graph can realize and a restriction obeyed by \emph{every} realization in the weaker graph. Four kinds of experiment suffice for the entire order. The two binary tilts distinguish the lower branches. A random mask reveals the benefit of a hidden cause shared by $C$ and $D$. A fair switch on a pair of bits distinguishes a common source for $B,C,D$ from their separate pairwise sources. Finally, the three-symbol experiment in \cref{sec:intro} exceeds the abilities of $\Gg$ itself. \Cref{tab:order-certificates} gives one line per experiment. \Cref{app:witness,app:order} prove every entry.
 
 \begin{table}[!htbp]
 \centering\small
@@ -267,7 +270,7 @@ frequent trials is a different experiment on the fixed graph.
 
 \subsection{Why six probabilities rule out the strongest graph}
 
-Take a uniform ternary $A$ and set $r=3/5$. Each of the three $C$-branch events has probability $1/5$, each of the three $D$-branch events probability $2/15$. In $\Gg$, $A$ sees independent sources $Y$ and $Z$, shared with $C$ and $D$ respectively. A third independent source $X$ reaches $B,C,D$. No source carries $A$ to both receivers.
+Take a uniform ternary $A$ and set $r=3/5$. Each of the three $C$-branch events has probability $1/5$, each of the three $D$-branch events probability $2/15$. In $\Gg$, $A$ sees $Y=\latent{AC}$, shared with $C$, and $Z=\latent{AD}$, shared with $D$. A third source, $X=\latent{BCD}$, reaches $B,C,D$. The three sources are independent. No source carries $A$ to both receivers.
 
 Fix the source value $Y=y$ available to $C$ before selection. Imagine two symbols $i,j$ are still possible. For symbol $i$, write $q_i(x)=P(B=0\mid A=i,X=x)$. At any $x$ where both $q_i(x)$ and $q_j(x)$ are positive, $C$ could receive exactly the same inputs $(0,x,y)$ and be required to output two different symbols. Perfect decoding forbids this overlap. Yet each function averages to $3/5$ because $X$ is independent of $A$. Disjoint positive sets would give $q_i+q_j\leq1$, whereas their averages sum to $6/5$. Hence almost every $y$ identifies a \emph{single symbol}.
 
@@ -307,7 +310,7 @@ Keep the arrow $C\to D$ fixed and suppose both receivers are called with
 positive probability. In $\Ga,\Gb$ the selector shares a source with $C$.
 On the trials assigned to $D$, the earlier receiver $C$ emits a constant,
 so its arrow cannot help $D$ decode. With no source shared by $B,D$,
-$D$'s own source $Z$ must identify $A$. The $BC$ source can then only
+$D$'s own source $Z$ must identify $A$. The source $\latent{BC}$ can then only
 propose a symbol independently of $A$, and $B$ can call $C$ when the
 proposal is correct. This requires $P(C\text{ selected})\le 1/n$.
 In $\Gc,\Gd$ the shared source joins $B,D$ instead. Here $C$ must know
@@ -317,7 +320,7 @@ therefore, calling $C$ more often rules out the first pair, calling $D$
 more often rules out the second, and an equal split works in all four.
 
 \paragraph{A secret shared by the two receivers.}
-To tell $\Ge$ from $\Gf$, change just one output rule in the ternary $3/5$ example. On $B=1$, ask $C$ to output a uniform symbol independent of $A$ while $D$ must still recover $A$. In $\Gf$ the $CD$ source can supply a uniform key $T$. Store $A$ in the $AC$ source and let $C=A+T\pmod 3$ on that branch. Seeing both $C$ and $T$, $D$ subtracts the key.\footnote{The key is fresh for each trial. For every fixed $a$, adding a uniform symbol modulo three gives the same uniform distribution of messages.} In $\Ge$ the frequent branch still forces $A$ into the $AC$ source. On the other branch, every public message $c$ must occur equally often for each $a$, yet the receiver of $c$ must recover $a$ exactly. Without a shared key, the independent randomness at the two ends bounds the probability of this branch by $1/3$ (\cref{app:pad}). The required probability is $2/5$. The same key works already in $\Gb$ and $\Gd$.
+To tell $\Ge$ from $\Gf$, change just one output rule in the ternary $3/5$ example. On $B=1$, ask $C$ to output a uniform symbol independent of $A$ while $D$ must still recover $A$. In $\Gf$ the source $\latent{CD}$ can supply a uniform key $T$. Store $A$ in $\latent{AC}$ and let $C=A+T\pmod 3$ on that branch. Seeing both $C$ and $T$, $D$ subtracts the key.\footnote{The key is fresh for each trial. For every fixed $a$, adding a uniform symbol modulo three gives the same uniform distribution of messages.} In $\Ge$ the frequent branch still forces $\latent{AC}$ to determine $A$. On the other branch, every public message $c$ must occur equally often for each $a$, yet the receiver of $c$ must recover $a$ exactly. Without a shared key, the independent randomness at the two ends bounds the probability of this branch by $1/3$ (\cref{app:pad}). The required probability is $2/5$. The same key works already in $\Gb$ and $\Gd$.
 
 \paragraph{A key available to the selector and both receivers.}
 A uniform four-symbol input has an especially revealing fair switch. Write $A=(Y,Z)$ for two independent fair bits, one visible to each receiver. A common fair bit $X$ at $B,C,D$ lets $B$ announce $B=X\oplus Y\oplus Z$. The announcement is independent of $A$. Together with $X$, however, it gives either receiver the missing bit (\cref{fig:switch-grid}). In $\Gf$, $B$ shares separate sources with $C$ and $D$. A fair selector that distinguishes two symbols still possible at $C$ must partition its randomness into complementary halves readable at $C$. A second ambiguity at $D$ demands halves readable at $D$. An independent pair of sources cannot each determine the same varying bit. The proof of \cref{thm:fair-switch} rules out every fair switch with more than two positive symbols in $\Gf$. The four-symbol construction therefore detects the extra reach of a \emph{single} source at $B,C,D$.
@@ -354,10 +357,10 @@ A uniform four-symbol input has an especially revealing fair switch. Write $A=(Y
   \node[anchor=east] at (-.30,2) {$\Gc,\Gd$};
   \node[anchor=east] at (-.30,1) {$\Ge,\Gf$};
   \node[anchor=east] at (-.30,0) {$\Gg$};
-  \node[anchor=west] at (-.277,3) {$BC$};
-  \node[anchor=west] at (-.277,2) {$BD$};
-  \node[anchor=west] at (-.277,1) {$BC$, $BD$};
-  \node[anchor=west] at (-.277,0) {$BCD$};
+  \node[anchor=west] at (-.277,3) {$\latent{BC}$};
+  \node[anchor=west] at (-.277,2) {$\latent{BD}$};
+  \node[anchor=west] at (-.277,1) {$\latent{BC},\,\latent{BD}$};
+  \node[anchor=west] at (-.277,0) {$\latent{BCD}$};
   \foreach \y in {0,1,2,3} \draw[black!24,line width=.4pt] (0,\y) -- (1,\y);
   \foreach \y in {3,1,0} \draw[possible] (0,\y) -- (.25,\y);
   \foreach \y in {2,1,0} \draw[possible] (.75,\y) -- (1,\y);
@@ -591,8 +594,7 @@ The switch of \cref{def:switch} has $P(A=a)=p_a>0$ on its $n$ used symbols and $
 of $A$, with $P(B=0)=r$. Its outputs are $(A,0)$ on branch $0$ and $(0,A)$
 on branch $1$. The symbol $0$ can also be a value of $A$ because the observed
 branch identifies the receiver. Write $K_U$ for the conditional distribution
-at node $U$ given its parents. The independent sources on $AC$ and $AD$ are
-$Y$ and $Z$. In $\Gg$, $X$ is the additional source on $BCD$.
+at node $U$ given its parents. Write $Y=\latent{AC}$ and $Z=\latent{AD}$. In $\Gg$ a third source $X=\latent{BCD}$ reaches both receivers and the selector.
 
 \subsection{Two decoders and the same routing decision}\label{app:decoder}
 
@@ -640,8 +642,7 @@ $p_a$. If $r$ is zero or one, every graph realizes the switch.
 \end{theorem}
 
 \begin{proof}
-First consider $\Gb$. Write $W$ for the $BC$ source and $T$ for the $CD$
-source. On branch $1$, $D$ sees $(1,0,Z,T)$, while $B$ routes using
+First consider $\Gb$. Write $W=\latent{BC}$ and $T=\latent{CD}$. On branch $1$, $D$ sees $(1,0,Z,T)$, while $B$ routes using
 $(A,W)$. Integrating over $W$ in the zero-error expression, after fixing
 $C=0$ on that branch, gives
 \[
@@ -652,7 +653,7 @@ column has at most one symbol and $A$ is a function of $Z$. Before selection
 $(Y,W,T)$ is therefore independent of $A$. Dropping the routing probability
 from the branch-$0$ success probability gives
 $r\le E[K_C(a\mid0,Y,W,T)]$ for every $a$. Summing gives $nr\le1$.
-The bound passes to $\Ga$. For $\Gd$, $C$ does not see the $BD$ source $V$.
+The bound passes to $\Ga$. For $\Gd$, $C$ does not see the source $V=\latent{BD}$.
 Branch $0$ forces $A$ to be a function of $Y$ by integration over $V$.
 Then $(Z,V,T)$ is independent of $A$ and branch $1$, with $C=0$, gives
 $1-r\le E[K_D(a\mid1,0,Z,V,T)]$. This proves necessity for $\Gc,\Gd$.
@@ -745,8 +746,7 @@ For a product table draw independent bits $Y,Z$ with those margins, label
 $A$ by the cell $(Y,Z)$, and set $B=X\mathbin\oplus Y\mathbin\oplus Z$.
 The parity $B\mathbin\oplus X$ and either bit determine the cell.
 
-It remains to exclude $n\ge3$ in $\Gf$. Write $W,V,T$ for its $BC,BD,CD$
-sources. If $a,j$ share a row, their branch-$0$ routing probabilities
+It remains to exclude $n\ge3$ in $\Gf$. Write $W=\latent{BC}$, $V=\latent{BD}$, and $T=\latent{CD}$. If $a,j$ share a row, their branch-$0$ routing probabilities
 averaged over $V$ are disjoint functions of $W$. This follows from the
 zero-error argument with decoder inputs $(0,Y,W,T)$, since $T$ is independent
 of the other variables. Both functions have mean $1/2$, so they are
@@ -844,8 +844,7 @@ that could have reached it on the arrow $C\to D$. For the models in \cref{fig:se
 The uniform four-symbol fair switch scores two bits, attaining the second bound.
 
 \begin{proof}
-Write $E_b$ for expectation conditional on $B=b$. Let $Y,Z$ be the independent sources at $AC,AD$. In $\Gf$, let $W,V$
-be the sources at $BC,BD$, respectively. Averaging over $W,V$ shows
+Write $E_b$ for expectation conditional on $B=b$. Let $Y=\latent{AC}$ and $Z=\latent{AD}$. In $\Gf$ write $W=\latent{BC}$ and $V=\latent{BD}$. Averaging over $W,V$ shows
 that $P(B=b\mid A,Y,Z)=1/2$.
 Thus conditioning on the branch preserves $(A,Y,Z)$.
 Given $A$ and $B$, the selector sources remain independent of $(Y,Z)$.
@@ -855,7 +854,7 @@ Data processing and the chain rule now give
  I_1(A;D)\le H_1(C)+I(A;Z)+I_1(A;V).
 \]
 Indeed $I_0(A;W\mid Y)=I_0(A;W)-I_0(Y;W)$, and similarly for $Z,V$.
-The $CD$ source is independent of $(A,B,Z,V)$, and reading $C$ adds at most $H_1(C)$. Independence of $Y,Z$ gives
+The source $\latent{CD}$ is independent of $(A,B,Z,V)$, and reading $C$ adds at most $H_1(C)$. Independence of $Y,Z$ gives
 $I(A;Y)+I(A;Z)\le H(A)$.
 
 Put $F=\mathbf1_{\{B=0\}}-1/2$, $u=E[F\mid A,W]$, $v=E[F\mid A,V]$.
@@ -912,7 +911,7 @@ For the relation $\preceq$ in \cref{def:models}, the arrows and sources in \cref
  \Ga\preceq \Gb,\quad \Gc\preceq \Gd,\quad \Ga,\Gc\preceq \Ge,\quad
  \Gb,\Gd,\Ge\preceq \Gf.
 \]
-Giving $B,C,D$ the tuple of the three independent sources on $BC,BD,CD$
+Giving $B,C,D$ the tuple of independent sources $(\latent{BC},\latent{BD},\latent{CD})$
 gives $\Gf\preceq \Gg$. Each receiver can discard any unused components.
 The complete observed DAG $\K$ contains $\Gg$ by the chain rule.
 To prove that these inclusions and their transitive consequences exhaust all
@@ -922,13 +921,12 @@ comparisons, it suffices to find a distribution for every absent direction.
 
 Draw $A$ uniformly on $\mathbb Z_3$ and $B$ independently with $P(B=0)=3/5$.
 On branch $0$ output $(A,0)$. On branch $1$ draw $C$ uniformly and independently
-of $A$, and output $D=A$. A shared uniform $CD$ source $T$ realizes this
+of $A$, and output $D=A$. A uniform shared key $T=\latent{CD}$ realizes this
 distribution in $\Gb,\Gd,\Gf$. Put $A$ in $Y$, set $C=A+T$ on branch $1$,
 and let $D=C-T$ there, with arithmetic modulo three. The public message $C$
 is uniform at each $a$, while $D$ can still read $A$.
 
-Suppose $\Ge$ realizes the distribution. Let $W,V$ be its respective $BC,BD$
-sources. At branch $0$ the disjointness argument in \cref{app:decoder} applies
+Suppose $\Ge$ realizes the distribution. Write $W=\latent{BC}$ and $V=\latent{BD}$. At branch $0$ the disjointness argument in \cref{app:decoder} applies
 to $E_V K_B(0\mid a,W,V)$ since $C$ does not see $V$. Each of these functions
 has mean $3/5$. Two of them cannot have disjoint positive sets, so each row
 contains only one symbol and $A$ is determined by $Y$. Conditional on $A=a$,
@@ -967,7 +965,7 @@ available to every $A$. Both constructions start by realizing the data for a
 single value of $B$.
 
 \begin{lemma}[One branch]\label{lem:one-branch}
-With independent sources $Y$ on $AC$ and $Z$ on $AD$, the arrow $C\to D$
+With independent sources $Y=\latent{AC}$ and $Z=\latent{AD}$, the arrow $C\to D$
 suffices to generate any finite joint distribution $L(A,C,D)$.
 \end{lemma}
 
@@ -1001,8 +999,8 @@ $Q$ can dominate both off-$h$ targets pointwise, because
  \le\sum_a P(B\ne h\mid a)=2-\mu(h)-\nu(h)\le1.          \label{eq:envelope}
 \end{equation}
 To get $Q$, add any probability needed for normalization to one off-$h$
-cell. The $BC$ source $W$ draws $(b,c)\sim Q_{BC}$, while the independent
-$BD$ source $V$ prepares a vector with entries $V_{bc}\sim Q(D\mid b,c)$.
+cell. The source $W=\latent{BC}$ draws $(b,c)\sim Q_{BC}$, while the independent
+source $V=\latent{BD}$ prepares a vector with entries $V_{bc}\sim Q(D\mid b,c)$.
 Then $B$, which sees $W,V$, has the full proposal $(b,c,d)$ with $d=V_{bc}$.
 Given $A=a$, it outputs the proposed $b$ with probability
 $t_a(b,c,d)/Q(b,c,d)$, outputting $h$ otherwise. At any $b\ne h$, $C$
@@ -1076,8 +1074,7 @@ With one positive $a$, use the chain rule. With two, let $L_a$ be the list
 of $b$ values allowed with $a$. If both lists have at least two entries,
 every allowed $(a,b)$ extends to a pair $b_0\in L_0,b_1\in L_1$ of
 distinct entries. Choose every such pair with positive probability and set
-$B=b_A$. In $\Ga$ store $A$ in the $AD$ source and the pair in the $BC$
-source. In $\Gc$ store $A$ in $AC$ and the pair in $BD$. The receiver
+$B=b_A$. In $\Ga$ store $A$ in $\latent{AD}$ and the pair in $\latent{BC}$. In $\Gc$ store $A$ in $\latent{AC}$ and the pair in $\latent{BD}$. The receiver
 without the $A$ source identifies $A$ from $B$ and the pair. Both can
 therefore draw their downstream outputs with full support on the allowed
 conditional sets.
@@ -1198,13 +1195,13 @@ For $\Gb$, put
  f_a(y)=E_{W,T}[K_B(0\mid a,W)K_C(c_a\mid0,y,W,T)],\qquad
  g_a(z)=E_T[K_D(d_a\mid1,c_*,z,T)] .
 \]
-Here $T$ is the $CD$ source and $W$ the $BC$ source. Then $f_a\le r_a$,
+Here $T=\latent{CD}$ and $W=\latent{BC}$. Then $f_a\le r_a$,
 $g_a\le1$, and each set of functions sums to at most one.
 For $s_a>0$, $E[g_a\mid a]\ge1-e_{1a}/s_a$, since discarding
 $K_C(c_*\mid1,Y,W,T)$ leaves a $D$ kernel independent of the routing source
 $W$ given $a$. Expanding $(r_a-f_a)(1-g_a)\ge0$ and repeating the last
 step of \cref{thm:noisy-switch} gives the first bound below. In $\Gd$ the
-first decoder is independent of the $BD$ routing source given $a$. Its
+first decoder is independent of the routing source $\latent{BD}$ given $a$. Its
 unweighted success has conditional mean $1-e_{0a}/r_a$ for $r_a>0$.
 Weight the second decoder by the branch-$1$ routing probability and expand
 $(1-f_a)(s_a-g_a)\ge0$ for the second bound. The two results are
@@ -1234,7 +1231,7 @@ which the two separate sources of $\Ge$ suffice.
 \label{app:support-shared}
 
 \begin{proof}[Proof of \cref{thm:all-supports}]
-Let $Y,Z,X$ be the independent sources at $AC,AD,BCD$, respectively.
+Write $Y=\latent{AC}$, $Z=\latent{AD}$, and $X=\latent{BCD}$ for the three independent sources.
 Think of $Y$ as choosing a row and $Z$ as choosing a column.
 Their intersection determines $A$. The third source $X$ can ask $B$ to
 take a particular branch for a particular symbol. Our task is to find
@@ -1468,8 +1465,7 @@ no primary diversion requests.
 \end{corollary}
 
 \begin{proof}
-Keep the row and column tables for $Y$ and $Z$. Give the $BC$ source
-$W$ and the $BD$ source $V$ independent uniform copies of the request
+Keep the row and column tables for $Y$ and $Z$. Give $W=\latent{BC}$ and $V=\latent{BD}$ independent uniform copies of the request
 alphabet used for $X$. Node $B$ sees both. It diverts a primary symbol
 only when $W=V$ is its own diversion. Nodes $C$ and $D$ use their
 respective copies of the original rule. When $W$ and $V$ differ, a
@@ -1483,7 +1479,7 @@ an available branch, and on it $C$'s output belongs to $R_t(B)$ while
 $D$ reads $t$ from its unreserved marked column. The matching copies
 retain all original target events, so the support is exact. When $|B|\le2$
 there is no outer symbol, since such a symbol requires two distinct
-branches away from $h$. Ignoring the additional $CD$ source gives the
+branches away from $h$. Ignoring the additional source $\latent{CD}$ gives the
 same conclusion for $\Gf$.
 \end{proof}
 
@@ -1507,8 +1503,8 @@ $b_a=b$. Indeed, removing $b$ leaves the other two lists nonempty.
 If distinct representatives could not be found, both residual lists
 would be the same singleton. Since both original lists had at least
 two elements, both contained $b$, contradicting the absence of a common
-branch. Sample $A$ in the $AC$ source $Y$ and place a full-support
-choice of these branch assignments in the independent $BD$ source $V$.
+branch. Sample $A$ in the source $Y=\latent{AC}$ and place a full-support
+choice of these branch assignments in the independent source $V=\latent{BD}$.
 Set $B=b_A$. Node $C$ already has $A$ and node $D$ reads it from
 $(B,V)$. Each can now give every allowed continuation positive
 probability.
