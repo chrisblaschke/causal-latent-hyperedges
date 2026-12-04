@@ -113,15 +113,15 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
 \centering
 \begingroup
 \captionsetup[subfigure]{hypcap=true}
-% All panels share a grid. The CD and BCD sources occupy the centroid of B,C,D.
+% The y coordinates give the same six equally spaced levels in every panel.
 \tikzset{
   seven observed/.style={circle,draw=MDObservedEdge,text=MDObservedText,fill=MDObservedFill,
-    line width=.65pt,inner sep=0pt,minimum size=6.2mm,font=\large},
+    line width=.85pt,inner sep=0pt,minimum size=8.0mm,font=\LARGE},
   seven root/.style={rounded corners=2pt,draw=MDArrow,fill=MDLatentFill,
-    line width=.55pt,inner sep=1.5pt,minimum width=9.0mm,minimum height=5.0mm,font=\normalsize},
-  seven edge/.style={draw=MDArrow,line width=.66pt,
-    -{Triangle[length=1.45mm,width=1.10mm]},shorten >=.60pt,shorten <=.55pt},
-  seven observed edge/.style={seven edge,draw=MDObservedEdge,line width=.8pt}}
+    line width=.7pt,inner sep=1.4pt,minimum width=8.5mm,minimum height=5.5mm,font=\Large},
+  seven edge/.style={draw=MDArrow,line width=.85pt,
+    -{Triangle[length=1.95mm,width=1.4mm]},shorten >=.60pt,shorten <=.55pt},
+  seven observed edge/.style={seven edge,draw=MDObservedEdge,line width=1pt}}
 \def\sevenChildrenAC{A,C}\def\sevenChildrenAD{A,D}
 \def\sevenChildrenBC{B,C}\def\sevenChildrenBD{B,D}
 \def\sevenChildrenCD{C,D}\def\sevenChildrenBCD{B,C,D}
@@ -129,17 +129,17 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
   \begin{subfigure}[t]{.240\linewidth}
   \centering
   \resizebox{\linewidth}{!}{%
-    \begin{tikzpicture}
-      \path[use as bounding box] (-2.15,-.36) rectangle (2.15,3.84);
-      \node[seven observed] (A) at (0,3.48) {$A$};
-      \node[seven observed] (B) at (0,2.13) {$B$};
-      \node[seven observed] (C) at (-1.64,0) {$C$};
-      \node[seven observed] (D) at (1.64,0) {$D$};
-      \coordinate (AC-pos) at (-1.64,3.48);
-      \coordinate (AD-pos) at (1.64,3.48);
-      \coordinate (BC-pos) at (-1.04,1.73);
-      \coordinate (BD-pos) at (1.04,1.73);
-      \coordinate (CD-pos) at (barycentric cs:B=1,C=1,D=1);
+    \begin{tikzpicture}[x=1cm,y=1.12cm]
+      \path[use as bounding box] (-3.38,-5.30) rectangle (3.38,.42);
+      \node[seven observed] (A) at (0,0) {$A$};
+      \node[seven observed] (B) at (0,-2) {$B$};
+      \node[seven observed] (C) at (-2.50,-4) {$C$};
+      \node[seven observed] (D) at (2.50,-4) {$D$};
+      \coordinate (AC-pos) at (-2.84,-1);
+      \coordinate (AD-pos) at (2.84,-1);
+      \coordinate (BC-pos) at (-2.08,-3);
+      \coordinate (BD-pos) at (2.08,-3);
+      \coordinate (CD-pos) at (0,-5);
       \coordinate (BCD-pos) at (CD-pos);
       \foreach \site in {AC,AD,#2}
         \node[seven root] (root\site) at (\site-pos) {$\latent{\site}$};
@@ -148,8 +148,11 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
         \foreach \child in \receivers
           \draw[seven edge] (root\site) -- (\child);
       }
-      \foreach \from/\dest in {A/B,B/C,B/D,C/D}
+      \foreach \from/\dest in {A/B,B/C,B/D}
         \draw[seven observed edge] (\from) -- (\dest);
+      % Only panel (g) has a vertical source arrow crossing C to D.
+      \draw[white,line width=3.2pt] (-.12,-4) -- (.12,-4);
+      \draw[seven observed edge] (C) -- (D);
     \end{tikzpicture}}%
   \caption[$G_{#1}$]{\foreach \site [count=\idx] in {#2}{\ifnum\idx>1\relax,\,\fi$\latent{\site}$}}\label{fig:g#1}
   \end{subfigure}}
@@ -163,7 +166,7 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
 \sevenPanel{g}{BCD}
 \endgroup
 \caption{The seven causal structures \(G_a\) through \(G_g\).
-Circles are observed variables. Blue arrows give their direct influences. Gray arrows lead from each independent hidden source $\Lambda$ to the children named in its subscript. In every panel $\latent{AC}$ and $\latent{AD}$ occupy the upper corners, and $C\to D$ runs from left to right. The panel labels list the other sources. In \hyperref[fig:gf]{(f)} each pair among \(B,C,D\) has a separate cause, while in \hyperref[fig:gg]{(g)} one cause reaches all three.
+Circles are observed variables. Blue arrows give their direct influences. Gray arrows lead from each independent hidden source $\Lambda$ to the children named in its subscript. In every panel $A\to B$ runs down the center and $C\to D$ runs from left to right. The panel labels list the other sources. In \hyperref[fig:gf]{(f)} each pair among \(B,C,D\) has a separate cause, while in \hyperref[fig:gg]{(g)} one cause reaches all three. A gap separates its arrow to $B$ from $C\to D$ at the crossing.
 Redrawn from Khanna et al.~\cite{kapw}, \href{https://arxiv.org/pdf/2308.02380v1\#page=32}{Table~2}(a--d) and \href{https://arxiv.org/pdf/2308.02380v1\#page=35}{Table~3}(b,c,a), in the order of Ansanelli et al.~\cite{aws}.}
 \label{fig:seven}
 \end{figure}
