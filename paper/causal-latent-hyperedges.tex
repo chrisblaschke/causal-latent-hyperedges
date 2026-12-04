@@ -113,9 +113,7 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
 \centering
 \begingroup
 \captionsetup[subfigure]{hypcap=true}
-% The unit of length is the distance between adjacent observed nodes.
-% On the unit circle about B, the outer vertices have angular gaps
-% of 75, 75, 60, 75, and 75 degrees in the order A, AC, C, D, AD.
+% CD is the unit of length. A is the apex of the regular pentagon on CD.
 \tikzset{
   seven observed/.style={circle,draw=MDObservedEdge,text=MDObservedText,fill=MDObservedFill,
     line width=.85pt,inner sep=0pt,minimum size=8.0mm,font=\LARGE},
@@ -132,19 +130,22 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
   \centering
   \resizebox{\linewidth}{!}{%
     \begin{tikzpicture}[x=3cm,y=3cm]
-      \path[use as bounding box] (-1.14,-1.265) rectangle (1.14,1.15);
+      \path[use as bounding box] (-1.14,-1.265) rectangle (1.14,.82);
       \node[seven observed] (B) at (0,0) {$B$};
-      \node[seven observed] (A) at (90:1) {$A$};
+      \node[seven observed] (A) at (0,{.5*cot(18)-sqrt(3)/2}) {$A$};
       \node[seven observed] (C) at (240:1) {$C$};
       \node[seven observed] (D) at (300:1) {$D$};
-      \coordinate (AC-pos) at (165:1);
-      \coordinate (AD-pos) at (15:1);
       % B, C, and D are alternate vertices of a regular hexagon.
       \coordinate (hex-center) at (barycentric cs:B=1,C=1,D=1);
       \coordinate (BC-pos) at ($(hex-center)!1!60:(B)$);
       \coordinate (BD-pos) at ($(hex-center)!1!-60:(B)$);
       \coordinate (CD-pos) at ($(B)!2!(hex-center)$);
       \coordinate (BCD-pos) at (CD-pos);
+      % Extend each upper side of the pentagon to the opposite hexagon diagonal.
+      \coordinate (left-track) at ($(A.center)+(216:1)$);
+      \coordinate (right-track) at ($(A.center)+(324:1)$);
+      \coordinate (AC-pos) at (intersection of A.center--left-track and D.center--BC-pos);
+      \coordinate (AD-pos) at (intersection of A.center--right-track and C.center--BD-pos);
       \foreach \site in {AC,AD,#2}
         \node[seven root] (root\site) at (\site-pos) {$\latent{\site}$};
       \foreach \site in {AC,AD,#2}{
