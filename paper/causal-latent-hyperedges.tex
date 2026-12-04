@@ -47,6 +47,7 @@
 \setcounter{secnumdepth}{2}
 \emergencystretch=1.5em
 \allowdisplaybreaks[2]
+\interfootnotelinepenalty=10000
 \raggedbottom
 \begin{document}
 \title{What probabilities reveal about hidden common causes}
@@ -55,7 +56,7 @@
 \maketitle
 
 \begin{abstract}
-Can observations reveal which variables share a hidden cause when every pattern of possible outcomes admits an explanation? We establish the observational partial order for a family of causal graphs that imply no conditional independences among the observed variables. In each test an observed switch selects the recipient who must reproduce an input symbol. Varying the switching probability reveals which observers need access to the same information. Even the strongest graph excludes distributions, although it realizes every support on every finite choice of observed alphabets. This completes the outstanding cases in a census of causal graphs and shows why a test based on possible outcomes alone can miss a restriction at every finite resolution.
+Can observations reveal which variables share a hidden cause when every pattern of possible outcomes admits an explanation? We determine which graphs in a family singled out by earlier censuses can reproduce one another's distributions. None implies a conditional independence among the observed variables. In each test an observed switch selects the recipient who must reproduce an input symbol. Varying the switching probability reveals which observers need access to the same information. Even the strongest graph excludes distributions, although it realizes every support on every finite choice of observed alphabets. The exclusions settle the remaining algebraicity cases in the census from which the family arose. The support construction explains why a test based on possible outcomes alone can miss a restriction at every finite resolution.
 \end{abstract}
 
 \section{Which common causes can the observations distinguish?}
@@ -63,11 +64,11 @@ Can observations reveal which variables share a hidden cause when every pattern 
 
 Suppose that $A$ records a symbol, $B$ selects a recipient, and the selected recipient, $C$ or $D$, must report the symbol. The other recipient reports a fixed value. The list of possible records is enough to check that the selected recipient always succeeds. The frequencies of those records answer a different question. \emph{How often} could each recipient have succeeded with the information available to it?
 
-Consider three equally likely symbols and an independent binary switch. One candidate causal graph can reproduce the experiment when $C$ is selected two thirds of the time. Reduce that probability to three fifths and the same graph can no longer explain the data. Both experiments produce precisely the same six possible records. At either rate, the information available privately to $C$ must determine the symbol. The change asks $D$ to supply a correct independent guess on more than one third of all trials. Each entry in \cref{fig:opening} is the probability of one complete record.
+Consider three equally likely symbols and an independent binary switch. One candidate causal graph can reproduce the experiment when $C$ is selected two thirds of the time. Reduce that probability to three fifths and the same graph can no longer explain the data. Both experiments produce precisely the same six possible records. At either rate, the information available privately to $C$ must determine the symbol. The change asks $D$ to supply a correct guess on more than one third of all trials, although its guess starts out independent of the symbol. \Cref{fig:opening} gives the probability of each record.
 
-The candidates in \cref{fig:seven} grew out of two classification problems. Khanna, Ansanelli, Pusey, and Wolfe asked which causal graphs impose restrictions beyond their conditional independences~\cite{kapw}. They classified all but three graphs on four observed nodes, up to relabelling. Ansanelli, Wolfe, and Spekkens asked which graphs can reproduce all the distributions of which others~\cite{aws}. Their \href{https://arxiv.org/pdf/2502.07891v3\#page=48}{Figure~7.2} singled out seven graphs whose binary supports coincide, including the three outstanding cases.\footnote{Khanna et al.\ had already separated the other four graphs from a saturated graph using larger alphabets~\cite{kapw}. Our binary examples give an independent probability-based separation.}
+The candidates in \cref{fig:seven} grew out of two classification problems. Khanna, Ansanelli, Pusey, and Wolfe asked which causal graphs impose restrictions beyond their conditional independences~\cite{kapw}. They settled that algebraicity question for all but three graphs on four observed nodes, up to relabelling. Ansanelli, Wolfe, and Spekkens asked which graphs can reproduce all the distributions of which others~\cite{aws}. Their \href{https://arxiv.org/pdf/2502.07891v3\#page=48}{Figure~7.2} singled out seven graphs whose binary supports coincide, including the three outstanding cases.\footnote{Khanna et al.\ had already separated the other four graphs from a saturated graph using larger alphabets~\cite{kapw}. Our binary examples give an independent probability-based separation.}
 
-Switching which recipient must report the input addresses both questions. \Cref{fig:order} gives the exact order among the seven candidates. \Cref{sec:switch} shows how a change to the switch distinguishes graphs that differ by a single hidden cause. \Cref{sec:support} explains how the strongest candidate can nevertheless realize every nonempty support. We work throughout with classical causal models and observational distributions.
+Switching which recipient must report the input addresses both questions. \Cref{fig:order} gives the exact order among these seven candidates. The observational order for all four-node mDAGs remains open. \Cref{sec:switch} shows how a change to the switch distinguishes graphs that differ by a single hidden cause. \Cref{sec:support} explains how the strongest candidate can nevertheless realize every nonempty support. We work throughout with classical causal models and observational distributions.
 
 \begin{figure}[H]
 \centering
@@ -181,7 +182,7 @@ For observed alphabets $\mathbf c$, let $M(G,\mathbf c)$ be the distributions a 
 All seven graphs have the arrows $A\to B$, $B\to C$, $B\to D$, and $C\to D$. The roots $\mathrm{AC}$ and $\mathrm{AD}$ supply $A$ with randomness that it shares separately with $C$ and with $D$. What changes across the panels is the hidden information that $B,C,D$ can share. In particular, $\Gf$ connects every \emph{pair} among them to an independent source. In $\Gg$ a \emph{single} source reaches the three together. Such a source can always distribute three independent pairwise messages. Can the observed arrows help the receivers simulate the missing common message? The four-symbol switch in \cref{fig:switch-grid} answers that question.
 
 \Needspace{4\baselineskip}
-\begin{theorem}[The observational order]\label{thm:order}
+\begin{theorem}[The induced order on seven graphs]\label{thm:order}
 An upward path in \cref{fig:order} exists from one distinct graph to another exactly when the second can reproduce every distribution of the first on all finite observed alphabets. Each such comparison is strict. In particular, $\Ge\prec\Gf\prec\Gg\prec\K$.
 \end{theorem}
 
@@ -203,13 +204,13 @@ An upward path in \cref{fig:order} exists from one distinct graph to another exa
 \node[explain] at (2.8,2.55) {Every pair among $B,C,D$ shares a separate hidden cause.};
 \node[explain] at (2.8,.55) {The two lower branches differ in which recipient shares a hidden cause with the switch $B$.};
 \end{tikzpicture}
-\caption{Explanatory power of the seven graphs in \cref{fig:seven}, with the saturated reference $\K$ above them. Read an arrow upwards as strict inclusion of sets of distributions. Follow successive arrows for all other inclusions. When neither graph can be reached from the other, each realizes a distribution excluded by the other. Thus $\Gb$ and $\Gd$ are incomparable with $\Ge$ even though all three sit below $\Gf$. The comparison ranges over all finite observed alphabets.}
+\caption{Explanatory power of the seven graphs in \cref{fig:seven}, with the saturated reference $\K$ above them. Read an arrow upwards as strict inclusion of sets of distributions. Follow successive arrows for all other inclusions. When neither graph can be reached from the other, each realizes a distribution excluded by the other. Thus $\Gb$ and $\Gd$ are incomparable with $\Ge$ even though all three sit below $\Gf$. The comparison ranges over all finite observed alphabets. An arrow is immediate within the family shown. Other four-node models may lie between its endpoints.}
 \label{fig:order}
 \end{figure}
 
 For example, $\Ga$ and $\Gc$ are incomparable. The binary switch at $r=P(B=0)=1/4$ is realizable in $\Ga$ and excluded by $\Gc$. Reversing the bias reverses the verdicts (\cref{tab:order-certificates}). Of the 21 pairs among the seven graphs, 15 are strictly ordered and six are incomparable.
 
-The upward implications in \cref{thm:order} follow by inspection of \cref{fig:seven}. A node can ignore a new source, and a shared source can carry a tuple of the independent inputs that its children previously received. Strictness requires an experiment that the stronger graph can realize and a restriction obeyed by \emph{every} realization in the weaker graph. Four kinds of experiment suffice for the entire order. The two binary tilts distinguish the lower branches. A random mask reveals the benefit of a hidden cause shared by $C$ and $D$. A fair switch on a pair of bits detects the common cause of $B,C,D$. Finally, the three-symbol experiment in \cref{sec:intro} exceeds the abilities of $\Gg$ itself. \Cref{tab:order-certificates} gives one line per experiment. The proof of every entry is in \cref{app:witness,app:order}.
+The upward implications in \cref{thm:order} follow by inspection of \cref{fig:seven}. A node can ignore a new source, and a shared source can carry a tuple of the independent inputs that its children previously received. Strictness requires an experiment that the stronger graph can realize and a restriction obeyed by \emph{every} realization in the weaker graph. Four kinds of experiment suffice for the entire order. The two binary tilts distinguish the lower branches. A random mask reveals the benefit of a hidden cause shared by $C$ and $D$. A fair switch on a pair of bits distinguishes a common source for $B,C,D$ from their separate pairwise sources. Finally, the three-symbol experiment in \cref{sec:intro} exceeds the abilities of $\Gg$ itself. \Cref{tab:order-certificates} gives one line per experiment. \Cref{app:witness,app:order} prove every entry.
 
 \begin{table}[!htbp]
 \centering\small
@@ -228,34 +229,47 @@ Ternary switch, $r=3/5$  & \nomark & \nomark & \nomark & \nomark & \nomark & \no
 \bottomrule
 \end{tabular}
 \caption{Distributions certifying the order of the seven graphs and the
-saturated comparison $\K$. In each ordinary switch (\cref{def:switch}), the selected receiver copies a uniform $A$ and the other emits zero. The bias is
-$r=P(B=0)$ and a fair switch uses $r=1/2$. On the masked branch $C$ instead sends a uniformly randomized version of $A$ that $D$ must decode (\cref{app:pad}). A check means realizable and a dash means excluded. A check in column $G$ and a dash in column $H$ prove
+saturated comparison $\K$. In each ordinary switch (\cref{def:switch}), the selected receiver copies a uniform $A$ and the other emits zero. The bias $r$ is the probability of selecting $C$ (recorded as $B=0$) and a fair switch uses $r=1/2$. On the masked branch $C$ instead sends a uniformly randomized version of $A$ that $D$ must decode (\cref{app:pad}). A check means realizable and a dash means excluded. A check in column $G$ and a dash in column $H$ prove
 $G\not\preceq H$. Together the rows certify every missing direction.}
 \label{tab:order-certificates}
 \end{table}
 
-\paragraph{Completing the four-node census.}
-Every pair of observed nodes in these graphs has a direct arrow or an hidden common parent, so no observed conditional independence restricts their distributions. In the terminology of Khanna et al., a graph is \emph{algebraic} if its conditional independences exhaust its observable constraints~\cite{kapw}. Once a distribution is excluded by $\Gg$, all three outstanding graphs are therefore nonalgebraic. In fact the models contain an open subset of the probability simplex, so an equality valid throughout any one of these models must, if polynomial, hold throughout the simplex (\cref{app:binary}). The distinction occurs in the probabilities themselves.
+\paragraph{Completing the four-node algebraicity census.}
+Every pair of observed nodes in these graphs has a direct arrow or a hidden common parent, so no observed conditional independence restricts their distributions. In the terminology of Khanna et al., a graph is \emph{algebraic} if its conditional independences exhaust its observable constraints~\cite{kapw}. Once a distribution is excluded by $\Gg$, all three outstanding graphs are therefore nonalgebraic. In fact the models contain an open subset of the probability simplex, so an equality valid throughout any one of these models must, if polynomial, hold throughout the simplex (\cref{app:binary}). The distinction occurs in the probabilities themselves.
 
 Combining this result with the \href{https://arxiv.org/pdf/2308.02380v1\#page=6}{published census} gives 1,813 algebraic and 996 nonalgebraic four-node mDAGs, up to relabelling. The \href{https://arxiv.org/pdf/2308.02380v1\#page=16}{graphical criterion of Henson, Lal, and Pusey}, already sufficient for algebraicity, is consequently necessary through four observed nodes~\cite{hlp,kapw}.\footnote{Sachs et al.\ also identify the three outstanding cases in their discussion of hidden-variable constraints~\cite{sachs}. The general necessity of the Henson--Lal--Pusey criterion with more observed nodes remains open.}
 
+\Needspace{8\baselineskip}
+\paragraph{What remains open about observational equivalence.}
+The census of distinct distributional models uses a different counting convention. For a fixed order of the four observed nodes, Ansanelli et al.\ considered 7,296 mDAGs. Their \href{https://arxiv.org/pdf/2502.07891v3\#page=44}{Tables~3 and~4} give bounds of 1,253 and 1,444 on the number of distinct distributional models~\cite{aws}. In one block of their lower-bound count, binary support tests grouped the seven graphs of \cref{fig:seven} with 2,134 representatives of the saturated model. Larger-alphabet support tests separated that block into three groups. In \href{https://arxiv.org/pdf/2502.07891v3\#page=50}{their Figure~7.3}, $\Ga,\Gb$ remained together, as did $\Gc,\Gd$, while $\Ge,\Gf,\Gg$ remained with the saturated model. \Cref{thm:order} separates it into eight classes, one per graph and one saturated class. Replacing that one block in \href{https://arxiv.org/pdf/2502.07891v3\#page=44}{their Table~4} gives a lower bound of $1{,}253-1+8=1{,}260$. In other blocks, even the number of equivalence classes remains open. The full four-node order therefore remains open as well.\footnote{We use the tabulated lower bound, also given in the authors' conclusion. The opening of \href{https://arxiv.org/pdf/2502.07891v3\#page=43}{their Section~7} gives 1,256.}
+
 \section{Switching which receiver must recover the input}\label{sec:switch}
 
-What can two receivers tell us about their hidden common causes by taking turns reporting the same input? Ask $C$ to reproduce a symbol on some trials and $D$ to reproduce it on the rest. On trials assigned to $D$, fix $C$ at a constant. This disables the visible channel $C\to D$ precisely when $D$ needs the symbol. One freedom remains crucial: $B$ is observed to be independent of $A$, yet its mechanism can use both $A$ and hidden randomness. The examples turn on who else can see that randomness.
+What can two receivers tell us about their hidden common causes by taking turns reporting the same input? Ask $C$ to reproduce a symbol on some trials and $D$ to reproduce it on the rest. On trials assigned to $D$, fix $C$ at a constant. This disables the visible channel $C\to D$ precisely when $D$ needs the symbol. Although $B$ is observed to be independent of $A$, its mechanism can use both $A$ and hidden randomness. The examples turn on who else can see that randomness.
 
 \begin{definition}[Switching distribution]\label{def:switch}
-Draw a symbol $A$ with $n$ positive probabilities and independently draw a bit $B$ with $P(B=0)=r$. The receiving variables have a symbol for every value of $A$ and a designated value $0$. Set
+Let $A$ take $n$ symbols with positive probability. In the observed distribution the binary selector $B$ is independent of $A$. It calls receiver $C$ with probability $r$ and receiver $D$ with probability $1-r$. Both receivers can emit any symbol of $A$ or a designated value $0$.
+The selected receiver copies $A$ and the other emits $0$. We use the convention
 \[
- (C,D)=\begin{cases}(A,0),&B=0,\\ (0,A),&B=1.\end{cases}
+ (C,D)=\begin{cases}(A,0),&B=0\quad(C\text{ selected}),\\
+                     (0,A),&B=1\quad(D\text{ selected}).\end{cases}
 \]
-We call the switch \emph{fair} when $r=1/2$. The symbol distribution can be arbitrary.\footnote{The designated value may itself be a symbol of $A$. The observed value of $B$ identifies which receiver was selected even when $C=D=0$.}
+A switch with $r=1/2$ is \emph{fair}, for any distribution of the input symbols.\footnote{The designated value may itself be a symbol
+of $A$. Even when both receivers emit zero, the selector records which was
+asked to copy.}
 \end{definition}
+
+The probability $r$ always refers to \emph{which receiver} is selected.
+If the same experiment records $B'=1-B$, then $C$ is selected by $B'=1$
+and $r=P(B'=1)$. Every realization can implement this recoding at $B$ and
+undo it at its children. Changing which receiver copies $A$ on the more
+frequent trials is a different experiment on the fixed graph.
 
 \subsection{Why six probabilities rule out the strongest graph}
 
 Take a uniform ternary $A$ and set $r=3/5$. Each of the three $C$-branch events has probability $1/5$, each of the three $D$-branch events probability $2/15$. In $\Gg$, $A$ sees independent sources $Y$ and $Z$, shared with $C$ and $D$ respectively. A third independent source $X$ reaches $B,C,D$. No source carries $A$ to both receivers.
 
-Fix what $C$ knows about the input before the branch is chosen, namely $Y=y$. Imagine two symbols $i,j$ are still possible. For symbol $i$, write $q_i(x)=P(B=0\mid A=i,X=x)$. At any $x$ where both $q_i(x)$ and $q_j(x)$ are positive, $C$ could receive exactly the same inputs $(0,x,y)$ and be required to output two different symbols. Perfect decoding forbids this overlap. Yet each function averages to $3/5$ because $X$ is independent of $A$. Disjoint positive sets would give $q_i+q_j\leq1$, whereas their averages sum to $6/5$. Hence almost every $y$ identifies a \emph{single symbol}.
+Fix the source value $Y=y$ available to $C$ before selection. Imagine two symbols $i,j$ are still possible. For symbol $i$, write $q_i(x)=P(B=0\mid A=i,X=x)$. At any $x$ where both $q_i(x)$ and $q_j(x)$ are positive, $C$ could receive exactly the same inputs $(0,x,y)$ and be required to output two different symbols. Perfect decoding forbids this overlap. Yet each function averages to $3/5$ because $X$ is independent of $A$. Disjoint positive sets would give $q_i+q_j\leq1$, whereas their averages sum to $6/5$. Hence almost every $y$ identifies a \emph{single symbol}.
 
 \Needspace{6\baselineskip}
 Now $A$ is a function of $Y$ and is independent of $(X,Z)$. On the $D$ branch, the receiving mechanism has inputs $(B,C,X,Z)=(1,0,X,Z)$. Consider the answer it would give at these inputs for a fresh draw of $(X,Z)$ from their unconditional distribution. This answer is an $A$-independent proposal. The selector can use $A$ to send only successful proposals to this branch. But it must send each symbol there with probability $2/5$, so the proposal must assign at least $2/5$ to \emph{each} of three answers. Their required probabilities sum to $6/5$. This excludes $\Gg$ and every graph below it. An additional source reaching $A,C,D$ would remove the obstruction immediately: it could store the symbol for both receivers.
@@ -289,7 +303,18 @@ The two probability budgets in \cref{fig:list-budget} give an exact threshold. F
 \subsection{Which missing source does each comparison detect?}
 
 \paragraph{A source shared with the selector.}
-For a binary $A$ and $0<r<1$, $\Ga,\Gb$ realize precisely $r\leq1/2$. Here $D$ has no source shared with $B$. Whenever $D$ is selected, the fixed input $C=0$ closes its only visible route from $C$, so $D$ needs its own source $Z$ to identify $A$. Consequently $C$ can use its source shared with $B$ only to \emph{propose} an answer independently of $A$. Two possible answers limit this branch to probability $1/2$. In $\Gc,\Gd$ the missing source is the one shared by $B,C$, and the allowed biases are $r\geq1/2$. Either tilt therefore distinguishes the two pairs. At equality all four realize the binary switch (\cref{thm:biased-switch}).
+Keep the arrow $C\to D$ fixed and suppose both receivers are called with
+positive probability. In $\Ga,\Gb$ the selector shares a source with $C$.
+On the trials assigned to $D$, the earlier receiver $C$ emits a constant,
+so its arrow cannot help $D$ decode. With no source shared by $B,D$,
+$D$'s own source $Z$ must identify $A$. The $BC$ source can then only
+propose a symbol independently of $A$, and $B$ can call $C$ when the
+proposal is correct. This requires $P(C\text{ selected})\le 1/n$.
+In $\Gc,\Gd$ the shared source joins $B,D$ instead. Here $C$ must know
+$A$ from its own source, and $P(D\text{ selected})\le 1/n$.
+Both bounds are sharp (\cref{thm:biased-switch}). With binary $A$,
+therefore, calling $C$ more often rules out the first pair, calling $D$
+more often rules out the second, and an equal split works in all four.
 
 \paragraph{A secret shared by the two receivers.}
 To tell $\Ge$ from $\Gf$, change just one output rule in the ternary $3/5$ example. On $B=1$, ask $C$ to output a uniform symbol independent of $A$ while $D$ must still recover $A$. In $\Gf$ the $CD$ source can supply a uniform key $T$. Store $A$ in the $AC$ source and let $C=A+T\pmod 3$ on that branch. Seeing both $C$ and $T$, $D$ subtracts the key.\footnote{The key is fresh for each trial. For every fixed $a$, adding a uniform symbol modulo three gives the same uniform distribution of messages.} In $\Ge$ the frequent branch still forces $A$ into the $AC$ source. On the other branch, every public message $c$ must occur equally often for each $a$, yet the receiver of $c$ must recover $a$ exactly. Without a shared key, the independent randomness at the two ends bounds the probability of this branch by $1/3$ (\cref{app:pad}). The required probability is $2/5$. The same key works already in $\Gb$ and $\Gd$.
@@ -316,34 +341,67 @@ A uniform four-symbol input has an especially revealing fair switch. Write $A=(Y
 
 \begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[x=.70\linewidth,y=.46cm,font=\small,
-    possible/.style={draw=MDObservedEdge,line width=2.8pt,line cap=round},
-    guide/.style={black!30,densely dotted}]
-  \foreach \x in {0,.25,.5,.75,1} \draw[guide] (\x,-.35) -- (\x,3.35);
-  \node[anchor=east] at (-.025,3) {$\Ga,\Gb$};
-  \node[anchor=east] at (-.025,2) {$\Gc,\Gd$};
-  \node[anchor=east] at (-.025,1) {$\Ge,\Gf$};
-  \node[anchor=east] at (-.025,0) {$\Gg$};
-  \foreach \y in {0,1,2,3}
-    \draw[black!25,line width=.4pt] (0,\y) -- (1,\y);
+\begin{tikzpicture}[x=.60\linewidth,y=.49cm,font=\small,
+  possible/.style={draw=MDObservedEdge,line width=2.8pt,line cap=round},
+  guide/.style={draw=black!32,densely dotted}]
+  \node[anchor=east] at (-.30,4.08) {Graphs};
+  \node[anchor=west] at (-.277,4.08) {Sources at $B$};
+  \node at (.23,4.08) {$D$ selected more often};
+  \node at (.77,4.08) {$C$ selected more often};
+  \draw[draw=black!40] (0,3.67) -- (.471,3.67) (.529,3.67) -- (1,3.67);
+  \foreach \x in {0,.25,.5,.75,1} \draw[guide] (\x,-.42) -- (\x,3.44);
+  \node[anchor=east] at (-.30,3) {$\Ga,\Gb$};
+  \node[anchor=east] at (-.30,2) {$\Gc,\Gd$};
+  \node[anchor=east] at (-.30,1) {$\Ge,\Gf$};
+  \node[anchor=east] at (-.30,0) {$\Gg$};
+  \node[anchor=west] at (-.277,3) {$BC$};
+  \node[anchor=west] at (-.277,2) {$BD$};
+  \node[anchor=west] at (-.277,1) {$BC$, $BD$};
+  \node[anchor=west] at (-.277,0) {$BCD$};
+  \foreach \y in {0,1,2,3} \draw[black!24,line width=.4pt] (0,\y) -- (1,\y);
   \foreach \y in {3,1,0} \draw[possible] (0,\y) -- (.25,\y);
   \foreach \y in {2,1,0} \draw[possible] (.75,\y) -- (1,\y);
   \foreach \x/\y in {1/3,0/2,.5/0} \fill[MDObservedEdge] (\x,\y) circle[radius=2.6pt];
-  \foreach \x/\tick in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
-    \node[anchor=north] at (\x,-.46) {$\tick$};
-  \node[anchor=north] at (.5,-1.41) {Probability $r=P(B=0)$};
+  \node[anchor=east] at (-.04,-1.04) {$P(C\text{ selected})=r$};
+  \node[anchor=east] at (-.04,-1.92) {$P(D\text{ selected})=1-r$};
+  \foreach \x/\cprob/\dprob in
+    {0/0/1,.25/{1/4}/{3/4},.5/{1/2}/{1/2},.75/{3/4}/{1/4},1/1/0}{
+    \node at (\x,-1.04) {$\cprob$};
+    \node at (\x,-1.92) {$\dprob$};
+  }
 \end{tikzpicture}
-\caption{For the switch of \cref{def:switch} on four equally likely symbols, which branch probabilities are realizable? Each solid segment includes its endpoints, and each dot is an isolated realizable bias. Elsewhere on the same row the distribution is incompatible. All interior biases give exactly the same possible outcomes. The isolated fair switch of $\Gg$ uses the common bit of \cref{fig:switch-grid}. With only one branch active ($r=0,1$), every graph realizes the distribution.}\label{fig:switch-bias}
+\caption{Which receiver can copy a uniform four-symbol input, and how often?
+For the switch of \cref{def:switch}, dark segments (including their ends) and isolated dots
+give every realizable choice. Read the two probabilities in a column together.
+The leftmost column always selects $D$, the rightmost always selects $C$, and the
+middle column selects them equally often. All rows retain the arrow $C\to D$. In the first two rows a different
+receiver shares a source with $B$, which accounts for the opposite restrictions.
+At equal frequencies only $\Gg$ realizes the switch, using the shared bit of
+\cref{fig:switch-grid}. Recoding the bit while keeping the same recipient on every trial preserves the column. Exchanging the two selection probabilities reflects it about the center.}
+\label{fig:switch-bias}
 \end{figure}
 
 The fair case also shows why counting possible symbols can mislead. Although $\Gg$ realizes the uniform four-symbol switch, it excludes the uniform \emph{three}-symbol switch. At equal branch probabilities, symbols that can be confused at either receiver require complementary selector decisions. In the uniform ternary example every pair must be confused somewhere, and three decisions cannot be pairwise complementary (\cref{thm:fair-switch}). For the four-symbol example in \cref{fig:switch-grid}, parity needs only two decisions. Thus compatibility depends on how the symbol probabilities fit the independent sources. Varying the bias while holding all possible outcomes fixed makes the distinction visible in \cref{fig:switch-bias}.
 
+\subsection{How much information can selection reveal?}
+\label{sec:selection-information}
+
+Suppose $D$ knows only an independent uniform guess from $n$ symbols. Calling it exactly when the guess is right gives a sharp example of what selection can do. Before selection its guess carries zero information about $A$. On the selected trials it identifies $A$, giving $\log_2 n$ bits for a uniform input. Those trials occur with probability $1/n$.
+
+Two quantities govern this gain. On a branch of probability $t$, conditioning can reveal up to $-\log_2 t$ bits about $A$ through a selector source initially independent of $A$. Averaging over both branches gives a budget of $H(B)$. This is the sense in which the switch admits an information argument akin to information causality~\cite{information-causality}. Here the selector can use $A$ and a shared random variable to \emph{choose the branch}. An external choice of recipient in a communication task has a different causal role.
+
+For a concrete calculation, return to the three equally likely symbols in \cref{fig:opening}. Once the frequent $C$ branch forces $Y$ to determine $A$, $D$ starts with independent information and needs $\log_2 3$ bits on the trials on which it must copy. At branch probability $1/3$ the correct-guess construction supplies exactly that much. At $2/5$ the upper bound is $\log_2(5/2)<\log_2 3$. This calculation uses exact copying on the frequent branch and works in either direction when the receivers exchange the more frequent role in $\Gg$ (\cref{prop:switch-entropy}).
+
+Three symbols are the smallest input that can expose a restriction in $\Ge,\Gf,\Gg$. All three realize every distribution with binary $A$ (\cref{thm:binary-saturation}). Four symbols make a different comparison possible. On the fair switch the parity construction in \cref{fig:switch-grid} lets $\Gg$ deliver a two-bit symbol. Each recipient already knows one bit and learns the other from selection. In $\Gf$ the switch shares separate sources with $C$ and $D$. Information that the selection reveals about either source draws on the same binary decision. Their independence yields the bound $H(A)\le\log_2(9/4)<2$ bits for a fair, perfectly copied switch. The corresponding test also allows copying errors (\cref{eq:split-information}). Shannon entropies have limits at fairness. With an unused fourth symbol allowed, the excluded uniform ternary example has the same observed subset entropies as a realizable four-symbol switch, even branch by branch (\hyperref[par:entropy-vector]{the construction in the appendix}). Matrix rank has a different limitation. Changing the bias between zero and one rescales the rows and columns of the observed probability table across any fixed split of its variables. Ordinary and nonnegative ranks therefore stay constant (\cref{app:switch-rank}).
+
 \subsection{When every outcome has positive probability}
 \label{sec:errors}
 
-Exact copying makes the argument easy to see, but a laboratory record may contain an occasional wrong answer. The same proof can keep track of errors. For example, take a fair switch on five equally likely symbols. In a fraction $\varepsilon$ of trials replace the entire record by an independent uniform draw on the 250 possible records. Every event now has positive probability for any $\varepsilon>0$. Can the graph explain the observed copying rate?
+How much does a wrong answer weaken the exclusion? Return to the ternary experiment in \cref{fig:opening}, with $C$ selected three fifths of the time. On one trial in two hundred, let both receivers report independent uniform symbols. All outcomes now have positive probability. On the frequent branch, $C$ can leave some uncertainty about $A$. On the rare branch, $C$ can occasionally send information to $D$, and $D$ can sometimes be wrong. The observed conditional entropies put all three allowances in bits. Together they account for less than a quarter of a bit, too little to close the gap $\log_2 3-\log_2(5/2)>1/4$. Thus this strictly positive distribution still excludes $\Gg$ (\cref{app:biased-fano}).
 
-On each branch, assign each input symbol the probability that its intended recipient gives the correct answer. For $D$ to succeed, $C$ must also give its designated constant. For a fixed local input a receiver has only one unit of total answer probability to distribute among distinct symbols. Independence of the two sources at $A$ lets one multiply the corresponding bounds and sum over symbols (\cref{thm:noisy-switch}). \Cref{fig:noise} gives the resulting observable score. At five percent uniform noise it still exceeds its allowed value. Strict violation at an interior point of the simplex excludes a whole neighborhood of strictly positive distributions.
+A separate probability bound lets the copying rates vary with the input. \Cref{fig:noise} illustrates it with a fair switch on five equally likely symbols, mixed with a fraction $\varepsilon$ of uniform noise on all $250$ records.
+
+For each input symbol, measure how often its intended recipient gives the correct answer on each branch. For $D$ to succeed, $C$ must also give its designated constant. For a fixed local input a receiver has only one unit of total answer probability to distribute among distinct symbols. Independence of the two sources at $A$ lets one multiply the corresponding bounds and sum over symbols (\cref{thm:noisy-switch}). \Cref{fig:noise} gives the resulting observable score. At five percent uniform noise it still exceeds its allowed value. Strict violation at an interior point of the simplex excludes a whole neighborhood of strictly positive distributions.
 
 \begin{figure}[tb]
 \centering
@@ -384,11 +442,7 @@ At and below the dashed line the inequality gives no verdict on compatibility.}
 
 \section{What a support forgets}\label{sec:support}
 
-Suppose an observer records every possible outcome but discards its frequency.
-Can that record ever rule out $\Gg$? Consider the ternary switch
-of \cref{def:switch}. Its six outcomes specify which receiver copies $A$
-on each branch. They say nothing about how often each receiver must do so.
-This freedom already suffices to realize all six outcomes in $\Gg$.
+All interior points on a row of \cref{fig:switch-bias} have the same eight possible records. Consider what happens when the frequencies are erased. On the four-symbol switch, $\Gg$ can realize those eight records with $D$ selected on one trial in four by accepting a correct guess, or on half the trials by using parity. It cannot realize them with $D$ selected on two trials in five. A support test sees the same set in all three experiments. The three-symbol construction in \cref{fig:support-switch} shows why even a rare correct guess can suffice.
 
 \begin{figure}[htbp]
 \centering
@@ -427,17 +481,14 @@ In \cref{fig:support-switch}, $B$ checks a guess that $D$ can already see.
 A successful guess reveals $A$ to $D$. After a failed guess, $C$ can still
 read $A$ directly from $Y$. The observed switch $B$ is independent of $A$,
 because every row has exactly one correct guess. What changes between the
-two distributions is the \emph{demand} on the receivers. The fair switch
-requires each to recover every symbol on half its trials. A support only
-requires each recovery to succeed somewhere.
+two distributions is the \emph{demand} on the receivers. The same construction works for any $n\ge2$ and any positive input masses $p_a$. Select $D$ exactly when its independent uniform guess matches $A$. The two records for symbol $a$ then have probabilities $p_a/n$ and $p_a(1-1/n)$. The selector remains independent of $A$ because the match probability is the same for every $a$. The support allows these rare successes. Specifying the frequencies can require all of them to occur more often than the independent guess permits.
 
 \begin{theorem}[All finite supports]\label{thm:all-supports}
 For every choice of finite observed alphabets, $\Gg$ realizes every
 nonempty support on $(A,B,C,D)$ using finite independent uniform sources.
 \end{theorem}
 
-To see what the general construction must accomplish, fix a desired
-support $S$. Once $D$ knows $(A,B,C)$, it can sample any allowed
+The guess construction accounts for every ordinary switching support. Now fix an arbitrary target support $S$. Two inputs may have disjoint sets of allowed branches. Once $D$ knows $(A,B,C)$, it can sample any allowed
 completion $d$. The difficulty is that $D$ does not observe $A$.
 On a chosen branch $B=h$, let $C$ send its row label $i$.
 The source shared by $A$ and $D$ supplies a lookup table, so that $D$
@@ -454,7 +505,7 @@ There are thus two distinct limits to a compatibility test. With a binary
 $A$, even exact probabilities leave $\Ge,\Gf,\Gg$ indistinguishable
 from a saturated graph (\cref{app:binary}). With a larger $A$,
 probabilities can exclude all three. For $\Gg$, a test using supports
-alone still cannot do so, however large the finite alphabets.\footnote{Support saturation quantifies over supports one at a time. For each prescribed set of events the graph may use a different distribution and a different choice of hidden variables.}
+alone still cannot do so, however large the finite alphabets.\footnote{Each prescribed support may use its own distribution and hidden variables.}
 For $\Ge$ and $\Gf$ all supports are known to be realizable if
 $|A|\le3$ or $|B|\le2$ (\cref{prop:ternary-support,cor:split-support}).
 Whether these two graphs realize every support beyond those regimes
@@ -505,7 +556,7 @@ The support conjecture fails even for the nested pair $\Gg\prec\K$. Both realize
 
 A binary \emph{measurement} is different again from a genuinely binary input. In the many-receiver model, suppose a fine symbol triggers a detector with a known success probability that is different for each symbol. Unless the fine marginal is prescribed, one reading can always be explained by mixing just the symbols with the lowest and highest rates. Two independent readings on the \emph{same trial} reveal both a mean and a second moment. If those moments imply zero variance in the rate conditional on the receiver's answer, the answer identifies the fine symbol. Recording the number of successes therefore recovers a distinction that one reading could hide (\cref{fig:calibrated,thm:read-resolution}).
 
-It remains open whether $\Ge$ and $\Gf$ also realize every finite support. Their separate sources can coordinate an occasional correct guess, but a realization of an arbitrary support must also account for all the occasions on which the guesses disagree. For probabilities, a different question remains: how few input symbols can expose a missing common cause with more receivers? \Cref{app:many} gives bounds and distinguishes this question from how finely the input must be \emph{measured}. A useful next experiment would hold the input alphabet at the smallest unresolved size and vary only the branch probabilities. Its support would stay fixed throughout the interior, giving a direct test of which copying rates the candidate graphs can sustain.
+It remains open whether $\Ge$ and $\Gf$ also realize every finite support. Their separate sources can coordinate an occasional correct guess, but a realization of an arbitrary support must also account for all the occasions on which the guesses disagree. With more receivers, how few input symbols suffice to expose a missing common cause? \Cref{app:many} gives bounds and distinguishes this question from how finely the input must be \emph{measured}. A useful next experiment would hold the input alphabet at the smallest unresolved size and vary only the branch probabilities. Its support would stay fixed throughout the interior, giving a direct test of which copying rates the candidate graphs can sustain.
 
 \clearpage
 \appendix
@@ -519,7 +570,7 @@ It remains open whether $\Ge$ and $\Gf$ also realize every finite support. Their
 \textbf{Question} & \textbf{Where to find the argument}\\
 \midrule
 Which switches are possible? &
-\Cref{app:witness} derives the exact biased and fair criteria.\\
+\Cref{app:witness} gives exact switch criteria and the information and rank arguments.\\
 What proves the order? &
 \Cref{app:order} constructs the masked message and accounts for every pair.\\
 What can a binary input hide? &
@@ -717,7 +768,144 @@ $\Ge$, and the proposal in \cref{thm:biased-switch} works at equality for
 two symbols.
 \end{proof}
 
-\section{Proof of the full ordering}\label{app:order}
+\subsection{Information revealed by the branch}\label{app:switch-entropy}
+
+A fair switch on four equally likely symbols distinguishes $\Gg$ from $\Gf$.
+How much of the switch obstruction can one see in Shannon entropies? Throughout
+this subsection logarithms are to base two. Write $h_2(r)$ for binary entropy.
+In $\Gg$, $Y$ and $Z$ are the independent sources from $A$ to the two receivers,
+and $X$ is the common source at $B,C,D$. Let $L_0=Y$, $L_1=Z$,
+$t_0=r$, and $t_1=1-r$, with $0<r<1$.
+
+\begin{proposition}[Information revealed by selection]\label{prop:switch-entropy}
+For a realizable switch of \cref{def:switch} in $\Gg$,
+\begin{align}
+ H(A\mid L_b)&\le \log(1/t_b) \qquad (b=0,1),                       \label{eq:branch-surprisal}\\
+ rH(A\mid Y)+(1-r)H(A\mid Z)&\le H(B)=h_2(r).                    \label{eq:average-entropy}
+\end{align}
+In particular $H(A)\le-\log[r(1-r)]$. If $r\ne1/2$, exact decoding
+sharpens this to $H(A)\le-\log\min(r,1-r)$.
+\end{proposition}
+
+\begin{proof}
+The conditional distribution of $B$ given $(A,X)$ is $k_b(a,x)$.
+Averaging it over $X$, independently of $(A,Y,Z)$, gives $t_b$ at every
+$a$. Thus $B$ is independent of $(A,Y,Z)$. On branch $b$, the receiver
+decodes $A$ from $(L_b,X)$ exactly. For $D$ the preceding output $C=0$
+is fixed on that branch. Also $X$ and $L_b$ are conditionally independent
+given $(A,B)$, since the probability of selection given $A,X$ depends on
+no other source. The chain rule for mutual information now gives
+\[
+ H(A\mid L_b)=I(A;X\mid L_b,B=b)\le I(A;X\mid B=b).
+\]
+Indeed $I(A,L_b;X\mid B=b)=I(A;X\mid B=b)$, and the chain rule in the
+other order gives $I(L_b;X\mid B=b)+I(A;X\mid L_b,B=b)$.
+
+Conditioning on $B=b$ multiplies the product distribution $P_A P_X$ by
+$k_b(a,x)/t_b\le1/t_b$. Its relative entropy from that product is therefore
+at most $\log(1/t_b)$. Decomposing this divergence into mutual information
+and marginal divergences bounds $I(A;X\mid B=b)$ by the same quantity,
+proving \cref{eq:branch-surprisal}. The weighted sum of the two conditional mutual informations is $I(A;X\mid B)=I(A;B\mid X)\le H(B)$, where $A$ is
+independent of $X$ and also of $B$. This proves \cref{eq:average-entropy}.
+
+Independence of $Y,Z$ gives $I(A;Z)\le I(A,Y;Z)=I(A;Z\mid Y)\le H(A\mid Y)$.
+Hence $H(A)\le H(A\mid Y)+H(A\mid Z)$, and summing
+\cref{eq:branch-surprisal} gives the first observable bound. For $r>1/2$,
+two symbols possible at one row would need disjoint selection probabilities
+with means $r$ and $r$, which cannot sum to at most one. Thus $A$ is determined
+by $Y$, as in \cref{thm:biased-switch}, and is independent of $Z$. Now
+$H(A)=H(A\mid Z)\le-\log(1-r)$. The case $r<1/2$ exchanges rows and columns.
+Only entropies of the finite observed variables, conditional entropies of
+those variables, and mutual information are used. The sources may have
+arbitrary alphabets.
+\end{proof}
+
+For a fair switch the bound is two bits. It excludes five uniform symbols
+and is attained in both \cref{eq:branch-surprisal,eq:average-entropy} by
+the uniform four-symbol parity construction of \cref{fig:switch-grid}.
+For the biased ternary switch at $r=3/5$, the sharper bound would require
+$\log 3\le\log(5/2)$. Here the majority branch's zero-error argument is
+essential to this entropy certificate.
+
+\paragraph{A four-symbol test using conditional entropies.}
+Here $B$ is a fair bit independent of $A$, and the receivers may make errors.
+Write $H_b$ and $I_b$ for entropy and mutual information conditional on $B=b$,
+in bits. Define the observed score
+\[
+ J=I_0(A;C)+I_1(A;D)-H_1(C)-H(A).
+\]
+The subtraction of $H_1(C)$ charges the second receiver for information
+that could have reached it on the arrow $C\to D$. For the models in \cref{fig:seven},
+\begin{equation}
+ J\le\log_2(9/4)\quad\text{in }\Gf,\qquad
+ J\le2\quad\text{in }\Gg.
+ \label{eq:split-information}
+\end{equation}
+The uniform four-symbol fair switch scores two bits, attaining the second bound.
+
+\begin{proof}
+Write $E_b$ for expectation conditional on $B=b$. Let $Y,Z$ be the independent sources at $AC,AD$. In $\Gf$, let $W,V$
+be the sources at $BC,BD$, respectively. Averaging over $W,V$ shows
+that $P(B=b\mid A,Y,Z)=1/2$.
+Thus conditioning on the branch preserves $(A,Y,Z)$.
+Given $A$ and $B$, the selector sources remain independent of $(Y,Z)$.
+Data processing and the chain rule now give
+\[
+ I_0(A;C)\le I(A;Y)+I_0(A;W),\qquad
+ I_1(A;D)\le H_1(C)+I(A;Z)+I_1(A;V).
+\]
+Indeed $I_0(A;W\mid Y)=I_0(A;W)-I_0(Y;W)$, and similarly for $Z,V$.
+The $CD$ source is independent of $(A,B,Z,V)$, and reading $C$ adds at most $H_1(C)$. Independence of $Y,Z$ gives
+$I(A;Y)+I(A;Z)\le H(A)$.
+
+Put $F=\mathbf1_{\{B=0\}}-1/2$, $u=E[F\mid A,W]$, $v=E[F\mid A,V]$.
+Conditional on $A$, $u,v$ are independent with zero means.
+Thus $E[uv]=0$, and $E[Fu]=E[u^2]$, $E[Fv]=E[v^2]$ give
+$E[u^2]+E[v^2]\le E[F^2]=1/4$ by expanding $E[(F-u-v)^2]$.
+The density of $(A,W)$ on branch zero relative to $P_A P_W$
+is $L=1+2u$. Its divergence from this product bounds $I_0(A;W)$
+and, by Jensen's inequality, is at most
+$\log_2 E_0[L]=\log_2(1+4E[u^2])$.
+On branch one use $1-2v$ for $(A,V)$.
+The arithmetic--geometric mean inequality bounds the sum of the two logarithms by
+$2\log_2(3/2)$. In $\Gg$ the same shared source $X$ replaces both $W,V$. The divergence bound in \cref{prop:switch-entropy} gives at most one bit on each branch, since each density is at most two.
+\end{proof}
+
+\paragraph{What the observed entropy vector misses.}\label{par:entropy-vector}
+Even the \emph{entire} vector of joint entropies of observed subsets cannot
+certify the incompatible fair uniform-ternary switch in \cref{thm:fair-switch}
+when an unused fourth input symbol is permitted. To see this, designate one
+input symbol as zero. The entropy vector of an exact switch is fixed by
+$r$, $p_0=P(A=0)$, and $H(A)$. For subsets containing $B$, condition on
+the branch and add $H(B)$. The conditional entropy of each nonempty tuple
+of remaining variables is either $H(A)$ or zero on each branch. Without $B$,
+the tuples $(A,C),(A,D),(C,D),(A,C,D)$ each identify $A$ and also identify
+$B$ exactly when $A\ne0$. Their entropy is $H(A)+(1-p_0)h_2(r)$.
+The remaining single-receiver entropies are determined as well. For example
+$H(C)=h_2(r(1-p_0))+r[H(A)-h_2(p_0)]$, with $r$ replaced by $1-r$ for $D$.
+
+For a compatible four-symbol switch take the independent bits of the parity
+construction as $A$. Give their zero values probabilities $u,v$, designate
+$(0,0)$ as zero, and set $v=1/(3u)$. Then $p_0=1/3$. As $u$ runs from
+$2/3$ to $1$, $h_2(u)+h_2(v)$ is continuous and its endpoints are
+$\log 3+1/3$ and $\log 3-2/3$. An interior choice therefore gives exactly
+$H(A)=\log 3$ with all four cells positive. At fairness the two distributions
+have identical observed subset entropies, as well as identical entropies
+conditional on each branch. Their different verdicts require information
+beyond these numbers. In the ternary proof it is the pattern of
+\emph{pairwise} decoding conflicts.
+
+\subsection{Which matrix can reveal a restriction?}\label{app:switch-rank}
+For clarity, write $P_{p,r}$ for the joint table of an ordinary switch with positive input probabilities $p_a$ and $0<r<1$. Consider changing the input distribution to $p'_a>0$ on the same symbols and the bias to $0<r'<1$. At every cell
+\[
+ P_{p',r'}(a,b,c,d)
+   =\frac{p'_a}{p_a}\frac{t'_b}{t_b}\,P_{p,r}(a,b,c,d),
+ \qquad (t_0,t_1)=(r,1-r).
+\]
+Group any subset of the observed variables into a row index and the others into a column index. Each factor acts on whichever index contains its variable, giving a positive diagonal scaling of the rows and columns. Multiplying by these diagonal matrices and undoing the multiplication preserve ordinary rank and \emph{nonnegative rank}, the least number of nonnegative rank-one matrices needed to sum to the given matrix. In particular, every such rank agrees for the two six-record distributions in \cref{fig:opening}. There is a different matrix for which rank matters. In the independent-bit construction in \cref{thm:fair-switch}, arranging the four input masses by the hidden row and column gives $p_{ij}=u_i v_j$, a rank-one matrix. The theorem derives when such an arrangement is necessary and gives a second way to realize a fair switch. The ranks of observed table flattenings cannot detect the required arrangement.
+
+
+\section{Proof of the order among the seven graphs}\label{app:order}
 
 For the relation $\preceq$ in \cref{def:models}, the arrows and sources in \cref{fig:seven} give inclusions whenever the added sources can be ignored. In particular,
 \[
@@ -948,9 +1136,34 @@ $c_a=d_a=a$ and $c_*=0$, the errors are $e_{0a}=1/50$, $e_{1a}=3/125$.
 The squared left side of \cref{eq:noisy-switch} is $57/50>1$. By continuity
 the inequality excludes an open set of strictly positive distributions.
 
-\subsection{A full-support example with three input symbols}\label{app:noisy-ternary}
+\subsection{An observable entropy bound for a biased switch}\label{app:biased-fano}
+Suppose $B$ is independent of $A$, with $1/2<r=P(B=0)<1$. The reports $C,D$ may be arbitrary. Write $H_b$ for entropy conditional on $B=b$, in bits. Every distribution of $\Gg$ with these hypotheses obeys
+\begin{equation}
+ H(A)\le -\log_2(1-r)+\frac{r}{2r-1}H_0(A\mid C)
+            +H_1(C)+H_1(A\mid C,D).
+ \label{eq:robust-bias-entropy}
+\end{equation}
+Each term can be read from the data. Uncertainty about $A$ in $C$'s report weakens the frequent-branch argument. On the rare branch $C$ can forward at most $H_1(C)$ bits, and $H_1(A\mid C,D)$ measures the uncertainty left after reading both reports. Perfect copying makes all three corrections vanish.
 
-For the uniform ternary fair switch, add uniform noise on all $54$ cells
+\begin{proof}
+Use the independent sources $X,Y,Z$ of \cref{prop:switch-entropy}. On the frequent branch the density of $X$ at input $a$, relative to its unconditioned distribution, is $f_a(x)=P(B=0\mid a,x)/r$. It also applies after fixing $Y=y$. Every such density integrates to one and is at most $1/r$. Even after grouping symbols into sets, the resulting mixtures $f,g$ of these densities have overlap
+\[
+ \int\min(f,g)\,dP_X=2-\int\max(f,g)\,dP_X\ \ge\ 2-1/r=:\alpha.
+\]
+This overlap limits what $X$ can reveal about \emph{any binary distinction} between symbols. To make this precise, give each symbol a different binary word of the same length. Fix $y$ and a prefix of a word on branch zero. The two possible next bits give two mixtures $f,g$. With probability $\alpha$ either mixture can draw from the same distribution (take mass $\alpha$ from their overlap), and otherwise it draws from its own remainder. Learning $X$ together with the outcome of this independent coin leaves at least $\alpha$ times the initial bit entropy. Learning $X$ alone leaves at least as much. A determined bit contributes zero on both sides. Summing over successive bits by the chain rule gives $H_0(A\mid X,Y)\ge\alpha H_0(A\mid Y)$. The branch leaves the distribution of $(A,Y,Z)$ unchanged, and $C$ decodes from $(X,Y)$ on branch zero. Hence $H(A\mid Y)\le H_0(A\mid C)/\alpha$.
+
+On the rare branch, the density bound in \cref{prop:switch-entropy} still gives $I_1(A;X\mid Z)\le I_1(A;X)\le-\log_2(1-r)$. Here $I_1$ denotes mutual information on that branch. After $X,Z$ are given, reading $C$ can add at most $H_1(C)$ bits. The report $D$ is drawn from $(X,Z,C)$, so $H_1(A\mid X,Z,C)\le H_1(A\mid C,D)$. Consequently
+\[
+ H(A\mid Z)=H_1(A\mid Z)\le -\log_2(1-r)+H_1(C)+H_1(A\mid C,D).
+\]
+Adding the two estimates and using $H(A)\le H(A\mid Y)+H(A\mid Z)$ proves \cref{eq:robust-bias-entropy}.
+\end{proof}
+
+For an example with every cell positive, keep $A$ uniform on three symbols and $r=3/5$. Independently with probability $1/200$, replace just the outputs $(C,D)$ by two independent uniform symbols. Every cell has probability at least $1/13500$. The probability that $C\ne A$ on branch zero is $1/300$. On branch one, each of $C\ne0$ and $D\ne A$ also has conditional probability $1/300$. If one can guess a ternary variable with error $t\le2/3$, Fano's inequality bounds its remaining entropy by $F_3(t)=h_2(t)+t$~\cite{cover-thomas}. Guessing $A$ from $C$ on branch zero, and guessing $C$ by zero and $A$ by $D$ on branch one, bounds each entropy correction before its coefficient by $F_3(1/300)$. Their weighted sum is at most $5F_3(1/300)<1/4$, using $F_3(t)\le t\log_2(2\mathrm e/t)$. Yet $H(A)+\log_2(1-r)=\log_2(6/5)>1/4$. Thus \cref{eq:robust-bias-entropy} excludes this strictly positive table.
+
+\subsection{A full-support example at equal branch probabilities}\label{app:noisy-ternary}
+
+At equal branch probabilities, \cref{eq:robust-bias-entropy} no longer applies. For the uniform ternary fair switch, add uniform noise on all $54$ cells
 with mixing probability $\epsilon=1/2000$. Every cell now has mass at least
 $1/108000$. To keep the pairwise conflict visible, select
 $U_a=\{y:P(A=a\mid Y=y)\ge\tau\}$ and

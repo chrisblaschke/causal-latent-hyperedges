@@ -33,6 +33,11 @@ M.~M.~Ansanelli,
 master's dissertation, Instituto de F\'isica Te\'orica, Universidade Estadual Paulista,
 S\~ao Paulo (December 2021).
 
+\bibitem{information-causality}
+M.~Paw{\l}owski, T.~Paterek, D.~Kaszlikowski, V.~Scarani, A.~Winter, and M.~{\.Z}ukowski,
+\href{https://doi.org/10.1038/nature08400}{Information causality as a physical principle},
+\emph{Nature} \textbf{461}, 1101--1104 (2009).
+
 \bibitem{fraser}
 T.~C.~Fraser,
 \href{https://doi.org/10.1515/jci-2019-0013}{A combinatorial solution to causal compatibility},
@@ -67,5 +72,10 @@ G.~R.~Wood,
 S.~Karlin and L.~S.~Shapley,
 \href{https://doi.org/10.1090/memo/0012}{\emph{Geometry of moment spaces}},
 Memoirs of the American Mathematical Society, no.~12 (1953).
+
+\bibitem{cover-thomas}
+T.~M.~Cover and J.~A.~Thomas,
+\href{https://doi.org/10.1002/047174882X}{\emph{Elements of Information Theory}},
+second edition, Wiley (2006), Sec.~2.10.
 
 \end{thebibliography}
