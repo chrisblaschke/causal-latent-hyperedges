@@ -1,57 +1,56 @@
-# Higher-arity latent common causes: classifying four-node causal graphs, refuting binary and support conjectures, and separating arbitrary-arity confounders
+# What probabilities reveal about hidden common causes
 
-Chris Blaschke (Ax0s) · Preprint · Version 1.0.0 · [Paper (PDF)](paper/causal-latent-hyperedges.pdf)
+Chris Blaschke (Ax0s) · [Read the paper (PDF)](paper/causal-latent-hyperedges.pdf) · [LaTeX source](paper/causal-latent-hyperedges.tex)
 
-## Abstract
+A switch chooses which of two receivers must copy a random symbol. Start with three equally likely symbols. The strongest of seven candidate causal graphs can explain the experiment when the first receiver is called two thirds of the time. Call it three fifths of the time and the graph fails. The same six records are possible in both experiments. What changed is how often the second receiver must give the right answer with the information available to it.
 
-We resolve the three remaining unclassified four-observed-node marginal DAGs (mDAGs) from Table III of Khanna, Ansanelli, Pusey, and Wolfe (Phys. Rev. Research 6, 023038, 2024): all three graphs (`G_e`, `G_f`, `G_g`) are nonalgebraic, with no finite bound on latent alphabets. Sachs, Gabriel, Evans, and Sjölander (`arXiv:2601.11242v4`, revised November 24, 2026) still report these three cases as unresolved. Combined with Khanna et al.'s census of the other 2,806 four-node graphs, and using Theorem 6 to independently rule out the four Table II graphs without leaning on the misprinted support in Khanna et al. Eq. (18), this confirms necessity of the Henson-Lal-Pusey (HLP) criterion through four observed nodes. General HLP necessity at five or more nodes remains open.
+## Which graphs can explain the same data?
 
-Our classification refutes Conjecture 1 and every reading of Conjecture 3 of Ansanelli, Wolfe, and Spekkens (`arXiv:2502.07891v3`, Journal of Causal Inference 14, 2026) and answers the related open questions of Ansanelli (2021) and Khanna et al. (2024). For the seven hard graphs of AWS Figure 7.2, we settle all five remaining comparable pairs in Elie Wolfe's November 2026 working notes (`open_classes.md`, Section 3.3) for classical observational distributions. In the shared-`X` family `G_r^(m)`, the exact support-blindness threshold is `tau(2) = 1` and `tau(m) = 2` for `m >= 3`. When the fine marginal of `A` is not prescribed, one binary reading of `A` cannot distinguish the models, whereas the count of two conditionally independent calibrated readings can; a separate bound brackets the number of positive fine symbols needed for an incompatible independent switch.
+The seven graphs have the same observed arrows. The input `A` reaches the selector `B`, the selector reaches both receivers, and receiver `C` can send a message to receiver `D`. They differ in who shares a hidden cause. In one graph each pair among `B`, `C`, and `D` has its own source of randomness. In another, all three can read the same source. Can the observations distinguish these arrangements?
 
-## Main results
+<a href="paper/causal-latent-hyperedges.pdf"><img src="paper/figures/seven-graph-order.png" width="620" alt="Arrows point from stronger to weaker graphs. K points to g, g to f, f to b, e and d, b to a, e to a and c, and d to c." /></a>
 
-- All three remaining four-node Table III mDAGs are nonalgebraic. Together with the existing census, this confirms HLP necessity through four observed nodes.
-- `G_e` realizes all joint laws when `A` is binary; `G_g` realizes every nonempty finite support but not every probability law. These results refute AWS Conjectures 1 and 3.
-- The seven Figure 7.2 graphs have the partial order given in Theorem 7, including the strict chain `G_e < G_f < G_g < K`.
-- Missing higher-arity latent causes can be detected by probability inequalities. In the shared-`X` model, the threshold for support saturation is `tau(2) = 1` and `tau(m) = 2` for `m >= 3`.
-- One binary read of `A` cannot separate the models. Two calibrated binary reads can, and the paper bounds the fine alphabet needed for an incompatible independent switch.
+Follow the arrows downwards. Each graph can generate every distribution of a graph below it on the same path, and at least one more. Following paths settles all 21 pairs within the family. Fifteen pairs are strictly ordered. For each of the other six, each graph can explain something the other cannot. Figure 2 shows the seven graphs themselves. Figure 3, reproduced above, shows their order.
 
-## Build the paper
+**What the classification settles.** Even the strongest candidate, `G_g`, excludes distributions, although it realizes every nonempty support on every finite choice of observed alphabets. A support records which outcomes have positive probability. Separating `G_g` from the saturated reference `K` therefore requires information about frequencies. The seven graphs impose no observed conditional independences. Excluding even one distribution from the strongest therefore settles the last three cases in the four-node *algebraicity* census, which asks whether the conditional independences capture all observable restrictions. The full observational order of four-node mDAGs remains open. [Khanna et al., Tables II–III](https://doi.org/10.1103/PhysRevResearch.6.023038) · [Ansanelli et al., Figures 7.2–7.3](https://arxiv.org/pdf/2502.07891v3#page=48)
 
-With [Tectonic](https://tectonic-typesetting.github.io/) installed, run from the repository root:
+## A route through the paper
+
+| Reader’s question | Where to look |
+| --- | --- |
+| How can six possible records give two different verdicts? | Figure 1 gives both probability tables. Section 3 explains why the more frequently chosen receiver must already know the symbol. |
+| Which hidden source does a switch detect? | Figures 5–6 contrast a shared parity bit with separate pairwise sources and show exactly how often each receiver can be selected. |
+| Can the argument tolerate mistakes? | Section 3.4 and Appendix D give observable probability and entropy inequalities. One ternary example still violates an entropy bound when every record has positive probability. |
+| How can every support have an explanation? | Figure 8 shows how accepting an occasional correct guess covers every switching record. Section 4 and Appendix E extend the construction to arbitrary supports. |
+| What carries over to more receivers or to coarse measurements? | Section 5 and Appendix F study how many receivers each hidden source must reach, and what two calibrated readings of the same symbol can reveal. |
+
+The main text runs to nine pages. A question-by-question guide to the proofs opens the appendices on page ten. [Manuscript PDF](paper/causal-latent-hyperedges.pdf)
+
+## Build and edit the manuscript
+
+Use pdfLaTeX with `latexmk`, the Quantum journal class, and TeX Live packages including `newtx`, TeX Gyre, TikZ, `savetrees`, and `cleveref`. If `quantumarticle.cls` is missing from your TeX installation, place the official class beside the manuscript `.tex` file or install it on your TeX path. [Quantum journal class, v6.1](https://github.com/quantum-journal/quantum-journal/blob/v6.1/quantumarticle.cls)
+
+From the repository root, run
 
 ```sh
-(cd paper && tectonic causal-latent-hyperedges.tex)
+latexmk -cd -pdf -bibtex- -outdir=../.build/paper paper/causal-latent-hyperedges.tex
 ```
 
-The bibliography is included as `paper/causal-latent-hyperedges.bbl`; no BibTeX step is needed.
+The PDF is written to `.build/paper/causal-latent-hyperedges.pdf`. The source reads the checked-in bibliography directly. For future revisions, the manuscript guide works through a proof paragraph before and after editing and shows how to review a figure without its surrounding text. [Bibliography](paper/causal-latent-hyperedges.bbl) · [Guide for authors and editing agents](paper/AGENTS.md)
 
-## Verify
+## Computational materials
 
-Run on Linux with [uv](https://docs.astral.sh/uv/) installed. The runner uses Python 3.12, fixed seeds, and CPU only.
+The original release includes finite examples, rational calculations, and small SAT certificates. The folder numbers follow the organization of that release. The current manuscript gives the mathematical proofs in its appendices. To run the archived checks on Linux with `uv` and Python 3.12, use either command from the repository root. [Verification sources](verify/) · [uv](https://docs.astral.sh/uv/)
 
 ```sh
-bash verify/run_all.sh        # quick checks, also used in CI
-bash verify/run_all.sh --full # expanded audit replay
+bash verify/run_all.sh          # quick checks used by CI
+bash verify/run_all.sh --full   # also enumerate 262,143 supports and run a second seed
 ```
 
-The runner checks finite witnesses, probability and support constructions, the arity classification, and the measurement and switch bounds. It runs exact rational or integer checks and small SAT instances; the proofs do not rely on SAT tables. `--full` also enumerates all 262,143 nonempty `(3, 3, 2, 1)` supports in `verify/65/` and replays `verify/75/` with its second seed.
+## Citation, licenses, and related work
 
-The numbered `verify/` folders match the executable verification sections in the paper. `verify/62/` uses a bundled certificate input; the verifier checks its hash and replays the finite certificates.
+The December 3, 2026 archive contains version 1.0.0 under the earlier title beginning *Higher-arity latent common causes*. To cite that release, use its version DOI. To identify the manuscript above exactly, link to the PDF at the Git commit you consulted. [Archived release](https://doi.org/10.5281/zenodo.24771020) · [All archived versions](https://doi.org/10.5281/zenodo.24771019) · [Release citation](CITATION.cff)
 
-## Companion work
+The manuscript and its figures are available under CC BY 4.0. The verification code is available under the MIT license. Chris Blaschke’s acknowledgment of AI assistance and statement of responsibility appear at the end of the paper. [Paper license](paper/LICENSE) · [Code license](LICENSE)
 
-This paper uses hyperedges to represent shared latent causes. The cut certificates paper studies what cut values reveal about hyperedges; the spanning trees paper covers circuit lower bounds and signed cancellation. Neither is a prerequisite for the causal constructions.
-
-- [hypergraph-cut-certificates v1.1.0](https://github.com/chrisblaschke/hypergraph-cut-certificates) · [DOI: 10.5281/zenodo.24732319](https://doi.org/10.5281/zenodo.24732319)
-- [expander-spanning-trees v2.0](https://github.com/chrisblaschke/expander-spanning-trees) · [DOI: 10.5281/zenodo.23959688](https://doi.org/10.5281/zenodo.23959688)
-
-Project hub: [nary-causal-hypergraphs](https://github.com/chrisblaschke/nary-causal-hypergraphs).
-
-## License and citation
-
-[MIT](LICENSE) for the verification code; [CC BY 4.0](paper/LICENSE) for the paper. See [CITATION.cff](CITATION.cff) (released December 3, 2026; Zenodo version DOI [10.5281/zenodo.24771020](https://doi.org/10.5281/zenodo.24771020), concept DOI [10.5281/zenodo.24771019](https://doi.org/10.5281/zenodo.24771019)).
-
-## Disclosure
-
-AI systems assisted with proof exploration, adversarial auditing, code verification, and prose editing. Chris Blaschke takes full responsibility for all claims and proofs.
+Related projects by the author study hypergraph cut certificates and circuit lower bounds for spanning trees. [Hypergraph cut certificates](https://github.com/chrisblaschke/hypergraph-cut-certificates) · [Expander spanning trees](https://github.com/chrisblaschke/expander-spanning-trees) · [Project hub](https://github.com/chrisblaschke/nary-causal-hypergraphs)

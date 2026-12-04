@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
+message: "This citation identifies the archived v1.0.0 release. See the README for the revised manuscript."
 title: "Higher-arity latent common causes: classifying four-node causal graphs, refuting binary and support conjectures, and separating arbitrary-arity confounders"
 authors:
   - family-names: Blaschke
