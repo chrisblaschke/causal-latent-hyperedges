@@ -113,7 +113,9 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
 \centering
 \begingroup
 \captionsetup[subfigure]{hypcap=true}
-% The y coordinates give the same six equally spaced levels in every panel.
+% The unit of length is the distance between adjacent observed nodes.
+% On the unit circle about B, the outer vertices have angular gaps
+% of 75, 75, 60, 75, and 75 degrees in the order A, AC, C, D, AD.
 \tikzset{
   seven observed/.style={circle,draw=MDObservedEdge,text=MDObservedText,fill=MDObservedFill,
     line width=.85pt,inner sep=0pt,minimum size=8.0mm,font=\LARGE},
@@ -129,17 +131,19 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
   \begin{subfigure}[t]{.240\linewidth}
   \centering
   \resizebox{\linewidth}{!}{%
-    \begin{tikzpicture}[x=1cm,y=1.12cm]
-      \path[use as bounding box] (-3.38,-5.30) rectangle (3.38,.42);
-      \node[seven observed] (A) at (0,0) {$A$};
-      \node[seven observed] (B) at (0,-2) {$B$};
-      \node[seven observed] (C) at (-2.50,-4) {$C$};
-      \node[seven observed] (D) at (2.50,-4) {$D$};
-      \coordinate (AC-pos) at (-2.84,-1);
-      \coordinate (AD-pos) at (2.84,-1);
-      \coordinate (BC-pos) at (-2.08,-3);
-      \coordinate (BD-pos) at (2.08,-3);
-      \coordinate (CD-pos) at (0,-5);
+    \begin{tikzpicture}[x=3cm,y=3cm]
+      \path[use as bounding box] (-1.14,-1.265) rectangle (1.14,1.15);
+      \node[seven observed] (B) at (0,0) {$B$};
+      \node[seven observed] (A) at (90:1) {$A$};
+      \node[seven observed] (C) at (240:1) {$C$};
+      \node[seven observed] (D) at (300:1) {$D$};
+      \coordinate (AC-pos) at (165:1);
+      \coordinate (AD-pos) at (15:1);
+      % B, C, and D are alternate vertices of a regular hexagon.
+      \coordinate (hex-center) at (barycentric cs:B=1,C=1,D=1);
+      \coordinate (BC-pos) at ($(hex-center)!1!60:(B)$);
+      \coordinate (BD-pos) at ($(hex-center)!1!-60:(B)$);
+      \coordinate (CD-pos) at ($(B)!2!(hex-center)$);
       \coordinate (BCD-pos) at (CD-pos);
       \foreach \site in {AC,AD,#2}
         \node[seven root] (root\site) at (\site-pos) {$\latent{\site}$};
@@ -151,7 +155,8 @@ A marginal directed acyclic graph (\emph{mDAG}) records observed arrows and grou
       \foreach \from/\dest in {A/B,B/C,B/D}
         \draw[seven observed edge] (\from) -- (\dest);
       % Only panel (g) has a vertical source arrow crossing C to D.
-      \draw[white,line width=3.2pt] (-.12,-4) -- (.12,-4);
+      \coordinate (crossing) at ($(C)!.5!(D)$);
+      \draw[white,line width=3.2pt] ([xshift=-3pt]crossing) -- ([xshift=3pt]crossing);
       \draw[seven observed edge] (C) -- (D);
     \end{tikzpicture}}%
   \caption[$G_{#1}$]{\foreach \site [count=\idx] in {#2}{\ifnum\idx>1\relax,\,\fi$\latent{\site}$}}\label{fig:g#1}
