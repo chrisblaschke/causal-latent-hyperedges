@@ -1,5 +1,5 @@
 {
-  "title": "Higher-arity latent common causes: classifying four-node causal graphs, refuting binary and support conjectures, and separating arbitrary-arity confounders",
+  "title": "What probabilities reveal about hidden common causes",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -8,7 +8,7 @@
       "affiliation": "Ax0s"
     }
   ],
-  "description": "<p>We resolve the three remaining unclassified four-observed-node marginal DAGs (G_e, G_f, G_g) from Table III of Khanna et al. (PRR 2024), confirming Henson-Lal-Pusey necessity through 2,809 four-node graphs. We refute Conjecture 1 and every reading of Conjecture 3 of Ansanelli, Wolfe, and Spekkens (2026), answer open questions of Ansanelli (2021) and Khanna et al. (2024), determine the exact classical observational partial order on all seven AWS Figure 7.2 graphs, prove the exact support-blindness arity threshold tau(2)=1 and tau(m)=2 for m&ge;3 in the shared-X family, and establish calibrated two-read measurement resolution (k_obs=3) and biased-switch bounds. AI systems assisted with proof exploration, adversarial auditing, code verification, and prose editing; Chris Blaschke takes full responsibility for all claims and proofs.</p><p>Paper under CC BY 4.0; verification scripts under the MIT License.</p>",
+  "description": "<p>Can the frequencies of possible events tell us which variables share a hidden cause? An observed switch selects which of two receivers must reproduce an input symbol. Changing how often each receiver is selected identifies restrictions on the information available to it. We determine the observational order among seven four-node causal graphs. The strongest realizes every nonempty support on finite observed alphabets and still excludes distributions, including distributions in which every record has positive probability. The exclusions settle the remaining cases in the four-node algebraicity census. The full observational order of four-node marginal DAGs remains open.</p><p>AI systems assisted with proof exploration, adversarial auditing, code verification, and prose editing. Chris Blaschke takes full responsibility for all claims and proofs. The paper is available under CC BY 4.0 and the verification scripts under the MIT License.</p>",
   "license": "cc-by-4.0",
   "keywords": [
     "causal inference",
@@ -16,6 +16,5 @@
     "latent common causes",
     "hypergraphs",
     "causal compatibility"
-  ],
-  "publication_date": "2026-12-03"
+  ]
 }

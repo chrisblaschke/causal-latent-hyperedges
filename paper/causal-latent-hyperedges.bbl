@@ -1,38 +1,81 @@
 \begin{thebibliography}{99}
+
 \bibitem{kapw}
-Khanna, Ansanelli, Pusey, and Wolfe. \emph{Phys. Rev. Research} 6, 023038 (2024). \url{https://doi.org/10.1103/PhysRevResearch.6.023038}.
+S.~Khanna, M.~M.~Ansanelli, M.~F.~Pusey, and E.~Wolfe,
+\href{https://doi.org/10.1103/PhysRevResearch.6.023038}{Classifying causal structures: Ascertaining when classical correlations are constrained by inequalities},
+\emph{Phys.\ Rev.\ Research} \textbf{6}, 023038 (2024).
+\href{https://arxiv.org/abs/2308.02380v1}{Preprint, arXiv:2308.02380v1}.
 
 \bibitem{aws}
-Ansanelli, Wolfe, and Spekkens. \emph{Journal of Causal Inference} 14, 20250009 (2026). \url{https://arxiv.org/abs/2502.07891v3}.
+M.~M.~Ansanelli, E.~Wolfe, and R.~W.~Spekkens,
+\href{https://doi.org/10.1515/jci-2025-0009}{The observational partial order of causal structures with latent variables},
+\emph{J.~Causal Inference} \textbf{14}, 20250009 (2026).
+\href{https://arxiv.org/abs/2502.07891v3}{Preprint, arXiv:2502.07891v3}.
 
-\bibitem{ansanelli}
-M. M. Ansanelli. \emph{Observational equivalences between causal structures}. MSc dissertation, IFT-UNESP (2021).
+\bibitem{evans}
+R.~J.~Evans,
+\href{https://doi.org/10.1111/sjos.12194}{Graphs for margins of Bayesian networks},
+\emph{Scand.\ J.~Stat.} \textbf{43}, 625--648 (2016).
 
 \bibitem{hlp}
-J. Henson, R. Lal, and M. F. Pusey. Theory-independent limits on correlations from generalized Bayesian networks. \emph{New J. Phys.} 16, 113043 (2014). \url{https://arxiv.org/abs/1405.2572}.
-
-\bibitem{wood}
-G. R. Wood. Binomial mixtures: geometric estimation of the mixing distribution. \emph{Ann. Statist.} 27(5), 1706--1721 (1999). \url{https://doi.org/10.1214/aos/1017939148}.
-
-\bibitem{karlin-shapley}
-S. Karlin and L. S. Shapley. \emph{Geometry of moment spaces}. Mem. Amer. Math. Soc. 12 (1953).
-
-\bibitem{fraser}
-T. C. Fraser. A combinatorial solution to causal compatibility. \emph{Journal of Causal Inference} 8(1), 22--53 (2020). \url{https://arxiv.org/abs/1902.07091}.
+J.~Henson, R.~Lal, and M.~F.~Pusey,
+\href{https://doi.org/10.1088/1367-2630/16/11/113043}{Theory-independent limits on correlations from generalized Bayesian networks},
+\emph{New J.~Phys.} \textbf{16}, 113043 (2014).
 
 \bibitem{sachs}
-Sachs, Gabriel, Evans, and Sjölander. \url{https://arxiv.org/abs/2601.11242v4} (2026-11-24).
+M.~C.~Sachs, E.~E.~Gabriel, R.~J.~Evans, and A.~Sj\"olander,
+\href{https://arxiv.org/abs/2601.11242v4}{Deriving complete constraints in hidden variable models},
+arXiv:2601.11242v4 (2026).
 
-\bibitem{wolfe}
-Elie Wolfe. Working notes, \texttt{mDAG-analysis/manuscript/open\_classes.md}, commit \texttt{361c9f9} (2026-11-24). \href{https://github.com/eliewolfe/mDAG-analysis/blob/361c9f900542a40f33d78ec4175ab203c6059b5b/manuscript/open_classes.md}{GitHub}.
+\bibitem{ansanelli}
+M.~M.~Ansanelli,
+\href{https://hdl.handle.net/11449/234685}{\emph{Observational equivalences between causal structures}},
+master's dissertation, Instituto de F\'isica Te\'orica, Universidade Estadual Paulista,
+S\~ao Paulo (December 2021).
+
+\bibitem{information-causality}
+M.~Paw{\l}owski, T.~Paterek, D.~Kaszlikowski, V.~Scarani, A.~Winter, and M.~{\.Z}ukowski,
+\href{https://doi.org/10.1038/nature08400}{Information causality as a physical principle},
+\emph{Nature} \textbf{461}, 1101--1104 (2009).
+
+\bibitem{fraser}
+T.~C.~Fraser,
+\href{https://doi.org/10.1515/jci-2019-0013}{A combinatorial solution to causal compatibility},
+\emph{J.~Causal Inference} \textbf{8}, 22--53 (2020).
 
 \bibitem{finner}
-H. Finner. A generalization of Hölder's inequality and some probability inequalities. \emph{Ann. Probab.} 20(4), 1893--1901 (1992).
+H.~Finner,
+\href{https://doi.org/10.1214/aop/1176989534}{A generalization of H\"older's inequality and some probability inequalities},
+\emph{Ann.\ Probab.} \textbf{20}, 1893--1901 (1992).
 
 \bibitem{renou}
-Renou et al. \url{https://arxiv.org/abs/1901.08287}.
+M.-O.~Renou, Y.~Wang, S.~Boreiri, S.~Beigi, N.~Gisin, and N.~Brunner,
+\href{https://doi.org/10.1103/PhysRevLett.123.070403}{Limits on correlations in networks for quantum and no-signaling resources},
+\emph{Phys.\ Rev.\ Lett.} \textbf{123}, 070403 (2019).
 
 \bibitem{steudel-ay}
-Steudel and Ay. \url{https://arxiv.org/abs/1010.5720}.
+B.~Steudel and N.~Ay,
+\href{https://doi.org/10.3390/e17042304}{Information-theoretic inference of common ancestors},
+\emph{Entropy} \textbf{17}, 2304--2327 (2015).
+
+\bibitem{blaschke}
+C.~Blaschke,
+\href{https://doi.org/10.5281/zenodo.24771020}{Higher-arity latent common causes: classifying four-node causal graphs, refuting binary and support conjectures, and separating arbitrary-arity confounders},
+Zenodo, version 1.0.0 (2026).
+
+\bibitem{wood}
+G.~R.~Wood,
+\href{https://doi.org/10.1214/aos/1017939148}{Binomial mixtures: Geometric estimation of the mixing distribution},
+\emph{Ann.\ Statist.} \textbf{27}, 1706--1721 (1999).
+
+\bibitem{karlin-shapley}
+S.~Karlin and L.~S.~Shapley,
+\href{https://doi.org/10.1090/memo/0012}{\emph{Geometry of moment spaces}},
+Memoirs of the American Mathematical Society, no.~12 (1953).
+
+\bibitem{cover-thomas}
+T.~M.~Cover and J.~A.~Thomas,
+\href{https://doi.org/10.1002/047174882X}{\emph{Elements of Information Theory}},
+second edition, Wiley (2006), Sec.~2.10.
 
 \end{thebibliography}
